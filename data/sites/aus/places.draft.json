@@ -1,0 +1,376 @@
+{
+ "kind": "butterflynav-places",
+ "siteId": "aus",
+ "places": [
+  {
+   "id": "library",
+   "name": "AUS Library",
+   "category": "library",
+   "entrances": [
+    {
+     "lat": 25.3114801,
+     "lon": 55.4922802,
+     "name": "main entrance (OSM entrance=main)",
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "engineering-science",
+   "name": "Engineering and Science Building",
+   "category": "classroom",
+   "entrances": [
+    {
+     "lat": 25.3125034,
+     "lon": 55.4899593,
+     "name": "EXIT-02 (OSM)",
+     "accessibleEntrance": null
+    },
+    {
+     "nodeId": "osm:n2150172382",
+     "name": "west entrance (OSM)",
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "bldg-w1",
+   "name": "Unnamed building W1 (6 entrances)",
+   "category": "classroom",
+   "entrances": [
+    {
+     "lat": 25.3092093,
+     "lon": 55.4912818,
+     "accessibleEntrance": null
+    },
+    {
+     "lat": 25.3087606,
+     "lon": 55.4909479,
+     "accessibleEntrance": null
+    },
+    {
+     "lat": 25.3083072,
+     "lon": 55.4906174,
+     "accessibleEntrance": null
+    },
+    {
+     "lat": 25.3088782,
+     "lon": 55.4896847,
+     "accessibleEntrance": null
+    },
+    {
+     "lat": 25.3093233,
+     "lon": 55.4900176,
+     "accessibleEntrance": null
+    },
+    {
+     "lat": 25.3097778,
+     "lon": 55.4903528,
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "bldg-e1",
+   "name": "Unnamed building E1",
+   "category": "classroom",
+   "entrances": [
+    {
+     "lat": 25.3086148,
+     "lon": 55.4953218,
+     "accessibleEntrance": null
+    },
+    {
+     "lat": 25.3089331,
+     "lon": 55.4948131,
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "bldg-e2",
+   "name": "Unnamed building E2",
+   "category": "classroom",
+   "entrances": [
+    {
+     "nodeId": "osm:n6424390029",
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "bldg-e3",
+   "name": "Unnamed building E3",
+   "category": "classroom",
+   "entrances": [
+    {
+     "lat": 25.3071122,
+     "lon": 55.4942211,
+     "accessibleEntrance": null
+    },
+    {
+     "lat": 25.3074227,
+     "lon": 55.4937074,
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "gate-west",
+   "name": "West pedestrian gate",
+   "category": "gate",
+   "entrances": [
+    {
+     "nodeId": "osm:n11740798468",
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "gate-southwest",
+   "name": "South-west gate",
+   "category": "gate",
+   "entrances": [
+    {
+     "nodeId": "osm:n1602471624",
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "gate-northeast",
+   "name": "North-east gate",
+   "category": "gate",
+   "entrances": [
+    {
+     "nodeId": "osm:n6426444273",
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "bus-north",
+   "name": "Bus stop by the library",
+   "category": "bus_stop",
+   "entrances": [
+    {
+     "lat": 25.3117414,
+     "lon": 55.4923744,
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "bus-west",
+   "name": "Bus stop, west",
+   "category": "bus_stop",
+   "entrances": [
+    {
+     "lat": 25.3104803,
+     "lon": 55.4887903,
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  },
+  {
+   "id": "bus-south",
+   "name": "Bus stop, south",
+   "category": "bus_stop",
+   "entrances": [
+    {
+     "lat": 25.3082303,
+     "lon": 55.4925353,
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "osm"
+  }
+ ],
+ "trips": [
+  {
+   "id": "bus-north-to-library",
+   "from": "bus-north",
+   "to": "library",
+   "weight": 1
+  },
+  {
+   "id": "bus-north-to-engineering-science",
+   "from": "bus-north",
+   "to": "engineering-science",
+   "weight": 1
+  },
+  {
+   "id": "bus-west-to-engineering-science",
+   "from": "bus-west",
+   "to": "engineering-science",
+   "weight": 1
+  },
+  {
+   "id": "bus-west-to-bldg-w1",
+   "from": "bus-west",
+   "to": "bldg-w1",
+   "weight": 1
+  },
+  {
+   "id": "bus-south-to-bldg-e1",
+   "from": "bus-south",
+   "to": "bldg-e1",
+   "weight": 1
+  },
+  {
+   "id": "bus-south-to-bldg-e2",
+   "from": "bus-south",
+   "to": "bldg-e2",
+   "weight": 1
+  },
+  {
+   "id": "bus-south-to-bldg-e3",
+   "from": "bus-south",
+   "to": "bldg-e3",
+   "weight": 1
+  },
+  {
+   "id": "gate-west-to-engineering-science",
+   "from": "gate-west",
+   "to": "engineering-science",
+   "weight": 1
+  },
+  {
+   "id": "gate-west-to-bldg-w1",
+   "from": "gate-west",
+   "to": "bldg-w1",
+   "weight": 1
+  },
+  {
+   "id": "gate-southwest-to-bldg-w1",
+   "from": "gate-southwest",
+   "to": "bldg-w1",
+   "weight": 1
+  },
+  {
+   "id": "gate-northeast-to-library",
+   "from": "gate-northeast",
+   "to": "library",
+   "weight": 1
+  },
+  {
+   "id": "gate-northeast-to-bldg-e1",
+   "from": "gate-northeast",
+   "to": "bldg-e1",
+   "weight": 1
+  },
+  {
+   "id": "library-to-engineering-science",
+   "from": "library",
+   "to": "engineering-science",
+   "weight": 1
+  },
+  {
+   "id": "library-to-bldg-w1",
+   "from": "library",
+   "to": "bldg-w1",
+   "weight": 1
+  },
+  {
+   "id": "library-to-bldg-e1",
+   "from": "library",
+   "to": "bldg-e1",
+   "weight": 1
+  },
+  {
+   "id": "engineering-science-to-bldg-w1",
+   "from": "engineering-science",
+   "to": "bldg-w1",
+   "weight": 1
+  },
+  {
+   "id": "bldg-w1-to-bldg-e2",
+   "from": "bldg-w1",
+   "to": "bldg-e2",
+   "weight": 1
+  },
+  {
+   "id": "bldg-e1-to-bldg-e3",
+   "from": "bldg-e1",
+   "to": "bldg-e3",
+   "weight": 1
+  },
+  {
+   "id": "bldg-e2-to-library",
+   "from": "bldg-e2",
+   "to": "library",
+   "weight": 1
+  },
+  {
+   "id": "gate-west-to-library",
+   "from": "gate-west",
+   "to": "library",
+   "weight": 1
+  },
+  {
+   "id": "gate-southwest-to-bus-south",
+   "from": "gate-southwest",
+   "to": "bus-south",
+   "weight": 1
+  },
+  {
+   "id": "gate-northeast-to-bus-north",
+   "from": "gate-northeast",
+   "to": "bus-north",
+   "weight": 1
+  }
+ ],
+ "tripSets": [
+  {
+   "id": "arrive",
+   "name": "Bus stops and gates to buildings",
+   "tripIds": [
+    "bus-north-to-library",
+    "bus-north-to-engineering-science",
+    "bus-west-to-engineering-science",
+    "bus-west-to-bldg-w1",
+    "bus-south-to-bldg-e1",
+    "bus-south-to-bldg-e2",
+    "bus-south-to-bldg-e3",
+    "gate-west-to-engineering-science",
+    "gate-west-to-bldg-w1",
+    "gate-southwest-to-bldg-w1",
+    "gate-northeast-to-library",
+    "gate-northeast-to-bldg-e1"
+   ]
+  },
+  {
+   "id": "between",
+   "name": "Between buildings",
+   "tripIds": [
+    "library-to-engineering-science",
+    "library-to-bldg-w1",
+    "library-to-bldg-e1",
+    "engineering-science-to-bldg-w1",
+    "bldg-w1-to-bldg-e2",
+    "bldg-e1-to-bldg-e3",
+    "bldg-e2-to-library"
+   ]
+  },
+  {
+   "id": "connect",
+   "name": "Gates to the library and bus stops",
+   "tripIds": [
+    "gate-west-to-library",
+    "gate-southwest-to-bus-south",
+    "gate-northeast-to-bus-north"
+   ]
+  }
+ ]
+}

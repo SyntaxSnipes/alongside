@@ -24,6 +24,10 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
       firstRender.current = false;
       return;
     }
+    // A page may already have moved focus to a linked item inside <main> (e.g. the owner
+    // dashboard focusing a fix linked from ButterflyNAV); child effects run first, so keep it.
+    const active = document.activeElement;
+    if (active && active !== document.body && mainRef.current?.contains(active)) return;
     document.getElementById('page-title')?.focus();
   }, [route, info.title]);
 

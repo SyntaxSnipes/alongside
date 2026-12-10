@@ -10,12 +10,12 @@ import {
   tripRoutes,
   type Bounds,
   type MapModel,
-  type MarkerShape,
   type XY,
 } from '../core/dashboard';
 import type { MetricsContext } from '../core/metrics';
 import type { TripResult } from '../core/route';
 import type { Barrier, ProfileId, SitePack } from '../core/schema';
+import { pathD, shapePath } from '../app/map-draw';
 import { CONFIDENCE_LABEL, PROFILE_LABEL, km, outcomeText } from './format';
 
 interface Props {
@@ -27,29 +27,6 @@ interface Props {
   onTripChange(id: string): void;
   profile: ProfileId;
   onProfileChange(p: ProfileId): void;
-}
-
-const pathD = (lines: readonly (readonly XY[])[]) =>
-  lines.map((pts) => `M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`).join('');
-
-function shapePath(shape: MarkerShape, [x, y]: XY, r: number): string {
-  const poly = (n: number, rot: number) =>
-    `M${Array.from({ length: n }, (_, i) => {
-      const a = rot + (i * 2 * Math.PI) / n;
-      return `${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)}`;
-    }).join('L')}Z`;
-  switch (shape) {
-    case 'triangle':
-      return poly(3, -Math.PI / 2);
-    case 'square':
-      return poly(4, Math.PI / 4);
-    case 'diamond':
-      return poly(4, 0);
-    case 'pentagon':
-      return poly(5, -Math.PI / 2);
-    case 'circle':
-      return `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-  }
 }
 
 function describe(label: string, r: TripResult | null, numbers: ReadonlyMap<string, number>, byId: ReadonlyMap<string, Barrier>): string {

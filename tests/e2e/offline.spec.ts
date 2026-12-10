@@ -27,6 +27,13 @@ test('after the first load, the app reloads and navigates with no network', asyn
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Owner dashboard' }).click();
   await expect(page.getByRole('heading', { name: 'Headline figures' })).toBeVisible();
 
+  // ButterflyNAV routes on the device too.
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Find a route' }).click();
+  await page.getByLabel('Start', { exact: true }).selectOption({ label: 'Dorm A (dorm)' });
+  await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'Library (library)' });
+  await page.getByRole('button', { name: 'Find route' }).click();
+  await expect(page.locator('.step-list > li').first()).toContainText('Start at Dorm A.');
+
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible"'))).toBe(true);
 });

@@ -32,6 +32,12 @@ export function parseHash(hash: string): RouteId {
   return PATHS[path] ?? 'not_found';
 }
 
+/** "#/owner?barrier=x" → URLSearchParams with barrier=x. */
+export function hashQuery(hash: string): URLSearchParams {
+  const i = hash.indexOf('?');
+  return new URLSearchParams(i < 0 ? '' : hash.slice(i + 1));
+}
+
 export function hrefFor(id: Exclude<RouteId, 'not_found'>): string {
   return id === 'home' ? '#/' : `#/${id}`;
 }

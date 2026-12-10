@@ -14,7 +14,7 @@ function Step({ s, n, byId, numbers }: { s: PlanStep; n: number; byId: ReadonlyM
   const blv = s.byProfile.blv;
   const trips = (k: number) => `${k} ${k === 1 ? 'trip' : 'trips'}`;
   return (
-    <li className="fix">
+    <li className="fix" id={`fix-${s.barrierIds[0]}`} data-barrier-ids={s.barrierIds.join(' ')} tabIndex={-1}>
       <h3>
         Step {n}: {s.barrierIds.map((id) => `barrier #${numbers.get(id)}, ${barrierTypeInfo(byId.get(id)!.type).label.toLowerCase()}`).join(' together with ')}
         {s.helpsBoth && <span className="badge">Helps both groups</span>}
@@ -48,7 +48,9 @@ export function FixList({ d, barriers }: { d: Dashboard; barriers: readonly Barr
   const listed = (ids: readonly string[]) => ids.map((id) => `#${numbers.get(id)} ${barrierTypeInfo(byId.get(id)!.type).label.toLowerCase()}`).join(', ');
   return (
     <section aria-labelledby="fixes-h">
-      <h2 id="fixes-h">Ranked fixes</h2>
+      <h2 id="fixes-h" tabIndex={-1}>
+        Ranked fixes
+      </h2>
       <p className="hint">
         Each step funds the fix that unlocks the most trips per dirham, until the budget runs out. A trip is unlocked when its route, including
         barrier costs, is no more than 1.5 times the shortest path (placeholder threshold).
@@ -74,8 +76,10 @@ export function FixList({ d, barriers }: { d: Dashboard; barriers: readonly Barr
       )}
       {(bf.needsCost.length > 0 || bf.noFix.length > 0 || bf.unresolvedStretch.length > 0) && (
         <>
-          <h3>Not ranked</h3>
-          <ul>
+          <h3 id="fixes-not-ranked" tabIndex={-1}>
+            Not ranked
+          </h3>
+          <ul data-not-ranked={[...bf.needsCost, ...bf.noFix, ...bf.unresolvedStretch].join(' ')}>
             {bf.needsCost.length > 0 && <li>Fix needs a cost first: {listed(bf.needsCost)}.</li>}
             {bf.noFix.length > 0 && <li>No capital fix (for example a temporary closure): {listed(bf.noFix)}.</li>}
             {bf.unresolvedStretch.length > 0 && <li>Stretch not yet placed on the paths: {listed(bf.unresolvedStretch)}.</li>}

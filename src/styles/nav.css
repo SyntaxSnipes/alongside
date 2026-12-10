@@ -1,0 +1,152 @@
+/* ButterflyNAV route page. The route's confidence is carried by line pattern (solid / dashed /
+   dotted) and by the words in each step; colour only adds to that. Each route colour measures at
+   least 6:1 against the page background in light and dark mode (WCAG 2.2 non-text contrast needs
+   3:1); measured values in docs/DECISIONS.md. */
+:root {
+  --route-verified: #0b6b35;
+  --route-estimated: #8a4b00;
+  --route-unknown: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --route-verified: #4cc27a;
+    --route-estimated: #f0a24a;
+    --route-unknown: #ff8a80;
+  }
+}
+
+.decision-aid {
+  border-left: 4px solid var(--yel);
+}
+
+.nav-options {
+  margin: 1rem 0;
+}
+
+.route-summary {
+  font-size: 1.05rem;
+}
+
+.nav-layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 60rem) {
+  .nav-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .nav-layout > div:last-child {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.step-list {
+  padding-left: 1.75rem;
+}
+.step {
+  padding: 0.5rem 0.25rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.step.selected {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.step-text {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+.step-conf {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 0.25rem;
+  color: var(--ink);
+}
+.swatch {
+  flex: none;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  min-height: 24px;
+  color: var(--blue);
+  text-decoration: underline;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.link-button[aria-pressed='true'] {
+  font-weight: 700;
+}
+@media (prefers-color-scheme: dark) {
+  .link-button {
+    color: var(--ink);
+  }
+}
+
+.route-map {
+  height: min(65vh, 36rem);
+}
+.nav-net {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.nav-route,
+.nav-route-casing,
+.nav-route-selected {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.nav-route-casing {
+  stroke: var(--bg);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+.nav-route {
+  stroke-width: 6;
+}
+.nav-route-verified {
+  stroke: var(--route-verified);
+  stroke-linecap: round;
+}
+.nav-route-estimated {
+  stroke: var(--route-estimated);
+  stroke-dasharray: 12 7;
+  stroke-linecap: butt;
+}
+.nav-route-unknown {
+  stroke: var(--route-unknown);
+  stroke-dasharray: 0.1 10;
+  stroke-linecap: round;
+}
+.nav-route-selected {
+  stroke: var(--ink);
+  stroke-width: 22;
+  stroke-opacity: 0.3;
+  stroke-linecap: round;
+}
+.step-dot circle {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.step-dot text {
+  fill: var(--ink);
+  font-weight: 700;
+  font-family: var(--font);
+}
+.step-dot.selected circle {
+  fill: var(--blue);
+  stroke: var(--bg);
+}
+.step-dot.selected text {
+  fill: #ffffff;
+}

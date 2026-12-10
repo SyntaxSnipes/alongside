@@ -24,6 +24,7 @@ docs/OPEN_QUESTIONS.md.
 | Unknown-segment penalty | low | placeholder: unsourced |
 | Maximum snap distance | 25 m | placeholder: unsourced (`src/core/audit-config.ts`) |
 | Duplicate radius | 10 m | placeholder: unsourced (`src/core/audit-config.ts`) |
+| Walking speed for ButterflyNAV time estimates | 1.0 m/s | placeholder: unsourced (`src/core/directions.ts`); chosen slow on purpose, not measured for wheelchair users or blind or low-vision people |
 
 ## Unit costs (`data/unit-costs.json`, AED)
 

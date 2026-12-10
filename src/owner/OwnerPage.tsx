@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSite } from '../app/site-context';
-import { SITES, localToday, type LoadedPack } from '../app/sites';
-import { buildDashboard, defaultWeights, mapModel, metricsJson, planCsv, totalCandidateCostAED, type Dashboard } from '../core/dashboard';
+import { hashQuery } from '../app/routes';
+import { SitePicker } from '../app/SitePicker';
+import { localToday, type LoadedPack } from '../app/sites';
+import { barrierNumbers, buildDashboard, defaultWeights, mapModel, metricsJson, planCsv, totalCandidateCostAED, type Dashboard } from '../core/dashboard';
 import { buildMetricsContext } from '../core/metrics';
 import type { ProfileId } from '../core/schema';
 import { Controls, type ControlValues } from './Controls';
@@ -25,51 +27,38 @@ function download(name: string, type: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function SitePicker() {
-  const { choice, chooseBundled, openFile } = useSite();
-  const [error, setError] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
-  return (
-    <section aria-labelledby="site-h" className="no-print">
-      <h2 id="site-h">Site</h2>
-      <div className="row">
-        <div className="field">
-          <label htmlFor="site-select">Site pack</label>
-          <select id="site-select" value={choice.kind === 'bundled' ? choice.site.id : '__file'} onChange={(e) => e.target.value !== '__file' && chooseBundled(e.target.value)}>
-            {SITES.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ))}
-            {choice.kind === 'file' && <option value="__file">File: {choice.fileName}</option>}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="site-file">Or open a site pack file</label>
-          <input
-            id="site-file"
-            ref={fileRef}
-            type="file"
-            accept=".json,application/json"
-            aria-describedby={error ? 'site-file-error' : 'site-file-hint'}
-            aria-invalid={error ? true : undefined}
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) void openFile(f).then(setError);
-            }}
-          />
-          <p className="hint" id="site-file-hint">
-            A pack.json made with npm run build-pack. It stays on this device.
-          </p>
-          {error && (
-            <p className="field-error" id="site-file-error">
-              Error: {error}
-            </p>
-          )}
-        </div>
-      </div>
-    </section>
-  );
+/**
+ * ButterflyNAV links to "#/owner?barrier=<id>" from a blocked route. Bring that barrier's fix into
+ * view and move focus to it, so keyboard and screen reader users land on it too. Returns a note
+ * when the barrier has no ranked fix.
+ */
+function useFocusLinkedFix(numbers: ReadonlyMap<string, number>): string | null {
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    const go = () => {
+      const id = hashQuery(window.location.hash).get('barrier');
+      if (!id) return setNote(null);
+      const li = [...document.querySelectorAll<HTMLElement>('[data-barrier-ids]')].find((el) => el.dataset.barrierIds!.split(' ').includes(id));
+      const details = li?.closest('details');
+      if (details) details.open = true;
+      const notRanked = document.querySelector<HTMLElement>('[data-not-ranked]')?.dataset.notRanked?.split(' ').includes(id);
+      const n = numbers.get(id);
+      setNote(
+        li
+          ? null
+          : notRanked
+            ? `Barrier #${n} is listed under "Not ranked" below.`
+            : `Barrier #${n ?? '?'} is not in the ranked list: once the fixes listed are made, fixing it would not unlock or ease any further key trip.`,
+      );
+      const target = li ?? (notRanked ? document.getElementById('fixes-not-ranked') : document.getElementById('fixes-h'));
+      target?.scrollIntoView({ block: 'start' });
+      target?.focus();
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, [numbers]);
+  return note;
 }
 
 function DashboardView({ loaded }: { loaded: LoadedPack }) {
@@ -102,6 +91,8 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
   }, [ctx, values]);
 
   const planIds = useMemo(() => new Set(d.rank.plan.flatMap((s) => s.barrierIds)), [d]);
+  const numbers = useMemo(() => barrierNumbers(pack.barriers), [pack]);
+  const linkedNote = useFocusLinkedFix(numbers);
   const stem = `${d.simulated ? 'SIMULATED-' : ''}butterflynav-${pack.meta.siteId}-${localToday()}`;
   const showTrip = (id: string) => {
     setTripId(id);
@@ -136,6 +127,11 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
         profile={profile}
         onProfileChange={setProfile}
       />
+      {linkedNote && (
+        <p className="notice" role="status">
+          {linkedNote}
+        </p>
+      )}
       <FixList d={d} barriers={pack.barriers} />
       <TripTable d={d} onShow={showTrip} />
       <section aria-labelledby="export-h" className="no-print">

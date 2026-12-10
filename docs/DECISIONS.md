@@ -465,3 +465,41 @@ and memory. Changes so the data stays honest:
   record is never saved as verified by accident.
 - Rejected: a separate "desk" confidence level between verified and estimated. It would add a fourth label to every
   figure and map for little gain; estimated with a named basis says the same thing.
+
+## 2026-12-10: ButterflyNAV, the route page (M4)
+
+**Text first, map second.** The answer is the numbered list of steps; the map shows the same route and is described
+in text (title, description, legend, barrier list). The summary gives length, minutes, crossings and the share of the
+route that is verified, estimated and unknown.
+
+**One confidence label per step.** A step ends where the path type changes, at a real turn (25° or more), at a
+crossing or steps, and where the confidence label changes, so each step can say "Verified on foot 11 Dec 2026",
+"Estimated from a desk audit" or "Unknown: nobody has checked this part" without mixing them. Very short legs
+(under 8 m) are merged into the step before. The turn bands (25° / 60° / 135° / 170°) and the 8 m merge are
+presentation choices, not measured; they can be tuned once someone tests the wording.
+
+**Route colours by confidence.** On the map the route is solid (verified), dashed (estimated) or dotted (unknown),
+over a pale network. Colours are #0b6b35 / #8a4b00 / #b42318 in light mode (6.6, 6.8 and 6.6:1 on white) and
+#4cc27a / #f0a24a / #ff8a80 in dark mode (7.6:1 or more on the dark background and panel); WCAG 2.2 needs 3:1 for graphics.
+Numbered circles mark where each step starts, matching the list. "Highlight step n" draws that step on the map.
+
+**A blocked trip still shows its best route**, clearly labelled "shown so you can judge it, not as a
+recommendation", with the reason in words and a link from each blocking barrier to its fix on the owner dashboard
+(`#/owner?barrier=<id>`). The dashboard focuses the fix, or says why the barrier is not in the ranked list.
+Rejected: showing nothing for blocked trips. The person loses the information they need to decide for themselves.
+
+**Route options.** "Paths nobody has checked": prefer checked paths (default, the routing penalty), shortest route,
+or checked paths only. "Longest detour I accept": 1.25 / 1.5 (default, the placeholder threshold) / 2 / 3 times.
+The page only re-routes when "Find route" is pressed and says when the shown route is out of date, so a screen
+reader user is not interrupted by a re-route on every change.
+
+**"Use my location"** snaps the location to the nearest path within 25 m (the audit's snap distance) and starts
+at the nearer end of that segment, saying how far that is. No location is stored or sent anywhere.
+
+**Read aloud** uses the browser's built-in speech when it exists; the button is hidden otherwise. The written steps
+stay the main output.
+
+**Shared pieces.** The site picker and the SVG drawing helpers moved to `src/app` so both pages use them. The shell
+no longer moves focus to the page heading when the page has already focused a linked item inside the main area.
+
+**Walking speed** for the time estimate is 1.0 m/s, a placeholder chosen slow on purpose (data/sources.md).

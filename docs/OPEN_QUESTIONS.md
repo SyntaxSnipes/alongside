@@ -70,3 +70,13 @@ Each entry says what is unknown, why it matters, and how to close it.
 - **How accurate a desk audit is.** Unknown. Kerb heights, gradients, audible signals and head-height hazards are
   mostly not visible from imagery; the dates of the imagery used should be noted per record. If anyone can visit
   even one stretch, comparing desk and on-foot records there would give a first measure.
+
+## ButterflyNAV (M4)
+
+- **Step wording has not been tested with blind or low-vision people or wheelchair users.** Turn words, compass
+  directions, distances rounded to 5 or 10 m and the confidence sentences are the team's guesses at what is useful.
+- **Walking speed (1.0 m/s) is a placeholder,** not measured for either group.
+- **Read aloud offline:** the Web Speech API's voices depend on the device. Some voices need a network connection;
+  whether a phone with no connection can read the steps aloud is not tested.
+- **"Use my location" accuracy on campus** is not measured. A location more than 25 m from any path is refused.
+- **Tested only in desktop Chromium** (Playwright and axe). Not yet tried with VoiceOver on iOS or TalkBack on Android.

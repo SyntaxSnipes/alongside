@@ -114,3 +114,19 @@ the answer depends on paths nobody has checked.
   the worst case (a cheap fix with the best ratio used the budget a bigger fix needed). Trips that need three or
   more fixes at once are only unlocked if the earlier fixes are chosen for other trips.
 - **Speed:** on the AUS graph with 20 candidate fixes and 40 test trips for both groups, ranking takes about 0.2 s.
+
+## Directions (ButterflyNAV)
+
+ButterflyNAV uses the same routing as the figures above: the same barrier costs, the same detour test and the same
+confidence labels, for one person's chosen group and options.
+
+- **Steps.** The route is split into steps at real turns, crossings, steps, changes of path type and changes of
+  confidence, so each step carries one label: verified (walked and checked on foot), estimated (a desk audit, map
+  tags or a partial check) or unknown (nobody has checked). The label of a step is the least-known label of its
+  parts.
+- **Barriers on a step** are named with their number and how they were recorded ("steps with no ramp, barrier #2,
+  verified on foot 11 Dec 2026"). A barrier at a junction belongs to the step that leaves the junction.
+- **Blocked trips** show the reason and the best available route, labelled as not a recommendation.
+- **Time** is the route length at 1.0 m/s, a placeholder speed (data/sources.md). It is a rough guide only.
+- **It is a decision aid.** Unknown parts may hold barriers nobody has recorded, and conditions change. The page says
+  this above every route.

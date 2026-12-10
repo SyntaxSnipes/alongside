@@ -1,7 +1,9 @@
 import { edgeConfidence, type Confidence, type EdgeConfidence } from './confidence';
+import { campusNetwork } from './coverage';
 import { buildCostModel, buildRoutingGraph, routeTrip, type CostModel, type RoutingGraph, type TripOutcome } from './route';
 import {
   ProfileId,
+  type BBox,
   type Barrier,
   type BarrierType,
   type GraphEdge,
@@ -35,6 +37,8 @@ export interface MetricsContext {
   confidence: ReadonlyMap<string, EdgeConfidence>;
   /** True when any barrier, check, place or trip estimate used here is simulated. */
   containsSimulatedData: boolean;
+  /** The paths audit coverage is measured over (routing always uses every path). */
+  coverageScope: { kind: 'campus_network' | 'all_paths'; edgeIds: ReadonlySet<string> };
 }
 
 export interface MetricsInput {
@@ -46,6 +50,8 @@ export interface MetricsInput {
   trips: readonly Trip[];
   tripSets: readonly TripSet[];
   config: ProfilesConfig;
+  /** The site's bbox: coverage is then measured over the campus network (see coverage.ts). */
+  bbox?: BBox;
 }
 
 /** Builds the routing graph and confidence labels once, after checking every reference. */
@@ -83,6 +89,9 @@ export function buildMetricsContext(input: MetricsInput): MetricsContext {
     config: input.config,
     confidence: edgeConfidence({ nodes: input.nodes, edges: input.edges, barriers: input.barriers, checks: input.checks, config: input.config }),
     containsSimulatedData: simulated,
+    coverageScope: input.bbox
+      ? { kind: 'campus_network', edgeIds: new Set(campusNetwork(input.nodes, input.edges, input.bbox).edges.map((e) => e.id)) }
+      : { kind: 'all_paths', edgeIds: new Set(input.edges.map((e) => e.id)) },
   };
 }
 
@@ -150,7 +159,7 @@ export interface TripEval {
 export type TripEvals = ReadonlyMap<string, Record<ProfileId, TripEval>>;
 
 /** Entrances a group can use: wheelchair users skip those marked not accessible. */
-function usableEntrances(place: Place, profile: ProfileId): Place['entrances'] {
+export function usableEntrances(place: Place, profile: ProfileId): Place['entrances'] {
   return profile === 'wheelchair' ? place.entrances.filter((e) => e.accessibleEntrance !== false) : place.entrances;
 }
 
@@ -371,6 +380,8 @@ export function allFixImpacts(ctx: MetricsContext, mode: RangeMode): FixList {
 
 export interface AuditCoverage {
   simulated: boolean;
+  /** campus_network: the largest connected network, edges with their midpoint inside the site's bbox. */
+  scope: 'campus_network' | 'all_paths';
   edges: number;
   lengthM: number;
   /** Edges with at least one "checked" row. */
@@ -380,7 +391,7 @@ export interface AuditCoverage {
 
 export function auditCoverage(ctx: MetricsContext): AuditCoverage {
   const checked = new Set(ctx.checks.map((c) => c.edgeId));
-  const edges = ctx.g.edges;
+  const edges = ctx.g.edges.filter((e) => ctx.coverageScope.edgeIds.has(e.id));
   const lengthM = edges.reduce((s, e) => s + e.lengthM, 0);
   const walked = edges.filter((e) => checked.has(e.id));
   const walkedLen = walked.reduce((s, e) => s + e.lengthM, 0);
@@ -393,9 +404,107 @@ export function auditCoverage(ctx: MetricsContext): AuditCoverage {
   }
   return {
     simulated: ctx.containsSimulatedData,
+    scope: ctx.coverageScope.kind,
     edges: edges.length,
     lengthM,
     walked: { edges: walked.length, lengthM: walkedLen, shareByCount: share(walked.length, edges.length), shareByLength: share(walkedLen, lengthM) },
     verified,
   };
+}
+
+// ------------------------------------------------------------------ 7. coverage along key trip routes
+
+export interface RouteShare {
+  /** Σ trip weight × route length, m. */
+  lengthM: number;
+  /** Share of that length per confidence label for this group; sums to 1 (all 0 with no routes). */
+  share: Record<Confidence, number>;
+}
+
+export interface RouteCoverage {
+  simulated: boolean;
+  /** All trips first (setId null), then each trip set. */
+  sets: {
+    setId: string | null;
+    name: string;
+    byProfile: Record<ProfileId, RouteShare & { routed: number; noRoute: string[] }>;
+  }[];
+  /**
+   * Distinct path segments on any key route (either group), each with the number of routes using it
+   * and the groups it is not yet verified for: the walk plan, most-used first.
+   */
+  toWalk: { edgeId: string; lengthM: number; routes: number; notVerifiedFor: ProfileId[] }[];
+  network: { edges: number; lengthM: number; notVerified: Record<ProfileId, { edges: number; lengthM: number }> };
+}
+
+/**
+ * How much of the key trips' routes is verified, per group: the routes of the headline
+ * (unknown paths passable); a blocked trip uses the route crossing the fewest blocks, which is
+ * the one a fix would open. Trips with no route at all (disconnected, no usable entrance) are
+ * listed, not counted.
+ */
+export function routeCoverage(ctx: MetricsContext): RouteCoverage {
+  const routes = new Map<string, Record<ProfileId, { edgeIds: string[]; lengthM: number; shares: Record<Confidence, number> } | null>>();
+  for (const p of ProfileId.options) {
+    const model = buildCostModel(ctx.g, ctx.barriers, ctx.confidence, p, ctx.config, { unknownMode: 'passable' });
+    for (const t of ctx.trips) {
+      const from = usableEntrances(ctx.places.get(t.from)!, p);
+      const to = usableEntrances(ctx.places.get(t.to)!, p);
+      let route = null;
+      if (from.length > 0 && to.length > 0) {
+        const r = routeTrip(ctx.g, model, ctx.confidence, from.map((e) => e.nodeId), to.map((e) => e.nodeId), ctx.config.thresholds.detourRatio.value);
+        const best = r.route ?? r.explanation?.route;
+        if (best) route = { edgeIds: best.edgeIds, lengthM: best.lengthM, shares: best.shares };
+      }
+      const entry = routes.get(t.id) ?? ({} as Record<ProfileId, null>);
+      entry[p] = route;
+      routes.set(t.id, entry);
+    }
+  }
+
+  const summarise = (setId: string | null, name: string, trips: readonly Trip[]) => {
+    const byProfile = {} as RouteCoverage['sets'][number]['byProfile'];
+    for (const p of ProfileId.options) {
+      const len: Record<Confidence, number> = { verified: 0, estimated: 0, unknown: 0 };
+      let routed = 0;
+      const noRoute: string[] = [];
+      for (const t of trips) {
+        const r = routes.get(t.id)![p];
+        if (!r) {
+          noRoute.push(t.id);
+          continue;
+        }
+        routed += 1;
+        for (const c of ['verified', 'estimated', 'unknown'] as const) len[c] += t.weight * r.lengthM * r.shares[c];
+      }
+      const total = len.verified + len.estimated + len.unknown;
+      const share = (x: number) => (total > 0 ? x / total : 0);
+      byProfile[p] = { lengthM: total, share: { verified: share(len.verified), estimated: share(len.estimated), unknown: share(len.unknown) }, routed, noRoute };
+    }
+    return { setId, name, byProfile };
+  };
+  const tripById = new Map(ctx.trips.map((t) => [t.id, t]));
+  const sets = [
+    summarise(null, 'All trips', ctx.trips),
+    ...ctx.tripSets.map((s) => summarise(s.id, s.name, s.tripIds.map((id) => tripById.get(id)!))),
+  ];
+
+  const uses = new Map<string, number>();
+  for (const r of routes.values()) for (const p of ProfileId.options) for (const id of new Set(r[p]?.edgeIds ?? [])) uses.set(id, (uses.get(id) ?? 0) + 1);
+  const toWalk: RouteCoverage['toWalk'] = [];
+  const notVerified = { wheelchair: { edges: 0, lengthM: 0 }, blv: { edges: 0, lengthM: 0 } };
+  let networkLen = 0;
+  for (const [edgeId, n] of uses) {
+    const e = ctx.g.edges[ctx.g.edgeIndex.get(edgeId)!]!;
+    networkLen += e.lengthM;
+    const label = ctx.confidence.get(edgeId);
+    const notVerifiedFor = ProfileId.options.filter((p) => label?.[p] !== 'verified');
+    for (const p of notVerifiedFor) {
+      notVerified[p].edges += 1;
+      notVerified[p].lengthM += e.lengthM;
+    }
+    if (notVerifiedFor.length > 0) toWalk.push({ edgeId, lengthM: e.lengthM, routes: n, notVerifiedFor });
+  }
+  toWalk.sort((a, b) => b.routes - a.routes || b.lengthM - a.lengthM || (a.edgeId < b.edgeId ? -1 : 1));
+  return { simulated: ctx.containsSimulatedData, sets, toWalk, network: { edges: uses.size, lengthM: networkLen, notVerified } };
 }

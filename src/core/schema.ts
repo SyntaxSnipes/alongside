@@ -150,7 +150,8 @@ export const GraphFile = z
       areaName: z.string().min(1),
       bbox: BBox,
       projection: Projection,
-      osm: OsmMeta,
+      /** null for a simulated graph that does not come from OpenStreetMap. */
+      osm: OsmMeta.nullable(),
       importedAt: z.string(),
       rawFile: z.string(),
     }),
@@ -225,8 +226,11 @@ export const Measured = z.object({
 });
 export type Measured = z.infer<typeof Measured>;
 
-/** How coordinates were captured. "csv" = typed into a spreadsheet from a GPS reading. */
-export const LocationMethod = z.enum(['gnss', 'map_tap', 'csv', 'osm']);
+/**
+ * How coordinates were captured. gnss = the phone's location; manual = typed into the app's form;
+ * csv = typed into a spreadsheet from a GPS reading; map_tap = chosen on the map; osm = from OSM.
+ */
+export const LocationMethod = z.enum(['gnss', 'map_tap', 'manual', 'csv', 'osm']);
 
 export const BarrierPlacement = z.discriminatedUnion('kind', [
   /** A point on an edge, 0 = edge.from, 1 = edge.to. Paid once when the edge is used. */
@@ -341,6 +345,34 @@ export type Trip = z.infer<typeof Trip>;
 
 export const TripSet = z.object({ id: Id, name: z.string().min(1), tripIds: z.array(Id).min(1) });
 export type TripSet = z.infer<typeof TripSet>;
+
+/**
+ * data/sites/<site>/places.json, written by the team: places with entrances given as coordinates
+ * (build-pack snaps each to the nearest path node) or as a node id, plus trips and trip sets.
+ */
+export const PlacesFile = z.object({
+  kind: z.literal('butterflynav-places'),
+  siteId: z.string().regex(/^[a-z0-9-]+$/),
+  places: z.array(
+    z.object({
+      id: Id,
+      name: z.string().min(1),
+      category: Place.shape.category,
+      entrances: z
+        .array(
+          z.union([
+            LatLon.extend({ name: z.string().optional(), accessibleEntrance: z.boolean().nullable() }),
+            z.object({ nodeId: Id, name: z.string().optional(), accessibleEntrance: z.boolean().nullable() }),
+          ]),
+        )
+        .min(1),
+      provenance: Provenance,
+    }),
+  ),
+  trips: z.array(Trip),
+  tripSets: z.array(TripSet),
+});
+export type PlacesFile = z.infer<typeof PlacesFile>;
 
 // ---------------------------------------------------------------- config
 

@@ -212,14 +212,20 @@ export interface BarrierTerm {
 export interface CostModel {
   profile: ProfileId;
   unknownMode: UnknownMode;
+  /** Barriers treated as fixed: their terms are left out. */
+  fixed: ReadonlySet<string>;
   edgeTerms: readonly (readonly BarrierTerm[])[];
   nodeTerms: readonly (readonly BarrierTerm[])[];
+  /** Where each barrier with an effect for this profile applies (fixed ones included). */
+  elements: ReadonlyMap<string, { edges: readonly number[]; nodes: readonly number[] }>;
   edgeUnknown: Uint8Array;
   /** What the search minimises: barrier costs plus the unknown-mode handling. */
   edgeCost: Float64Array;
   /** Barrier costs only; the passable test uses this. */
   edgeCostKnown: Float64Array;
   nodeCost: Float64Array;
+  /** The configured unknown-segment multiplier ("penalty" mode). */
+  unknownFactor: number;
   /** Barriers whose edge or node is not in this graph (build-pack reports them). */
   missing: string[];
 }
@@ -230,6 +236,21 @@ export interface CostModelOptions {
   fixed?: ReadonlySet<string>;
 }
 
+/** Recomputes edge i's two costs from its (unfixed) terms. */
+function setEdgeCost(g: RoutingGraph, m: CostModel, i: number): void {
+  const terms = m.edgeTerms[i]!.map((x) => x.term);
+  const len = g.edgeLength[i]!;
+  const known = combineCost(len, terms);
+  m.edgeCostKnown[i] = known;
+  if (m.edgeUnknown[i] === 0 || m.unknownMode === 'passable') m.edgeCost[i] = known;
+  else if (m.unknownMode === 'blocked') m.edgeCost[i] = Infinity;
+  else m.edgeCost[i] = combineCost(len, [...terms, { kind: 'multiply', factor: m.unknownFactor }]);
+}
+
+function setNodeCost(m: CostModel, i: number): void {
+  m.nodeCost[i] = combineCost(0, m.nodeTerms[i]!.map((x) => x.term));
+}
+
 export function buildCostModel(
   g: RoutingGraph,
   barriers: readonly Barrier[],
@@ -238,51 +259,108 @@ export function buildCostModel(
   config: ProfilesConfig,
   opts: CostModelOptions,
 ): CostModel {
+  const fixed = opts.fixed ?? new Set<string>();
   const edgeTerms: BarrierTerm[][] = g.edges.map(() => []);
   const nodeTerms: BarrierTerm[][] = g.nodes.map(() => []);
+  const elements = new Map<string, { edges: number[]; nodes: number[] }>();
   const missing: string[] = [];
 
   for (const b of barriers) {
-    if (opts.fixed?.has(b.id)) continue;
     const effect = b.affects[profile];
     if (effect.kind === 'none') continue;
     const where = b.at.kind === 'stretch' ? 'stretch' : 'point';
     const t: BarrierTerm = { barrierId: b.id, effect, term: costTerm(effect, where, config) };
+    const el = { edges: [] as number[], nodes: [] as number[] };
     const at = b.at;
     if (at.kind === 'node') {
       const i = g.nodeIndex.get(at.nodeId);
       if (i === undefined) missing.push(b.id);
-      else nodeTerms[i]!.push(t);
+      else el.nodes.push(i);
     } else {
       const ids = at.kind === 'edge_point' ? [at.edgeId] : at.edgeIds;
       for (const id of ids) {
         const i = g.edgeIndex.get(id);
         if (i === undefined) missing.push(b.id);
-        else edgeTerms[i]!.push(t);
+        else el.edges.push(i);
       }
     }
+    elements.set(b.id, el);
+    if (fixed.has(b.id)) continue;
+    for (const i of el.edges) edgeTerms[i]!.push(t);
+    for (const i of el.nodes) nodeTerms[i]!.push(t);
   }
 
-  const unknownFactor = config.penaltyLevels[config.unknownPenalty.level].multiplier;
   const edgeUnknown = new Uint8Array(g.edges.length);
-  const edgeCost = new Float64Array(g.edges.length);
-  const edgeCostKnown = new Float64Array(g.edges.length);
   g.edges.forEach((e, i) => {
-    const terms = edgeTerms[i]!.map((x) => x.term);
-    const known = combineCost(e.lengthM, terms);
-    const unknown = (confidence.get(e.id)?.[profile] ?? 'unknown') === 'unknown';
-    edgeUnknown[i] = unknown ? 1 : 0;
-    edgeCostKnown[i] = known;
-    if (!unknown || opts.unknownMode === 'passable') edgeCost[i] = known;
-    else if (opts.unknownMode === 'blocked') edgeCost[i] = Infinity;
-    else edgeCost[i] = combineCost(e.lengthM, [...terms, { kind: 'multiply', factor: unknownFactor }]);
+    edgeUnknown[i] = (confidence.get(e.id)?.[profile] ?? 'unknown') === 'unknown' ? 1 : 0;
   });
-  const nodeCost = new Float64Array(g.nodes.length);
-  nodeTerms.forEach((terms, i) => {
-    nodeCost[i] = combineCost(0, terms.map((x) => x.term));
-  });
+  const m: CostModel = {
+    profile,
+    unknownMode: opts.unknownMode,
+    fixed,
+    edgeTerms,
+    nodeTerms,
+    elements,
+    edgeUnknown,
+    edgeCost: new Float64Array(g.edges.length),
+    edgeCostKnown: new Float64Array(g.edges.length),
+    nodeCost: new Float64Array(g.nodes.length),
+    unknownFactor: config.penaltyLevels[config.unknownPenalty.level].multiplier,
+    missing,
+  };
+  for (let i = 0; i < g.edges.length; i++) setEdgeCost(g, m, i);
+  for (let i = 0; i < g.nodes.length; i++) setNodeCost(m, i);
+  return m;
+}
 
-  return { profile, unknownMode: opts.unknownMode, edgeTerms, nodeTerms, edgeUnknown, edgeCost, edgeCostKnown, nodeCost, missing };
+/**
+ * A copy of `model` with more barriers fixed, recomputing only the edges and nodes they touch.
+ * Same result as building the model again with the larger fixed set (tested), but much cheaper:
+ * the ranking calls it for every candidate fix.
+ */
+export function withFixes(g: RoutingGraph, model: CostModel, barrierIds: Iterable<string>): CostModel {
+  const fixed = new Set(model.fixed);
+  const touchedEdges = new Set<number>();
+  const touchedNodes = new Set<number>();
+  for (const id of barrierIds) {
+    if (fixed.has(id)) continue;
+    fixed.add(id);
+    const el = model.elements.get(id);
+    if (!el) continue; // no effect for this profile
+    for (const i of el.edges) touchedEdges.add(i);
+    for (const i of el.nodes) touchedNodes.add(i);
+  }
+  const edgeTerms = model.edgeTerms.slice();
+  const nodeTerms = model.nodeTerms.slice();
+  for (const i of touchedEdges) edgeTerms[i] = edgeTerms[i]!.filter((t) => !fixed.has(t.barrierId));
+  for (const i of touchedNodes) nodeTerms[i] = nodeTerms[i]!.filter((t) => !fixed.has(t.barrierId));
+  const m: CostModel = {
+    ...model,
+    fixed,
+    edgeTerms,
+    nodeTerms,
+    edgeCost: model.edgeCost.slice(),
+    edgeCostKnown: model.edgeCostKnown.slice(),
+    nodeCost: model.nodeCost.slice(),
+  };
+  for (const i of touchedEdges) setEdgeCost(g, m, i);
+  for (const i of touchedNodes) setNodeCost(m, i);
+  return m;
+}
+
+/**
+ * Cheapest cost from any source node to the first target reached, using the model's search costs;
+ * Infinity when unreachable. In "passable" and "blocked" modes this equals the barrier cost
+ * (costKnown) used by the passable test.
+ */
+export function bestCost(g: RoutingGraph, model: CostModel, sources: readonly number[], isTarget: Uint8Array): number {
+  const r = search(g, sources.map((node) => ({ node, startCost: 0 })), isTarget, model.edgeCost, model.nodeCost);
+  return r.target === -1 ? Infinity : r.dist[r.target]!;
+}
+
+/** Distances from a set of nodes to every node, with the given edge weights and no node costs. */
+export function distancesFrom(g: RoutingGraph, sources: readonly number[], edgeW: Float64Array): Float64Array {
+  return search(g, sources.map((node) => ({ node, startCost: 0 })), null, edgeW, null).dist;
 }
 
 // ------------------------------------------------------------------ trips

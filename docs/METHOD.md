@@ -68,8 +68,30 @@ the answer depends on paths nobody has checked.
   barrier; barriers with no known cost are not ranked.
 - **Fixes helping both groups:** a fix helps a group if it makes at least one trip passable for that group, or makes
   a trip that was already passable at least 10 % cheaper (placeholder). Fixes that help both are flagged and counted.
-- **Audit coverage:** the share of paths with at least one "checked" row, by count and by length, and the share
-  verified for each group.
+- **Audit coverage:** the share of the campus network (the main connected paths inside the site box; routing
+  still uses every path) with at least one "checked" row, by count and by length, and the share verified for each
+  group.
+- **Coverage along key trip routes:** for each group, the share of the key trips' route length that is verified,
+  estimated or unknown (weighted by trip weight; the headline routes; a blocked trip uses the route with the
+  fewest blocks). Trips with no route at all are listed, not counted. The segments still to verify, most-used
+  first, are the walk plan.
 - **Not yet measured:** how much trips blocked change if the penalty sizes are halved or doubled. The penalty sizes
   are placeholders and do affect which trips count as blocked.
+
+## Ranking fixes
+
+- **What it maximises:** weighted trips made passable, summed over both groups (trip weight × group weight; both
+  default to 1), in the headline (optimistic) mode. The pessimistic figure is reported for every step.
+- **How:** greedy, as in the reference prototype. Each step funds the fix with the most trips unlocked per dirham
+  that still fits the budget; if no single fix unlocks anything, it tries pairs of fixes (two barriers on the same
+  path only help together). Each step shows its gain for each group separately, so a fix that helps only one group
+  is visible, and flags fixes that help both.
+- **Budget:** the plan stays within the budget; the steps after it show what the next money would buy, and together
+  they give the curve of trips unlocked against cost.
+- **How good is greedy?** Choosing the best set of fixes within a budget is a knapsack-type problem, and greedy is a
+  heuristic. On 200 random test sites with 12 candidate fixes, compared with trying every subset: greedy found the
+  best plan on 91.5 % of the sites that had anything to unlock, reached 97.3 % of the best on average, and 25 % in
+  the worst case (a cheap fix with the best ratio used the budget a bigger fix needed). Trips that need three or
+  more fixes at once are only unlocked if the earlier fixes are chosen for other trips.
+- **Speed:** on the AUS graph with 20 candidate fixes and 40 test trips for both groups, ranking takes about 0.2 s.
 

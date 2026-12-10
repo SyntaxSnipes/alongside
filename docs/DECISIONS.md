@@ -293,3 +293,120 @@ group from the confidence rule. Measured over the edges in the site pack.
 **References are checked before any metric runs:** every trip's places, every entrance node and every trip set's
 trips must exist; all problems are listed at once. Every result carries `simulated`, computed from the barriers,
 checks, places and trip estimates actually used.
+
+## 2026-12-10 · M2 item 5: fix ranking
+
+**Greedy as in the reference prototype**, extended to two groups: each step takes the fix with the most weighted
+trips unlocked per dirham that fits in the budget left; if no single fix unlocks anything, the best pair (pair
+check). Objective = metrics' "unlocked" (trip weight × group weight, summed over groups). Ties: higher gain, then
+lower cost, then candidate order, so the plan is deterministic. After the budget is spent, greedy continues with no
+budget to give "next if the budget grows" and the curve of trips unlocked against cost.
+
+**Ranked in the headline (optimistic) mode**, following the approved headline; every step also reports the
+cumulative pessimistic figure. `mode: "pessimistic"` is a parameter if the builder wants to rank on it.
+
+**Exact speed-up, not a heuristic.** A fix can only unlock a trip if some route through it fits the trip's limit
+with every candidate fixed. That lower bound is computed once per trip and group (two searches), so each candidate
+re-routes only the blocked trips it could open. Fixes are applied to the cost model incrementally (`withFixes`).
+Both are tested against full re-evaluation on 60 random sites, and every plan step is re-checked by evaluating all
+trips; a mismatch throws.
+
+**Timing on AUS** (whole graph, 20 OSM-derived candidates, 40 simulated trips × 2 groups): 171 ms for the plan,
+about half of it the per-step re-checks. **No Web Worker needed for speed**; it stays on the cut list.
+
+**Greedy vs brute force** (`npm run bench-rank`): on 200 random sites with 12 candidate fixes, greedy matched the best
+plan on 151 of 165 (91.5 %), averaged 97.3 % of the best, worst 25.0 % (the classic case: a cheap fix with the best
+ratio uses budget a bigger fix needed). Reported in METHOD.md. Known limit: trips that need three or more fixes
+together are only unlocked if the earlier fixes are chosen for other trips.
+
+**Found while benchmarking:** the campus-network subset (edges whose midpoint is in the box) is not itself
+connected, so trips between its pieces come out "disconnected". build-pack must keep whole connected paths (to do
+there).
+
+## 2026-12-10 · M1 item 2: /audit form
+
+**Slim form, as agreed:** barrier and "checked, no barrier" records, location from the phone (GNSS) or typed, a
+location note when there is no fix, optional photo, saved on the phone, CSV/JSON export and import. **No map tap
+yet**: there is no offline map component until the owner dashboard; typed coordinates or a location note cover it.
+
+**Same rules as the CSV import.** The form's checks live in `src/core/audit-entry.ts` (pure, unit tested) and
+mirror `audit-csv.ts`; a record entered in the app, exported to CSV and imported back is unchanged (tested).
+
+**New location method `manual`** for coordinates typed into the app, kept apart from `csv` (typed into a
+spreadsheet) and `gnss` (the phone's location).
+
+**Merging ignores the capture method.** An app record exported to CSV comes back with method `csv`; comparing it
+as different content would have dropped both copies as a conflict on re-import. Found while building the import.
+
+**Import never removes the phone's own records:** if merging reports any error (e.g. a conflicting record id), the
+import is refused and the problems are listed; nothing is saved.
+
+**Storage:** IndexedDB, one audit file per site; the auditor's initials are remembered. If stored records ever fail
+to validate (e.g. after a schema change), they are copied to a backup key before a fresh list starts, so a new
+record never overwrites them silently. **Photos stay on the phone** (IndexedDB blob, key `photo:<site>:<id>`);
+exports carry the key, not the image.
+
+**Record ids** are `<initials>-NNN`, one more than the highest used by those initials on the phone. Two teammates
+with different initials never collide; the merge catches the rest.
+
+**Accessibility:** labelled fields, hints tied with `aria-describedby`, an error summary that takes focus and links
+to each field (links move focus themselves, since a `#id` href would change the hash route), errors marked with
+"Error:" text and a thick border (not colour alone), 44 px targets, a two-step delete, status messages in live
+regions. axe passes on the page with each form open (light and dark).
+
+**The campus path data is a separate cached file** (`?url` import, 1.1 MB, gzip 179 kB), not bundled into the
+JavaScript; the offline test now checks it loads with no network.
+
+## 2026-12-10: Site packs, the simulated sample site and the metrics command (Cut line A)
+
+**`build-pack` turns a site's facts into one pack** (`src/core/build-pack.ts`, pure and unit tested;
+`npm run build-pack -- --site <id>`). Steps: OSM-derived barriers; audit observations → barriers; each stretch
+resolved to the shortest mapped path between its ends (a warning if the path is more than 2× the straight line, as
+for checks); each checked stretch → one checked record per path segment; audit records replace OSM estimates of the
+same type within 10 m; place entrances given as coordinates snap to the nearest path node. Every reference is
+checked before a pack is written. Alternatives rejected: doing this in the app on load (slower start, and the
+numbers would depend on the app version rather than one reproducible file).
+
+**What is refused, not warned about:** files for another site; simulated records in an OSM site (unless
+`--allow-simulated`, and the pack is then labelled simulated); an entrance more than 25 m from every path node
+(almost always wrong coordinates); a trip naming a place that does not exist. A stretch whose ends are not connected
+is kept but left unplaced, so it is listed and never ranked.
+
+**The pack keeps every path from the import, not only the campus network.** Cutting it to the campus outline would
+break routes (the campus subset is not connected; found in the ranking benchmark). This also means coverage is
+currently counted over all 2,712 imported segments, including city roads outside the fence: see the open question
+in the M1 summary.
+
+**Packs are committed** (`data/sites/<site>/pack.json`) so the app builds without running the scripts. They are
+regenerated, never hand-edited.
+
+**Places file:** the team writes `data/sites/<site>/places.json` with entrances as coordinates (or a node id when
+picked from `osm-pois.json`), plus trips and trip sets. Without it the pack still builds, with no trip figures.
+
+**The simulated sample site** (`src/core/sample-site.ts`, `npm run make-sample-site`): 14 junctions in a 100 m grid,
+7 places, 12 trips in 3 sets, 12 barriers and 3 checked stretches. Everything is invented and marked simulated, and
+the graph has no OSM metadata. It sits at 0° N 0° E (in the sea) so it can never be mistaken for a real place. It is
+built through the same `build-pack` as the pilot, so the demo exercises the real pipeline. A test pins its figures,
+so an engine or config change that moves them is noticed.
+
+**`npm run metrics -- --site <id> [--budget AED]`** prints the six figures and writes them to
+`data/sites/<site>/metrics.json` so every quoted number can be reproduced. With no budget it lists every fix in
+ranked order. Simulated sites print a SIMULATED banner first; OSM sites end with the attribution line.
+
+## 2026-12-10: Coverage is measured over the campus network; new figure: coverage along key trip routes
+
+**Decided by the builder.** Audit coverage uses the campus network as its denominator: the largest connected
+network, counting segments whose midpoint is inside the site box (AUS: 2,507 segments, 80.5 km, the same view
+as the OSM coverage figures). Routing still uses every imported path. Rejected: all imported paths (111.8 km
+including city roads outside the fence, which would make any walk look like a tiny share).
+
+**New figure: coverage along key trip routes**, the one that matters for the walk. For each group, it is the share of
+key-route length that is verified, estimated or unknown, weighted by trip weight and given for all trips and for each
+trip set. Choices made:
+- **Which route:** the headline route (unknown paths passable), so this figure describes the same routes as "trips
+  blocked". A blocked trip uses the route crossing the fewest blocks, the one a fix would open.
+- **Trips with no route** (disconnected, or no usable entrance) are listed, not counted.
+- **Overlap:** a segment used by two trips counts in both, because each trip's traveller walks it.
+- **The walk plan:** the distinct segments on key routes not yet verified for either group, most-used first.
+  `npm run metrics` writes them to `data/sites/<site>/to-walk.geojson`, which opens in offline map apps. Every
+  feature is OSM geometry, so the file carries the ODbL attribution.

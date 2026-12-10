@@ -1,0 +1,818 @@
+{
+ "simulated": true,
+ "site": "sample",
+ "builtAt": "2026-12-10T16:50:20.308Z",
+ "budgetAED": null,
+ "barriersFound": {
+  "simulated": true,
+  "total": 12,
+  "byType": {
+   "kerb_not_dropped": 2,
+   "steps_no_ramp": 1,
+   "slope_steep": 1,
+   "uncontrolled_crossing": 1,
+   "signal_no_audible": 1,
+   "broken_paving": 1,
+   "narrow_or_obstruction": 1,
+   "tactile_missing_or_damaged": 1,
+   "head_height_obstruction": 1,
+   "no_shoreline": 1,
+   "dropped_kerb_no_tactile": 1
+  },
+  "byProfile": {
+   "wheelchair": 7,
+   "blv": 9
+  },
+  "affectsBoth": 4,
+  "byVerification": {
+   "verified": 11,
+   "estimated": 1,
+   "unknown": 0
+  },
+  "byProvenance": {
+   "simulated": 12
+  },
+  "needsCost": [
+   "audit:SIM-005",
+   "audit:SIM-008",
+   "audit:SIM-009",
+   "audit:SIM-010",
+   "audit:SIM-012"
+  ],
+  "noFix": [],
+  "unresolvedStretch": []
+ },
+ "tripsBlocked": {
+  "optimistic": [
+   {
+    "simulated": true,
+    "setId": null,
+    "name": "All trips",
+    "trips": 12,
+    "byProfile": {
+     "wheelchair": {
+      "count": 5,
+      "weighted": 5,
+      "tripIds": [
+       "dorm-a-to-library",
+       "dorm-b-to-library",
+       "bus-to-library",
+       "gate-to-dorm-a",
+       "dorm-b-to-clinic"
+      ]
+     },
+     "blv": {
+      "count": 1,
+      "weighted": 1,
+      "tripIds": [
+       "dorm-b-to-clinic"
+      ]
+     }
+    },
+    "anyGroup": {
+     "count": 5,
+     "weighted": 5,
+     "tripIds": [
+      "dorm-a-to-library",
+      "dorm-b-to-library",
+      "bus-to-library",
+      "gate-to-dorm-a",
+      "dorm-b-to-clinic"
+     ]
+    },
+    "bothGroups": {
+     "count": 1,
+     "weighted": 1,
+     "tripIds": [
+      "dorm-b-to-clinic"
+     ]
+    },
+    "objective": 6
+   },
+   {
+    "simulated": true,
+    "setId": "home-study",
+    "name": "Dorms to study places",
+    "trips": 4,
+    "byProfile": {
+     "wheelchair": {
+      "count": 2,
+      "weighted": 2,
+      "tripIds": [
+       "dorm-a-to-library",
+       "dorm-b-to-library"
+      ]
+     },
+     "blv": {
+      "count": 0,
+      "weighted": 0,
+      "tripIds": []
+     }
+    },
+    "anyGroup": {
+     "count": 2,
+     "weighted": 2,
+     "tripIds": [
+      "dorm-a-to-library",
+      "dorm-b-to-library"
+     ]
+    },
+    "bothGroups": {
+     "count": 0,
+     "weighted": 0,
+     "tripIds": []
+    },
+    "objective": 2
+   },
+   {
+    "simulated": true,
+    "setId": "arrive",
+    "name": "Gate and bus stop to buildings",
+    "trips": 6,
+    "byProfile": {
+     "wheelchair": {
+      "count": 2,
+      "weighted": 2,
+      "tripIds": [
+       "bus-to-library",
+       "gate-to-dorm-a"
+      ]
+     },
+     "blv": {
+      "count": 0,
+      "weighted": 0,
+      "tripIds": []
+     }
+    },
+    "anyGroup": {
+     "count": 2,
+     "weighted": 2,
+     "tripIds": [
+      "bus-to-library",
+      "gate-to-dorm-a"
+     ]
+    },
+    "bothGroups": {
+     "count": 0,
+     "weighted": 0,
+     "tripIds": []
+    },
+    "objective": 2
+   },
+   {
+    "simulated": true,
+    "setId": "health",
+    "name": "Dorms to the clinic",
+    "trips": 2,
+    "byProfile": {
+     "wheelchair": {
+      "count": 1,
+      "weighted": 1,
+      "tripIds": [
+       "dorm-b-to-clinic"
+      ]
+     },
+     "blv": {
+      "count": 1,
+      "weighted": 1,
+      "tripIds": [
+       "dorm-b-to-clinic"
+      ]
+     }
+    },
+    "anyGroup": {
+     "count": 1,
+     "weighted": 1,
+     "tripIds": [
+      "dorm-b-to-clinic"
+     ]
+    },
+    "bothGroups": {
+     "count": 1,
+     "weighted": 1,
+     "tripIds": [
+      "dorm-b-to-clinic"
+     ]
+    },
+    "objective": 2
+   }
+  ],
+  "pessimistic": [
+   {
+    "simulated": true,
+    "setId": null,
+    "name": "All trips",
+    "trips": 12,
+    "byProfile": {
+     "wheelchair": {
+      "count": 9,
+      "weighted": 9,
+      "tripIds": [
+       "dorm-a-to-classroom",
+       "dorm-b-to-classroom",
+       "dorm-a-to-library",
+       "dorm-b-to-library",
+       "gate-to-classroom",
+       "bus-to-classroom",
+       "bus-to-library",
+       "gate-to-dorm-a",
+       "dorm-b-to-clinic"
+      ]
+     },
+     "blv": {
+      "count": 7,
+      "weighted": 7,
+      "tripIds": [
+       "dorm-a-to-classroom",
+       "dorm-b-to-classroom",
+       "dorm-a-to-library",
+       "gate-to-classroom",
+       "bus-to-classroom",
+       "dorm-a-to-clinic",
+       "dorm-b-to-clinic"
+      ]
+     }
+    },
+    "anyGroup": {
+     "count": 10,
+     "weighted": 10,
+     "tripIds": [
+      "dorm-a-to-classroom",
+      "dorm-b-to-classroom",
+      "dorm-a-to-library",
+      "dorm-b-to-library",
+      "gate-to-classroom",
+      "bus-to-classroom",
+      "bus-to-library",
+      "gate-to-dorm-a",
+      "dorm-a-to-clinic",
+      "dorm-b-to-clinic"
+     ]
+    },
+    "bothGroups": {
+     "count": 6,
+     "weighted": 6,
+     "tripIds": [
+      "dorm-a-to-classroom",
+      "dorm-b-to-classroom",
+      "dorm-a-to-library",
+      "gate-to-classroom",
+      "bus-to-classroom",
+      "dorm-b-to-clinic"
+     ]
+    },
+    "objective": 16
+   },
+   {
+    "simulated": true,
+    "setId": "home-study",
+    "name": "Dorms to study places",
+    "trips": 4,
+    "byProfile": {
+     "wheelchair": {
+      "count": 4,
+      "weighted": 4,
+      "tripIds": [
+       "dorm-a-to-classroom",
+       "dorm-b-to-classroom",
+       "dorm-a-to-library",
+       "dorm-b-to-library"
+      ]
+     },
+     "blv": {
+      "count": 3,
+      "weighted": 3,
+      "tripIds": [
+       "dorm-a-to-classroom",
+       "dorm-b-to-classroom",
+       "dorm-a-to-library"
+      ]
+     }
+    },
+    "anyGroup": {
+     "count": 4,
+     "weighted": 4,
+     "tripIds": [
+      "dorm-a-to-classroom",
+      "dorm-b-to-classroom",
+      "dorm-a-to-library",
+      "dorm-b-to-library"
+     ]
+    },
+    "bothGroups": {
+     "count": 3,
+     "weighted": 3,
+     "tripIds": [
+      "dorm-a-to-classroom",
+      "dorm-b-to-classroom",
+      "dorm-a-to-library"
+     ]
+    },
+    "objective": 7
+   },
+   {
+    "simulated": true,
+    "setId": "arrive",
+    "name": "Gate and bus stop to buildings",
+    "trips": 6,
+    "byProfile": {
+     "wheelchair": {
+      "count": 4,
+      "weighted": 4,
+      "tripIds": [
+       "gate-to-classroom",
+       "bus-to-classroom",
+       "bus-to-library",
+       "gate-to-dorm-a"
+      ]
+     },
+     "blv": {
+      "count": 2,
+      "weighted": 2,
+      "tripIds": [
+       "gate-to-classroom",
+       "bus-to-classroom"
+      ]
+     }
+    },
+    "anyGroup": {
+     "count": 4,
+     "weighted": 4,
+     "tripIds": [
+      "gate-to-classroom",
+      "bus-to-classroom",
+      "bus-to-library",
+      "gate-to-dorm-a"
+     ]
+    },
+    "bothGroups": {
+     "count": 2,
+     "weighted": 2,
+     "tripIds": [
+      "gate-to-classroom",
+      "bus-to-classroom"
+     ]
+    },
+    "objective": 6
+   },
+   {
+    "simulated": true,
+    "setId": "health",
+    "name": "Dorms to the clinic",
+    "trips": 2,
+    "byProfile": {
+     "wheelchair": {
+      "count": 1,
+      "weighted": 1,
+      "tripIds": [
+       "dorm-b-to-clinic"
+      ]
+     },
+     "blv": {
+      "count": 2,
+      "weighted": 2,
+      "tripIds": [
+       "dorm-a-to-clinic",
+       "dorm-b-to-clinic"
+      ]
+     }
+    },
+    "anyGroup": {
+     "count": 2,
+     "weighted": 2,
+     "tripIds": [
+      "dorm-a-to-clinic",
+      "dorm-b-to-clinic"
+     ]
+    },
+    "bothGroups": {
+     "count": 1,
+     "weighted": 1,
+     "tripIds": [
+      "dorm-b-to-clinic"
+     ]
+    },
+    "objective": 3
+   }
+  ]
+ },
+ "auditCoverage": {
+  "simulated": true,
+  "scope": "campus_network",
+  "edges": 20,
+  "lengthM": 2000,
+  "walked": {
+   "edges": 10,
+   "lengthM": 1000,
+   "shareByCount": 0.5,
+   "shareByLength": 0.5
+  },
+  "verified": {
+   "wheelchair": {
+    "edges": 10,
+    "lengthM": 1000,
+    "shareByLength": 0.5
+   },
+   "blv": {
+    "edges": 5,
+    "lengthM": 500,
+    "shareByLength": 0.25
+   }
+  }
+ },
+ "routeCoverage": {
+  "simulated": true,
+  "sets": [
+   {
+    "setId": null,
+    "name": "All trips",
+    "byProfile": {
+     "wheelchair": {
+      "lengthM": 5300,
+      "share": {
+       "verified": 0.4339622641509434,
+       "estimated": 0.20754716981132076,
+       "unknown": 0.3584905660377358
+      },
+      "routed": 12,
+      "noRoute": []
+     },
+     "blv": {
+      "lengthM": 4100,
+      "share": {
+       "verified": 0.1951219512195122,
+       "estimated": 0.5609756097560976,
+       "unknown": 0.24390243902439024
+      },
+      "routed": 12,
+      "noRoute": []
+     }
+    }
+   },
+   {
+    "setId": "home-study",
+    "name": "Dorms to study places",
+    "byProfile": {
+     "wheelchair": {
+      "lengthM": 1600,
+      "share": {
+       "verified": 0.25,
+       "estimated": 0.375,
+       "unknown": 0.375
+      },
+      "routed": 4,
+      "noRoute": []
+     },
+     "blv": {
+      "lengthM": 1200,
+      "share": {
+       "verified": 0,
+       "estimated": 0.5,
+       "unknown": 0.5
+      },
+      "routed": 4,
+      "noRoute": []
+     }
+    }
+   },
+   {
+    "setId": "arrive",
+    "name": "Gate and bus stop to buildings",
+    "byProfile": {
+     "wheelchair": {
+      "lengthM": 2700,
+      "share": {
+       "verified": 0.4444444444444444,
+       "estimated": 0.14814814814814814,
+       "unknown": 0.4074074074074074
+      },
+      "routed": 6,
+      "noRoute": []
+     },
+     "blv": {
+      "lengthM": 2100,
+      "share": {
+       "verified": 0.2857142857142857,
+       "estimated": 0.5714285714285714,
+       "unknown": 0.14285714285714285
+      },
+      "routed": 6,
+      "noRoute": []
+     }
+    }
+   },
+   {
+    "setId": "health",
+    "name": "Dorms to the clinic",
+    "byProfile": {
+     "wheelchair": {
+      "lengthM": 1000,
+      "share": {
+       "verified": 0.7,
+       "estimated": 0.1,
+       "unknown": 0.2
+      },
+      "routed": 2,
+      "noRoute": []
+     },
+     "blv": {
+      "lengthM": 800,
+      "share": {
+       "verified": 0.25,
+       "estimated": 0.625,
+       "unknown": 0.125
+      },
+      "routed": 2,
+      "noRoute": []
+     }
+    }
+   }
+  ],
+  "toWalk": [
+   {
+    "edgeId": "sim:C1-D1",
+    "lengthM": 100,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:B1-C1",
+    "lengthM": 100,
+    "routes": 9,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:C0-C1",
+    "lengthM": 100,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:A2-B2",
+    "lengthM": 100,
+    "routes": 7,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:B1-B2",
+    "lengthM": 100,
+    "routes": 7,
+    "notVerifiedFor": [
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:B2-B3",
+    "lengthM": 100,
+    "routes": 6,
+    "notVerifiedFor": [
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:C1-C2",
+    "lengthM": 100,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:B3-C3",
+    "lengthM": 100,
+    "routes": 5,
+    "notVerifiedFor": [
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:A1-B1",
+    "lengthM": 100,
+    "routes": 4,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:B2-C2",
+    "lengthM": 100,
+    "routes": 4,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:C2-D2",
+    "lengthM": 100,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:A0-B0",
+    "lengthM": 100,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:B0-B1",
+    "lengthM": 100,
+    "routes": 2,
+    "notVerifiedFor": [
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "sim:C2-C3",
+    "lengthM": 100,
+    "routes": 1,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   }
+  ],
+  "network": {
+   "edges": 19,
+   "lengthM": 1900,
+   "notVerified": {
+    "wheelchair": {
+     "edges": 10,
+     "lengthM": 1000
+    },
+    "blv": {
+     "edges": 14,
+     "lengthM": 1400
+    }
+   }
+  }
+ },
+ "ranking": {
+  "simulated": true,
+  "mode": "optimistic",
+  "budgetAED": null,
+  "plan": [
+   {
+    "barrierIds": [
+     "audit:SIM-007"
+    ],
+    "viaPairCheck": false,
+    "costAED": 2000,
+    "cumulativeCostAED": 2000,
+    "unlocked": 2,
+    "cumulativeUnlocked": {
+     "optimistic": 2,
+     "pessimistic": 2
+    },
+    "perAED": 0.001,
+    "per10kAED": 10,
+    "byProfile": {
+     "wheelchair": {
+      "unlocked": [
+       "bus-to-library"
+      ],
+      "unlockedWeighted": 1,
+      "cheaper": [
+       "bus-to-classroom"
+      ],
+      "helps": true
+     },
+     "blv": {
+      "unlocked": [
+       "dorm-b-to-clinic"
+      ],
+      "unlockedWeighted": 1,
+      "cheaper": [
+       "dorm-a-to-clinic"
+      ],
+      "helps": true
+     }
+    },
+    "helpsBoth": true,
+    "withinBudget": true
+   },
+   {
+    "barrierIds": [
+     "audit:SIM-011"
+    ],
+    "viaPairCheck": false,
+    "costAED": 6000,
+    "cumulativeCostAED": 8000,
+    "unlocked": 3,
+    "cumulativeUnlocked": {
+     "optimistic": 5,
+     "pessimistic": 3
+    },
+    "perAED": 0.0005,
+    "per10kAED": 5,
+    "byProfile": {
+     "wheelchair": {
+      "unlocked": [
+       "dorm-a-to-library",
+       "dorm-b-to-library",
+       "dorm-b-to-clinic"
+      ],
+      "unlockedWeighted": 3,
+      "cheaper": [
+       "bus-to-dorm-b",
+       "dorm-a-to-clinic"
+      ],
+      "helps": true
+     },
+     "blv": {
+      "unlocked": [],
+      "unlockedWeighted": 0,
+      "cheaper": [],
+      "helps": false
+     }
+    },
+    "helpsBoth": false,
+    "withinBudget": true
+   },
+   {
+    "barrierIds": [
+     "audit:SIM-001"
+    ],
+    "viaPairCheck": false,
+    "costAED": 6000,
+    "cumulativeCostAED": 14000,
+    "unlocked": 1,
+    "cumulativeUnlocked": {
+     "optimistic": 6,
+     "pessimistic": 5
+    },
+    "perAED": 0.00016666666666666666,
+    "per10kAED": 1.6666666666666665,
+    "byProfile": {
+     "wheelchair": {
+      "unlocked": [
+       "gate-to-dorm-a"
+      ],
+      "unlockedWeighted": 1,
+      "cheaper": [
+       "gate-to-classroom"
+      ],
+      "helps": true
+     },
+     "blv": {
+      "unlocked": [],
+      "unlockedWeighted": 0,
+      "cheaper": [],
+      "helps": false
+     }
+    },
+    "helpsBoth": false,
+    "withinBudget": true
+   }
+  ],
+  "more": [],
+  "spentAED": 14000,
+  "unlocked": {
+   "optimistic": 6,
+   "pessimistic": 5
+  },
+  "blockedToday": {
+   "optimistic": 6,
+   "pessimistic": 16
+  },
+  "candidates": 7
+ },
+ "curve": [
+  {
+   "costAED": 0,
+   "unlocked": 0
+  },
+  {
+   "costAED": 2000,
+   "unlocked": 2
+  },
+  {
+   "costAED": 8000,
+   "unlocked": 5
+  },
+  {
+   "costAED": 14000,
+   "unlocked": 6
+  }
+ ]
+}

@@ -20,6 +20,8 @@ test('after the first load, the app reloads and navigates with no network', asyn
 
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Field audit' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Field audit');
+  // The campus path data (a separate 1 MB file) also comes from the cache.
+  await expect(page.getByText(/Path data ready/)).toBeVisible();
 
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible"'))).toBe(true);

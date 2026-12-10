@@ -91,6 +91,14 @@ EX-003,barrier,2026-12-11,EX,25.30950,55.49010,5,25.30960,55.49040,"path behind 
 EX-004,barrier,2026-12-11,EX,25.31010,55.48900,,,,"steps up to the east entrance of building C",steps_no_ramp,,,,4,,,estimated,memory,,,"handrail on one side; not seen today"
 ```
 
+## Using the app instead of paper
+
+Open ButterflyNAV once with a connection (it then works offline) and go to **Field audit**. Enter your initials,
+then **Record a barrier** or **Record a checked stretch**. **Use my location** fills in the coordinates and their
+accuracy; with no signal, type them or describe the place in the location note. The form shows how far the point
+is from the nearest mapped path. Records stay on the phone. At the end of the walk, **Export CSV** (or JSON) and
+send the file; teammates' files can be imported to combine them. Photos stay on the phone.
+
 ## After the walk
 
 Put everyone's CSV files in `data/sites/aus/audits/` and run:
@@ -102,3 +110,13 @@ npm run import-audit -- --site aus data/sites/aus/audits/*.csv
 It lists every problem by file, row and column (rows with errors are left out until fixed), points recorded far
 from any mapped path, and possible duplicates (same barrier type within 10 m). **Fix problems in the CSV and run it
 again**, the same day if you can, while you still remember the spots. Nothing is deleted automatically.
+
+When the import is clean, build the site pack and print the figures:
+
+```
+npm run build-pack -- --site aus
+npm run metrics -- --site aus
+```
+
+`build-pack` reports stretches that may have bent (record them as two rows next time) and checks whose ends are not
+on connected paths.

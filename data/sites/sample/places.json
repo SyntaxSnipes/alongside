@@ -1,0 +1,200 @@
+{
+ "kind": "butterflynav-places",
+ "siteId": "sample",
+ "places": [
+  {
+   "id": "dorm-a",
+   "name": "Dorm A",
+   "category": "dorm",
+   "entrances": [
+    {
+     "nodeId": "sim:A0",
+     "accessibleEntrance": true
+    }
+   ],
+   "provenance": "simulated"
+  },
+  {
+   "id": "dorm-b",
+   "name": "Dorm B",
+   "category": "dorm",
+   "entrances": [
+    {
+     "nodeId": "sim:C0",
+     "accessibleEntrance": true
+    }
+   ],
+   "provenance": "simulated"
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "category": "library",
+   "entrances": [
+    {
+     "nodeId": "sim:C2",
+     "accessibleEntrance": true
+    }
+   ],
+   "provenance": "simulated"
+  },
+  {
+   "id": "classroom",
+   "name": "Classroom block",
+   "category": "classroom",
+   "entrances": [
+    {
+     "nodeId": "sim:D1",
+     "accessibleEntrance": true
+    },
+    {
+     "nodeId": "sim:D2",
+     "accessibleEntrance": false
+    }
+   ],
+   "provenance": "simulated"
+  },
+  {
+   "id": "clinic",
+   "name": "Clinic",
+   "category": "clinic",
+   "entrances": [
+    {
+     "nodeId": "sim:C3",
+     "accessibleEntrance": null
+    }
+   ],
+   "provenance": "simulated"
+  },
+  {
+   "id": "gate",
+   "name": "Main gate",
+   "category": "gate",
+   "entrances": [
+    {
+     "nodeId": "sim:A2",
+     "accessibleEntrance": true
+    }
+   ],
+   "provenance": "simulated"
+  },
+  {
+   "id": "bus",
+   "name": "Bus stop",
+   "category": "bus_stop",
+   "entrances": [
+    {
+     "nodeId": "sim:A3",
+     "accessibleEntrance": true
+    }
+   ],
+   "provenance": "simulated"
+  }
+ ],
+ "trips": [
+  {
+   "id": "dorm-a-to-classroom",
+   "from": "dorm-a",
+   "to": "classroom",
+   "weight": 1
+  },
+  {
+   "id": "dorm-b-to-classroom",
+   "from": "dorm-b",
+   "to": "classroom",
+   "weight": 1
+  },
+  {
+   "id": "dorm-a-to-library",
+   "from": "dorm-a",
+   "to": "library",
+   "weight": 1
+  },
+  {
+   "id": "dorm-b-to-library",
+   "from": "dorm-b",
+   "to": "library",
+   "weight": 1
+  },
+  {
+   "id": "gate-to-classroom",
+   "from": "gate",
+   "to": "classroom",
+   "weight": 1
+  },
+  {
+   "id": "bus-to-classroom",
+   "from": "bus",
+   "to": "classroom",
+   "weight": 1
+  },
+  {
+   "id": "bus-to-library",
+   "from": "bus",
+   "to": "library",
+   "weight": 1
+  },
+  {
+   "id": "bus-to-clinic",
+   "from": "bus",
+   "to": "clinic",
+   "weight": 1
+  },
+  {
+   "id": "gate-to-dorm-a",
+   "from": "gate",
+   "to": "dorm-a",
+   "weight": 1
+  },
+  {
+   "id": "bus-to-dorm-b",
+   "from": "bus",
+   "to": "dorm-b",
+   "weight": 1
+  },
+  {
+   "id": "dorm-a-to-clinic",
+   "from": "dorm-a",
+   "to": "clinic",
+   "weight": 1
+  },
+  {
+   "id": "dorm-b-to-clinic",
+   "from": "dorm-b",
+   "to": "clinic",
+   "weight": 1
+  }
+ ],
+ "tripSets": [
+  {
+   "id": "home-study",
+   "name": "Dorms to study places",
+   "tripIds": [
+    "dorm-a-to-classroom",
+    "dorm-b-to-classroom",
+    "dorm-a-to-library",
+    "dorm-b-to-library"
+   ]
+  },
+  {
+   "id": "arrive",
+   "name": "Gate and bus stop to buildings",
+   "tripIds": [
+    "gate-to-classroom",
+    "bus-to-classroom",
+    "bus-to-library",
+    "bus-to-clinic",
+    "gate-to-dorm-a",
+    "bus-to-dorm-b"
+   ]
+  },
+  {
+   "id": "health",
+   "name": "Dorms to the clinic",
+   "tripIds": [
+    "dorm-a-to-clinic",
+    "dorm-b-to-clinic"
+   ]
+  }
+ ]
+}

@@ -49,6 +49,14 @@ describe('mergeAudits', () => {
     expect(r.reimported).toEqual(['MA-001']);
   });
 
+  it('treats an app record and its CSV export as the same record (only the capture method differs)', () => {
+    const fromApp = { ...obs('MA-001'), location: { from: BASE, method: 'gnss' as const } };
+    const r = mergeAudits([file('phone', [fromApp]), file('ma.csv', [obs('MA-001')])], 10);
+    expect(r.issues).toEqual([]);
+    expect(r.reimported).toEqual(['MA-001']);
+    expect(r.merged?.observations).toEqual([fromApp]); // the first file's copy is kept
+  });
+
   it('leaves out a record id whose content differs between files, naming both', () => {
     const r = mergeAudits([file('ma.csv', [obs('MA-001')]), file('ma-v2.csv', [obs('MA-001', north(3))])], 10);
     expect(r.issues).toEqual([

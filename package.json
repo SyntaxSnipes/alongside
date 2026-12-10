@@ -17,7 +17,11 @@
     "e2e": "playwright test",
     "import-osm": "tsx scripts/import-osm.ts",
     "import-audit": "tsx scripts/import-audit.ts",
-    "bench-route": "tsx scripts/bench-route.ts"
+    "bench-route": "tsx scripts/bench-route.ts",
+    "bench-rank": "tsx scripts/bench-rank.ts",
+    "build-pack": "tsx scripts/build-pack.ts",
+    "make-sample-site": "tsx scripts/make-sample-site.ts",
+    "metrics": "tsx scripts/metrics.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "5.3.1",

@@ -1,0 +1,187 @@
+{
+ "simulated": false,
+ "site": "aus",
+ "builtAt": "2026-12-10T16:48:00.877Z",
+ "budgetAED": null,
+ "barriersFound": {
+  "simulated": false,
+  "total": 20,
+  "byType": {
+   "uncontrolled_crossing": 10,
+   "steps_no_ramp": 10
+  },
+  "byProfile": {
+   "wheelchair": 20,
+   "blv": 20
+  },
+  "affectsBoth": 20,
+  "byVerification": {
+   "verified": 0,
+   "estimated": 20,
+   "unknown": 0
+  },
+  "byProvenance": {
+   "osm": 20
+  },
+  "needsCost": [],
+  "noFix": [],
+  "unresolvedStretch": []
+ },
+ "tripsBlocked": {
+  "optimistic": [
+   {
+    "simulated": false,
+    "setId": null,
+    "name": "All trips",
+    "trips": 0,
+    "byProfile": {
+     "wheelchair": {
+      "count": 0,
+      "weighted": 0,
+      "tripIds": []
+     },
+     "blv": {
+      "count": 0,
+      "weighted": 0,
+      "tripIds": []
+     }
+    },
+    "anyGroup": {
+     "count": 0,
+     "weighted": 0,
+     "tripIds": []
+    },
+    "bothGroups": {
+     "count": 0,
+     "weighted": 0,
+     "tripIds": []
+    },
+    "objective": 0
+   }
+  ],
+  "pessimistic": [
+   {
+    "simulated": false,
+    "setId": null,
+    "name": "All trips",
+    "trips": 0,
+    "byProfile": {
+     "wheelchair": {
+      "count": 0,
+      "weighted": 0,
+      "tripIds": []
+     },
+     "blv": {
+      "count": 0,
+      "weighted": 0,
+      "tripIds": []
+     }
+    },
+    "anyGroup": {
+     "count": 0,
+     "weighted": 0,
+     "tripIds": []
+    },
+    "bothGroups": {
+     "count": 0,
+     "weighted": 0,
+     "tripIds": []
+    },
+    "objective": 0
+   }
+  ]
+ },
+ "auditCoverage": {
+  "simulated": false,
+  "scope": "campus_network",
+  "edges": 2507,
+  "lengthM": 80532.43500000001,
+  "walked": {
+   "edges": 0,
+   "lengthM": 0,
+   "shareByCount": 0,
+   "shareByLength": 0
+  },
+  "verified": {
+   "wheelchair": {
+    "edges": 0,
+    "lengthM": 0,
+    "shareByLength": 0
+   },
+   "blv": {
+    "edges": 0,
+    "lengthM": 0,
+    "shareByLength": 0
+   }
+  }
+ },
+ "routeCoverage": {
+  "simulated": false,
+  "sets": [
+   {
+    "setId": null,
+    "name": "All trips",
+    "byProfile": {
+     "wheelchair": {
+      "lengthM": 0,
+      "share": {
+       "verified": 0,
+       "estimated": 0,
+       "unknown": 0
+      },
+      "routed": 0,
+      "noRoute": []
+     },
+     "blv": {
+      "lengthM": 0,
+      "share": {
+       "verified": 0,
+       "estimated": 0,
+       "unknown": 0
+      },
+      "routed": 0,
+      "noRoute": []
+     }
+    }
+   }
+  ],
+  "toWalk": [],
+  "network": {
+   "edges": 0,
+   "lengthM": 0,
+   "notVerified": {
+    "wheelchair": {
+     "edges": 0,
+     "lengthM": 0
+    },
+    "blv": {
+     "edges": 0,
+     "lengthM": 0
+    }
+   }
+  }
+ },
+ "ranking": {
+  "simulated": false,
+  "mode": "optimistic",
+  "budgetAED": null,
+  "plan": [],
+  "more": [],
+  "spentAED": 0,
+  "unlocked": {
+   "optimistic": 0,
+   "pessimistic": 0
+  },
+  "blockedToday": {
+   "optimistic": 0,
+   "pessimistic": 0
+  },
+  "candidates": 20
+ },
+ "curve": [
+  {
+   "costAED": 0,
+   "unlocked": 0
+  }
+ ]
+}

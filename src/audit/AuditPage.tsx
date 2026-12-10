@@ -1,3 +1,166 @@
+import { useEffect, useRef, useState } from 'react';
+import { AUDIT_DEFAULTS } from '../core/audit-config';
+import { addCheck, addObservation, nextRecordId, removeRecord } from '../core/audit-entry';
+import type { AuditFile } from '../core/schema';
+import { SITES, localToday, useGraph } from '../app/sites';
+import { BarrierEntry } from './BarrierEntry';
+import { CheckEntry } from './CheckEntry';
+import { ImportExport } from './ImportExport';
+import { RecordList } from './RecordList';
+import { deletePhoto, getSetting, loadAudit, saveAudit, savePhoto, setSetting } from './store';
+
+const INITIALS = /^[A-Z]{2,4}$/;
+
 export function AuditPage() {
-  return <p className="placeholder">Not built yet. Planned for milestone M1.</p>;
+  const site = SITES[0]!;
+  const graph = useGraph(site);
+  const [file, setFile] = useState<AuditFile | undefined>();
+  const [problem, setProblem] = useState<string | undefined>();
+  const [initials, setInitials] = useState('');
+  const [initialsError, setInitialsError] = useState(false);
+  const [mode, setMode] = useState<'none' | 'barrier' | 'check'>('none');
+  const [status, setStatus] = useState('');
+  const statusRef = useRef<HTMLDivElement>(null);
+  const date = localToday();
+
+  useEffect(() => {
+    void loadAudit(site.id).then((r) => {
+      setFile(r.file);
+      setProblem(r.problem);
+    });
+    void getSetting('auditor').then((v) => v && setInitials(v));
+  }, [site.id]);
+
+  const persist = async (next: AuditFile, message: string) => {
+    setFile(next);
+    try {
+      await saveAudit(next);
+      setStatus(message);
+    } catch {
+      setStatus('Could not save on this phone. Export your records now so they are not lost.');
+    }
+    statusRef.current?.focus();
+  };
+
+  const start = (m: 'barrier' | 'check') => {
+    if (!INITIALS.test(initials)) {
+      setInitialsError(true);
+      document.getElementById('initials')?.focus();
+      return;
+    }
+    setInitialsError(false);
+    void setSetting('auditor', initials);
+    setStatus('');
+    setMode(m);
+  };
+
+  if (!file) return <p role="status">Loading the records saved on this phone…</p>;
+  const ctx = { date, auditor: initials, bbox: site.bbox, provenance: site.simulated ? ('simulated' as const) : ('audit' as const) };
+  const id = nextRecordId(file, initials);
+  const saved = (rid: string, warnings: string[]) => `Saved ${rid} on this phone.${warnings.length ? ` Check: ${warnings.join(' ')}` : ''}`;
+
+  return (
+    <>
+      <p>
+        Site: <strong>{site.name}</strong>.{' '}
+        {graph.status === 'ready' && `Path data ready (${graph.data.graph.edges.length.toLocaleString('en')} paths).`}
+        {graph.status === 'loading' && 'Loading path data…'}
+        {graph.status === 'error' && `Path data could not be loaded: ${graph.message}. You can still record; locations are checked later.`}
+      </p>
+      {problem && (
+        <div className="notice problem" role="alert">
+          {problem}
+        </div>
+      )}
+
+      <section aria-labelledby="setup-title">
+        <h2 id="setup-title">Before you start</h2>
+        <div className="row">
+          <div className="field">
+            <label htmlFor="initials">
+              Your initials <span className="hint">2 to 4 capital letters; they start each record id</span>
+            </label>
+            <input
+              id="initials"
+              autoComplete="off"
+              autoCapitalize="characters"
+              maxLength={4}
+              value={initials}
+              aria-invalid={initialsError ? true : undefined}
+              aria-describedby={initialsError ? 'initials-error' : undefined}
+              onChange={(e) => setInitials(e.target.value.toUpperCase().replace(/[^A-Z]/g, ''))}
+            />
+            {initialsError && (
+              <p id="initials-error" className="field-error">
+                <strong>Error:</strong> Enter your initials first: 2 to 4 capital letters.
+              </p>
+            )}
+          </div>
+          <div className="field">
+            <p className="label-like">Date</p>
+            <p>{date} (this phone's date)</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="status-box" role="status" tabIndex={-1} ref={statusRef}>
+        {status}
+      </div>
+
+      {mode === 'none' && (
+        <div className="actions">
+          <button type="button" className="primary" onClick={() => start('barrier')}>
+            Record a barrier
+          </button>
+          <button type="button" onClick={() => start('check')}>
+            Record a checked stretch (no barrier)
+          </button>
+        </div>
+      )}
+      {mode === 'barrier' && (
+        <BarrierEntry
+          ctx={ctx}
+          id={id}
+          siteId={site.id}
+          graph={graph}
+          maxSnapM={AUDIT_DEFAULTS.maxSnapM.value}
+          onCancel={() => setMode('none')}
+          onSave={(o, warnings, photo) => {
+            setMode('none');
+            void (async () => {
+              if (photo && o.photoRef) await savePhoto(o.photoRef, photo);
+              await persist(addObservation(file, o), saved(o.id, warnings));
+            })();
+          }}
+        />
+      )}
+      {mode === 'check' && (
+        <CheckEntry
+          ctx={ctx}
+          id={id}
+          graph={graph}
+          maxSnapM={AUDIT_DEFAULTS.maxSnapM.value}
+          onCancel={() => setMode('none')}
+          onSave={(c, warnings) => {
+            setMode('none');
+            void persist(addCheck(file, c), saved(c.id, warnings));
+          }}
+        />
+      )}
+
+      <section aria-labelledby="records-title">
+        <h2 id="records-title">Records on this phone ({file.observations.length + file.checks.length})</h2>
+        <RecordList
+          file={file}
+          onDelete={(rid) => {
+            const photoRef = file.observations.find((o) => o.id === rid)?.photoRef;
+            if (photoRef) void deletePhoto(photoRef);
+            void persist(removeRecord(file, rid), `Deleted ${rid}.`);
+          }}
+        />
+      </section>
+
+      <ImportExport file={file} bbox={site.bbox} initials={initials} onMerged={(merged) => void persist(merged, 'Import saved on this phone.')} />
+    </>
+  );
 }

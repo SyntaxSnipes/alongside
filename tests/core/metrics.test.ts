@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   allFixImpacts,
   auditCoverage,
+  routeCoverage,
   barriersFound,
   buildMetricsContext,
   evaluateTrips,
@@ -317,6 +318,7 @@ describe('6. audit coverage', () => {
   it('walked = edges with a checked row; verified per group from the confidence rule', () => {
     expect(auditCoverage(ctx)).toEqual({
       simulated: false,
+      scope: 'all_paths',
       edges: 7,
       lengthM: 580,
       walked: { edges: 2, lengthM: 220, shareByCount: 2 / 7, shareByLength: 220 / 580 }, // e1 + e3
@@ -326,5 +328,77 @@ describe('6. audit coverage', () => {
         blv: { edges: 1, lengthM: 100, shareByLength: 100 / 580 },
       },
     });
+  });
+});
+
+describe('6. audit coverage over the campus network', () => {
+  it('with a bbox, counts only main-network edges whose midpoint is inside it; routing still uses every path', () => {
+    // A(0,0) — B(0,0.001) — C(0,0.002), plus a separate fragment D — E inside the box.
+    // bbox east 0.0012: A-B's midpoint (lon 0.0005) is inside, B-C's (0.0015) outside; D-E is not in the main network.
+    const at = (id: string, lat: number, lon: number) => GraphNode.parse({ id, lat, lon, x: 0, y: 0, kind: 'junction' });
+    const c = buildMetricsContext({
+      nodes: [at('A', 0, 0), at('B', 0, 0.001), at('C', 0, 0.002), at('D', 0.001, 0), at('E', 0.001, 0.0005)],
+      edges: [edge('ab', 'A', 'B', 100), edge('bc', 'B', 'C', 100), edge('de', 'D', 'E', 50)],
+      barriers: [], checks: [check('k', 'ab', [...Aspect.options])], places: [], trips: [], tripSets: [], config,
+      bbox: { south: -0.0005, west: -0.0005, north: 0.0015, east: 0.0012 },
+    });
+    expect(auditCoverage(c)).toMatchObject({ scope: 'campus_network', edges: 1, lengthM: 100, walked: { shareByLength: 1 } });
+    expect(c.g.edges).toHaveLength(3);
+  });
+});
+
+describe('7. coverage along key trip routes', () => {
+  // P —e1 100— Q —e2 200— R —e3 100— S        X —e4 50— Y (not connected)
+  // e1 checked for everything (verified, both groups); e2 checked for steps only (estimated);
+  // e3 and e4 untagged and unchecked (unknown).
+  // Places: p at P, r at R, s at S (entrance unknown), x at X, q at Q (not step-free).
+  // Trips: t1 p→s (weight 2), t2 p→r, t3 p→x (no route), t4 p→q (no usable entrance for wheelchair users).
+  const c = buildMetricsContext({
+    nodes: ['P', 'Q', 'R', 'S', 'X', 'Y'].map((id) => GraphNode.parse({ id, lat: 0, lon: 0, x: 0, y: 0, kind: 'junction' })),
+    edges: [edge('e1', 'P', 'Q', 100, false), edge('e2', 'Q', 'R', 200, false), edge('e3', 'R', 'S', 100, false), edge('e4', 'X', 'Y', 50, false)],
+    barriers: [],
+    checks: [check('k1', 'e1', [...Aspect.options]), check('k2', 'e2', ['steps'])],
+    places: [place('p', 'dorm', [['P', true]]), place('q', 'library', [['Q', false]]), place('r', 'classroom', [['R', true]]),
+      place('s', 'clinic', [['S', null]]), place('x', 'other', [['X', true]])],
+    trips: [{ id: 't1', from: 'p', to: 's', weight: 2 }, { id: 't2', from: 'p', to: 'r', weight: 1 },
+      { id: 't3', from: 'p', to: 'x', weight: 1 }, { id: 't4', from: 'p', to: 'q', weight: 1 }],
+    tripSets: [{ id: 'a', name: 'A', tripIds: ['t1', 't2'] }, { id: 'b', name: 'B', tripIds: ['t3', 't4'] }],
+    config,
+  });
+  const rc = routeCoverage(c);
+
+  it('shares of route length, weighted by trip weight, per group', () => {
+    // Wheelchair: t1 = 2 × (100 v + 200 e + 100 u), t2 = 100 v + 200 e → 300 v, 600 e, 200 u of 1,100 m.
+    expect(rc.sets[0]!.byProfile.wheelchair).toEqual({
+      lengthM: 1100, share: { verified: 3 / 11, estimated: 6 / 11, unknown: 2 / 11 }, routed: 2, noRoute: ['t3', 't4'],
+    });
+    // Blind/low vision also reach q (100 m verified) → 400 v, 600 e, 200 u of 1,200 m.
+    expect(rc.sets[0]!.byProfile.blv).toEqual({
+      lengthM: 1200, share: { verified: 1 / 3, estimated: 1 / 2, unknown: 1 / 6 }, routed: 3, noRoute: ['t3'],
+    });
+  });
+
+  it('per trip set; a set with no routes has zero length, not a share of nothing', () => {
+    expect(rc.sets.map((s) => s.setId)).toEqual([null, 'a', 'b']);
+    expect(rc.sets[2]!.byProfile.wheelchair).toEqual({ lengthM: 0, share: { verified: 0, estimated: 0, unknown: 0 }, routed: 0, noRoute: ['t3', 't4'] });
+  });
+
+  it('a blocked trip counts the route crossing the fewest blocks, the one a fix would open', () => {
+    // A closure on e3 blocks t1 for both groups. Its record is evidence about e3 (estimated now).
+    const blocked = buildMetricsContext({
+      ...{ nodes: c.g.nodes, edges: c.g.edges, checks: c.checks, places: [...c.places.values()], trips: c.trips, tripSets: c.tripSets, config },
+      barriers: [bar('cl', 'closure', { kind: 'edge_point', edgeId: 'e3', t: 0.5 }, B, B, 'no_fix')],
+    });
+    expect(evaluateTrips(blocked, { mode: 'optimistic' }).get('t1')!.wheelchair.outcome).toBe('no_route');
+    expect(routeCoverage(blocked).sets[0]!.byProfile.wheelchair).toMatchObject({ lengthM: 1100, routed: 2, share: { verified: 3 / 11, estimated: 8 / 11, unknown: 0 } });
+  });
+
+  it('the walk plan: segments on key routes not yet verified, most-used first', () => {
+    // Uses: e1 = 5 routes (verified, so not listed), e2 = 4, e3 = 2.
+    expect(rc.toWalk).toEqual([
+      { edgeId: 'e2', lengthM: 200, routes: 4, notVerifiedFor: ['wheelchair', 'blv'] },
+      { edgeId: 'e3', lengthM: 100, routes: 2, notVerifiedFor: ['wheelchair', 'blv'] },
+    ]);
+    expect(rc.network).toEqual({ edges: 3, lengthM: 400, notVerified: { wheelchair: { edges: 2, lengthM: 300 }, blv: { edges: 2, lengthM: 300 } } });
   });
 });

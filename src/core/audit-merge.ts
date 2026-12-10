@@ -39,6 +39,16 @@ function stable(value: unknown): string {
   return JSON.stringify(value);
 }
 
+/**
+ * A record without how its coordinates were captured: an app record exported to CSV comes back
+ * with method "csv" but is the same record, so re-importing it must not count as a conflict.
+ */
+function comparable(rec: BarrierObservation | CheckObservation): unknown {
+  if (!('location' in rec)) return rec;
+  const { method: _method, ...location } = rec.location;
+  return { ...rec, location };
+}
+
 export function mergeAudits(files: readonly AuditFile[], duplicateRadiusM: number): MergeResult {
   const issues: MergeIssue[] = [];
   const result: MergeResult = { issues, duplicates: [], reimported: [] };
@@ -73,7 +83,7 @@ export function mergeAudits(files: readonly AuditFile[], duplicateRadiusM: numbe
       const prev = byId.get(e.rec.id);
       if (!prev) {
         byId.set(e.rec.id, e);
-      } else if (prev.kind === e.kind && stable(prev.rec) === stable(e.rec)) {
+      } else if (prev.kind === e.kind && stable(comparable(prev.rec)) === stable(comparable(e.rec))) {
         reimported.add(e.rec.id);
       } else {
         const names = conflicts.get(e.rec.id) ?? new Set([prev.file]);

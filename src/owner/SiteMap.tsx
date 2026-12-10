@@ -84,7 +84,7 @@ export function SiteMap({ pack, ctx, model, planIds, tripId, onTripChange, profi
     : [];
 
   return (
-    <section aria-labelledby="map-h">
+    <section aria-labelledby="map-h" className="card">
       <h2 id="map-h">Map</h2>
       <div className="row no-print">
         <div className="field">
@@ -147,7 +147,13 @@ export function SiteMap({ pack, ctx, model, planIds, tripId, onTripChange, profi
           {ends.map((e, i) => (
             <g key={i} className="place-end">
               <rect x={e.xy[0] - r * 0.6} y={e.xy[1] - r * 0.6} width={r * 1.2} height={r * 1.2} />
-              <text x={e.xy[0] + r} y={e.xy[1] - r} fontSize={r * 1.3}>
+              {/* Labels on the right half run leftwards, so they stay inside the map. */}
+              <text
+                x={e.xy[0] > view.minX + w / 2 ? e.xy[0] - r : e.xy[0] + r}
+                y={e.xy[1] - r}
+                fontSize={r * 1.3}
+                textAnchor={e.xy[0] > view.minX + w / 2 ? 'end' : 'start'}
+              >
                 {e.name}
               </text>
             </g>

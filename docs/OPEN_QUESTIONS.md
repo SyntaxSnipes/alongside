@@ -100,3 +100,7 @@ Each entry says what is unknown, why it matters, and how to close it.
 - **Health Center** is on the LAN lower floor and shares LAN's door: whether a lift or ramp reaches it is unknown.
 - **Unnamed OSM features left out** at the team's request: two gates (OSM nodes 11740798468, 6426444273) and an
   unnamed building east of the Women's Welcome Center.
+
+## Restyle (Prompt A)
+
+- **Screenshots and axe ran in desktop Chromium only** (390 × 844 and 1336 × 904 viewports), not on real phones.

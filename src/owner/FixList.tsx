@@ -17,7 +17,7 @@ function Step({ s, n, byId, numbers }: { s: PlanStep; n: number; byId: ReadonlyM
     <li className="fix" id={`fix-${s.barrierIds[0]}`} data-barrier-ids={s.barrierIds.join(' ')} tabIndex={-1}>
       <h3>
         Step {n}: {s.barrierIds.map((id) => `barrier #${numbers.get(id)}, ${barrierTypeInfo(byId.get(id)!.type).label.toLowerCase()}`).join(' together with ')}
-        {s.helpsBoth && <span className="badge">Helps both groups</span>}
+        {s.helpsBoth && <span className="badge badge-success">Helps both groups</span>}
       </h3>
       {s.barrierIds.map((id) => {
         const b = byId.get(id)!;
@@ -47,7 +47,7 @@ export function FixList({ d, barriers }: { d: Dashboard; barriers: readonly Barr
   const bf = d.barriers;
   const listed = (ids: readonly string[]) => ids.map((id) => `#${numbers.get(id)} ${barrierTypeInfo(byId.get(id)!.type).label.toLowerCase()}`).join(', ');
   return (
-    <section aria-labelledby="fixes-h">
+    <section aria-labelledby="fixes-h" className="card">
       <h2 id="fixes-h" tabIndex={-1}>
         Ranked fixes
       </h2>

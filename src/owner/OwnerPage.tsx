@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSite } from '../app/site-context';
 import { download } from '../app/download';
+import { Download, Printer } from '../app/icons';
 import { hashQuery } from '../app/routes';
 import { SitePicker } from '../app/SitePicker';
 import { localToday, type LoadedPack } from '../app/sites';
@@ -11,6 +12,7 @@ import { Controls, type ControlValues } from './Controls';
 import { FixList } from './FixList';
 import { aed, shortDate } from './format';
 import { Headline } from './Headline';
+import { Attention, FixBars } from './Overview';
 import { SiteMap } from './SiteMap';
 import { PlaceTable } from './PlaceTable';
 import { TripTable } from './TripTable';
@@ -93,11 +95,6 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
 
   return (
     <>
-      <p className="lede">
-        <strong>{pack.meta.areaName}</strong>. Pack built {shortDate(pack.meta.builtAt)}.{' '}
-        {pack.meta.auditDates.length > 0 ? `Audit walks: ${pack.meta.auditDates.map(shortDate).join(', ')}.` : 'No audit walks yet: barriers come from map tags only.'}{' '}
-        {pack.meta.osm ? `Paths from OpenStreetMap, extract of ${shortDate(pack.meta.osm.extractTimestamp)}.` : 'Paths are invented (simulated).'}
-      </p>
       <p className="print-only">
         Budget {aed(d.options.budgetAED)}; group weights: wheelchair {d.options.weights.wheelchair}, blind / low vision {d.options.weights.blv}.
       </p>
@@ -108,6 +105,10 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
           : `Plan: ${d.headline.planSteps} ${d.headline.planSteps === 1 ? 'fix' : 'fixes'}, ${aed(d.headline.planCostAED)}, unlocking ${d.headline.unlockedWeighted.optimistic} ${d.headline.unlockedWeighted.optimistic === 1 ? 'trip' : 'trips'} across both groups.`}
       </p>
       <Headline d={d} />
+      <div className="grid-2">
+        <FixBars d={d} barriers={pack.barriers} />
+        <Attention d={d} />
+      </div>
       <SiteMap
         pack={pack}
         ctx={ctx}
@@ -126,22 +127,23 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
       <FixList d={d} barriers={pack.barriers} />
       <TripTable d={d} onShow={showTrip} />
       <PlaceTable d={d} />
-      <section aria-labelledby="export-h" className="no-print">
-        <h2 id="export-h">Export and print</h2>
+      <section aria-labelledby="export-h" className="card no-print">
+        <h2 id="export-h" tabIndex={-1}>
+          Export and print
+        </h2>
         <div className="actions">
           <button type="button" onClick={() => download(`${stem}-plan.csv`, 'text/csv', planCsv(d, pack.barriers))}>
+            <Download />
             Download the plan (CSV)
           </button>
           <button type="button" onClick={() => download(`${stem}-metrics.json`, 'application/json', `${JSON.stringify(metricsJson(d, pack), null, 1)}\n`)}>
+            <Download />
             Download all figures (JSON)
-          </button>
-          <button type="button" onClick={() => window.print()}>
-            Print report
           </button>
         </div>
         {pack.meta.osm && <p className="hint">Exports include OpenStreetMap-derived data: keep the line "© OpenStreetMap contributors" with them.</p>}
       </section>
-      <section aria-labelledby="caveats-h">
+      <section aria-labelledby="caveats-h" className="card">
         <h2 id="caveats-h">Before quoting these figures</h2>
         <ul>
           <li>Costs marked "placeholder" and every threshold are unsourced starting values, not real prices or standards.</li>
@@ -159,10 +161,39 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
   );
 }
 
+/** The pack's provenance line and the page actions, above the site picker. */
+function PackToolbar({ pack }: { pack: LoadedPack['pack'] }) {
+  const goExport = () => {
+    const h = document.getElementById('export-h');
+    h?.scrollIntoView({ block: 'start' });
+    h?.focus();
+  };
+  return (
+    <div className="toolbar">
+      <p className="lede">
+        <strong>{pack.meta.areaName}</strong>. Pack built {shortDate(pack.meta.builtAt)}.{' '}
+        {pack.meta.auditDates.length > 0 ? `Audit walks: ${pack.meta.auditDates.map(shortDate).join(', ')}.` : 'No audit walks yet: barriers come from map tags only.'}{' '}
+        {pack.meta.osm ? `Paths from OpenStreetMap, extract of ${shortDate(pack.meta.osm.extractTimestamp)}.` : 'Paths are invented (simulated).'}
+      </p>
+      <div className="toolbar-actions no-print">
+        <button type="button" onClick={() => window.print()}>
+          <Printer />
+          Print report
+        </button>
+        <button type="button" className="primary" onClick={goExport}>
+          <Download />
+          Export
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function OwnerPage() {
   const { state } = useSite();
   return (
     <>
+      {state.status === 'ready' && <PackToolbar pack={state.data.pack} />}
       <SitePicker />
       {state.status === 'loading' && <p role="status">Loading the site data…</p>}
       {state.status === 'error' && (

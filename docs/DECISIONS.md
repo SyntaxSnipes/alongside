@@ -560,3 +560,35 @@ estimated).
 - **Trip set ids** were not in the file: `residence-to-class`, `gate-bus-to-buildings`, `daily-services`.
 - **AUS is now the default site** for the dashboard and ButterflyNAV. The end-to-end tests for the sample choose it
   explicitly.
+
+## 2026-12-10: restyle to the team's design spec (Prompt A), page 1: shell and /owner
+
+- **Tokens** from `docs/design-spec-and-prompts.md` in one file, `src/styles/tokens.css`: light by default, dark from
+  the system setting or `[data-theme='dark']` on `<html>`. Old variable names (`--mute`, `--line`, `--panel` …) are
+  kept as aliases so /nav and /audit keep working until their turn.
+- **`npm run contrast`** (scripts/contrast.ts) reads tokens.css and checks 40 colour pairs per theme against WCAG
+  (text 4.5:1, UI parts 3:1, route lines 6.5:1), and that the two dark blocks are identical; a unit test runs the
+  same check. A two-colour shape (yellow barrier marker with a dark outline) passes if either colour stands out
+  from the map: the outline does on the light map, the fill on the dark one.
+- **Font: Atkinson Hyperlegible stays** (the team's decision on review), with the spec's sizes, line heights and
+  letter spacing. It has two weights, so the spec's 500 is drawn at 400 and its 600 at 700; the CSS uses no other
+  weights, so the browser never fakes one. Rejected: Inter (the spec's choice), and Atkinson Hyperlegible Next
+  (more weights, but it looks different).
+- **Shell:** a 224 px dark sidebar (lime logo tile, nav with icons, site card) that becomes a top bar under
+  900 px. The current page is a filled pill **plus bold text and a lime bar**, because the light-mode pill is only
+  1.3:1 against the sidebar. The focus ring is 2 px, offset 2 px: purple in light, lime in dark and in the sidebar.
+- **Page header** (breadcrumb, eyebrow "AUS CAMPUS / ACCESS AUDIT", h1, one-line description) is drawn by the
+  shell from route metadata, so the h1 stays the focus target after navigation.
+- **The SIMULATED banner moved inside `<main>`**: axe flagged it outside any landmark. It is still the first thing
+  read after "Skip to main content".
+- **Deviations from the spec, on purpose:** no date-range button (the dashboard has no date range, and a control
+  that does nothing would mislead), so the toolbar offers "Print report" and "Export" (which jumps to the exports).
+  The primary button is 44 px tall on desktop, not 40, to keep the 44 px touch-target rule.
+- **New at-a-glance row:** the plan as a bar list (trips unlocked per 10,000 AED, darkest = first funded, every bar
+  with its number) and "What needs attention" (barriers by type, trips with no step-free route, locations to
+  confirm, fixes needing a cost, unknown key-route length). Both repeat figures shown in detail below; nothing new
+  is computed.
+- **Stat cards** keep every label and number of the headline; values naming both groups use a smaller size.
+  Outcomes in the trip table are worded badges ("Passable", "Blocked: detour too long"); the word is the meaning.
+- **axe "needs review" items** (not violations) are text on the SVG map and text clipped in the scrolling tables,
+  where axe cannot find the background. Their colours are token pairs checked by `npm run contrast`.

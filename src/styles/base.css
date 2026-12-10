@@ -1,3 +1,7 @@
+/* Shell, type scale and shared components (docs/design-spec-and-prompts.md, sections 4-7).
+   4 px grid; cards are white on the lavender page with a decorative 1 px border; touch targets
+   are at least 44 px. Colours come from tokens.css and are checked by npm run contrast. */
+
 *,
 *::before,
 *::after {
@@ -12,61 +16,406 @@ body {
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.55 var(--font);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Focus ring: yellow with a dark outer ring. The reference used yellow alone, which measures
-   1.55:1 on white (WCAG 1.4.11 asks for 3:1). Yellow is 5.60:1 on the blue header and
-   12.05:1 on the dark background; the dark ring is 17.73:1 on white. So on every background
-   at least one ring passes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus ring: 2 px, offset 2 px. --focus is the primary purple in light (11:1 on the page) and
+   lime in dark (15:1); on the dark sidebar it is lime in both. */
 :focus-visible {
-  outline: 3px solid var(--yel);
-  outline-offset: 0;
-  box-shadow: 0 0 0 6px #121826;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.sidebar :focus-visible {
+  outline-color: var(--accent-lime);
 }
 
 /* Programmatic focus targets (h1 after navigation, <main> after skip link) need no ring. */
 [tabindex='-1']:focus:not(:focus-visible) {
   outline: none;
 }
+main:focus {
+  outline: none;
+}
 
 a {
-  color: var(--route);
+  color: var(--primary);
   text-underline-offset: 0.15em;
 }
 
+h1 {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+h2 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+h3 {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+@media (max-width: 899px) {
+  h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.icon {
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
 button {
   font: inherit;
+  font-weight: 700;
   color: var(--ink);
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: var(--panel);
+  border-radius: 12px;
+  border: 1px solid var(--control-border);
+  background: var(--surface);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
-
 button:hover {
-  border-color: var(--route);
+  border-color: var(--primary);
+}
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  border-radius: 14px;
+}
+button.primary:hover {
+  filter: brightness(1.08);
+}
+@media (max-width: 899px) {
+  button.primary.block {
+    width: 100%;
+    min-height: 56px;
+  }
 }
 
-.band {
-  padding: clamp(24px, 3.5vw, 48px) max(5vw, 16px);
+/* ---------------------------------------------------------------- layout */
+
+.app {
+  min-height: 100vh;
+}
+@media (min-width: 900px) {
+  .app {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
 }
 
-.wrap {
-  max-width: 1240px;
-  margin: 0 auto;
+.content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-h1 {
-  font-size: clamp(28px, 3.6vw, 44px);
-  line-height: 1.08;
-  margin: 0 0 18px;
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1136px;
+  padding: 28px;
+}
+@media (max-width: 899px) {
+  main {
+    padding: 20px;
+  }
 }
 
-main:focus {
-  outline: none;
+/* ---------------------------------------------------------------- sidebar (top bar under 900 px) */
+
+.sidebar {
+  background: var(--nav-dark);
+  color: var(--on-nav);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+@media (min-width: 900px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+@media (max-width: 899px) {
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 20px;
+  }
+  .sidebar .nav-label,
+  .workspace-card {
+    display: none;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--on-nav);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.logo-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-lime);
+  color: var(--on-lime);
+}
+
+.nav-label {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nav-label);
+}
+
+.side-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+@media (max-width: 899px) {
+  .side-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+.side-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+  border-radius: 999px;
+  color: var(--on-nav);
+  text-decoration: none;
+  font-weight: 400;
+}
+.side-nav a:hover {
+  background: var(--nav-dark-2);
+}
+/* Current page: a filled pill, bold text and a lime bar at its start, so it is not shown by
+   colour alone (the pill is only 1.3:1 against the sidebar in light mode). */
+.side-nav a[aria-current='page'] {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 var(--accent-lime);
+}
+
+.workspace-card {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--nav-dark-2);
+}
+.workspace-card p {
+  margin: 0;
+}
+.workspace-name {
+  font-weight: 700;
+  color: var(--on-nav);
+}
+.workspace-meta {
+  margin-top: 4px !important;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--nav-label);
+}
+
+/* ---------------------------------------------------------------- page header */
+
+.page-head {
+  margin-bottom: 24px;
+}
+.breadcrumb ol {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-muted);
+}
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.breadcrumb a {
+  color: var(--ink-muted);
+}
+.breadcrumb [aria-current='page'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.page-desc {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  max-width: 70ch;
+}
+
+/* ---------------------------------------------------------------- shared components */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+.card + .card,
+.card + .grid-2,
+.grid-2 + .card {
+  margin-top: 16px;
+}
+@media (max-width: 899px) {
+  .card {
+    padding: 16px;
+  }
+}
+
+.notice {
+  display: block;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--primary-tint);
+  color: var(--ink);
+}
+.notice p {
+  margin: 0;
+}
+.notice-actions {
+  display: flex;
+  gap: 8px;
+}
+.notice-region .notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 12px 28px 0;
+}
+.notice.problem {
+  background: var(--danger-bg);
+  border-left: 4px solid var(--danger);
+}
+
+/* Pills: the word always carries the meaning; colour is a second cue. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--primary-tint);
+  color: var(--primary);
+  vertical-align: middle;
+}
+.badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.badge-soft {
+  background: var(--primary-tint-2);
+  color: var(--primary);
+}
+.badge-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px dashed var(--control-border);
+}
+
+/* Icon tiles: decorative, always beside a text label. */
+.icon-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary-tint);
+  color: var(--primary);
+  flex: none;
+}
+.icon-tile.danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.icon-tile.success {
+  background: var(--success-bg);
+  color: var(--success);
 }
 
 /* Skip link: off-screen until focused with the keyboard. */
@@ -76,99 +425,29 @@ main:focus {
   top: -100px;
   z-index: 10;
   padding: 10px 16px;
-  background: var(--yel);
-  color: #111;
+  border-radius: 12px;
+  background: var(--accent-lime);
+  color: var(--on-lime);
   font-weight: 700;
 }
-
 .skip-link:focus {
   top: 8px;
-}
-
-/* Header band in access-sign blue. White on #1446a0 measures 8.70:1. */
-.site-header {
-  background: var(--blue);
-  color: #fff;
-  padding: 0 max(5vw, 16px);
-}
-
-.site-header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 24px;
-}
-
-.site-header a {
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 4px;
-}
-
-.brand {
-  font-size: 20px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Current page: bold and a thick underline, so it is not shown by colour alone. */
-.site-header a[aria-current='page'] {
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-}
-
-.site-header a:not([aria-current='page']) {
-  text-decoration: none;
-}
-
-.site-header a:not([aria-current='page']):hover {
-  text-decoration: underline;
-}
-
-.notice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 10px max(5vw, 16px);
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
-}
-
-.notice p {
-  margin: 0;
-}
-
-.notice-actions {
-  display: flex;
-  gap: 8px;
 }
 
 /* SIMULATED banner: the text carries the meaning, the yellow and border reinforce it. */
 .sim-banner {
   background: var(--yel);
   color: #111;
-  border-bottom: 3px solid #111;
-  padding: 10px max(5vw, 16px);
+  border: 3px solid #111;
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
 }
 
 .lede {
-  font-size: 18px;
-  max-width: 60ch;
+  font-size: 15px;
+  max-width: 70ch;
+  color: var(--ink-muted);
 }
 
 .area-list {
@@ -179,28 +458,36 @@ main:focus {
   gap: 16px;
   max-width: 60ch;
 }
-
 .area-list a {
   font-size: 20px;
   font-weight: 700;
 }
-
 .area-list p {
   margin: 4px 0 0;
-  color: var(--mute);
+  color: var(--ink-muted);
 }
 
 .placeholder {
-  color: var(--mute);
+  color: var(--ink-muted);
 }
 
 .site-footer {
-  border-top: 1px solid var(--line);
-  color: var(--mute);
-  font-size: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 20px 28px 28px;
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 18px;
 }
-
 .site-footer p {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   max-width: 75ch;
+}
+@media (max-width: 899px) {
+  .notice-region .notice {
+    margin: 12px 20px 0;
+  }
 }

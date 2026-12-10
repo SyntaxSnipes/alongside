@@ -21,7 +21,8 @@
     "bench-rank": "tsx scripts/bench-rank.ts",
     "build-pack": "tsx scripts/build-pack.ts",
     "make-sample-site": "tsx scripts/make-sample-site.ts",
-    "metrics": "tsx scripts/metrics.ts"
+    "metrics": "tsx scripts/metrics.ts",
+    "contrast": "tsx scripts/contrast.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "5.3.1",

@@ -8,7 +8,7 @@ export function SitePicker() {
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   return (
-    <section aria-labelledby="site-h" className="no-print">
+    <section aria-labelledby="site-h" className="card site-picker no-print">
       <h2 id="site-h">Site</h2>
       <div className="row">
         <div className="field">

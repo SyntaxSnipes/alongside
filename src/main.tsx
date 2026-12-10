@@ -1,7 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-// Self-hosted font (OFL-1.1) from @fontsource: Vite bundles the .woff2 files and the
-// service worker precaches them, so text renders the same with no connection.
+// Self-hosted Atkinson Hyperlegible (OFL-1.1), designed for low-vision readers. Vite bundles the
+// .woff2 files and the service worker precaches them, so text renders the same with no connection.
+// It has two weights: the design spec's 500 is drawn at 400 and its 600 at 700 (docs/DECISIONS.md).
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import './styles/tokens.css';

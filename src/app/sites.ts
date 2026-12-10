@@ -9,6 +9,8 @@ import samplePackUrl from '../../data/sites/sample/pack.json?url';
 export interface SiteInfo {
   id: string;
   name: string;
+  /** For the page eyebrow and the sidebar, e.g. "AUS campus". */
+  shortName: string;
   packUrl: string;
   simulated: boolean;
   /** Present for sites the team audits: the import's box, used to check recorded coordinates. */
@@ -19,11 +21,12 @@ export const SITES: readonly SiteInfo[] = [
   {
     id: 'aus',
     name: 'American University of Sharjah (pilot)',
+    shortName: 'AUS campus',
     packUrl: ausPackUrl,
     simulated: false,
     audit: { bbox: { south: 25.3027, west: 55.4832, north: 25.3193, east: 55.5007 } },
   },
-  { id: 'sample', name: 'Sample campus (SIMULATED)', packUrl: samplePackUrl, simulated: true },
+  { id: 'sample', name: 'Sample campus (SIMULATED)', shortName: 'Sample campus (simulated)', packUrl: samplePackUrl, simulated: true },
 ];
 
 /** The site the dashboard and ButterflyNAV open first: the AUS pilot (it has places and trips since 2026-12-10). */

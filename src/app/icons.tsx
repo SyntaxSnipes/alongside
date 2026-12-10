@@ -1,0 +1,141 @@
+import type { ReactNode } from 'react';
+
+// Inline outline icons (1.75 px stroke, 24 × 24 grid): no icon font or CDN, so they work offline.
+// Always decorative: the text next to an icon carries the meaning.
+
+function Svg({ children, size = 20 }: { children: ReactNode; size?: number }) {
+  return (
+    <svg
+      className="icon"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {children}
+    </svg>
+  );
+}
+
+export type IconProps = { size?: number };
+type P = IconProps;
+
+/** Two wings either side of a body: the ButterflyNAV mark. */
+export const Butterfly = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M12 7v12" />
+    <path d="M12 9C10 5 4.5 3.5 3.5 6S5 12 9.5 12C5.5 13 5 17 7.5 18s4-2 4.5-5" />
+    <path d="M12 9c2-4 7.5-5.5 8.5-3S19 12 14.5 12c4 1 4.5 5 2 6s-4-2-4.5-5" />
+  </Svg>
+);
+export const Home = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M4 11l8-6 8 6" />
+    <path d="M6 10v9h12v-9" />
+  </Svg>
+);
+export const Chart = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M4 20h16" />
+    <path d="M7 16v-5M12 16V6M17 16v-8" />
+  </Svg>
+);
+export const Route = ({ size }: P) => (
+  <Svg size={size}>
+    <circle cx="6" cy="18" r="2" />
+    <circle cx="18" cy="6" r="2" />
+    <path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" />
+  </Svg>
+);
+export const Clipboard = ({ size }: P) => (
+  <Svg size={size}>
+    <rect x="6" y="5" width="12" height="16" rx="2" />
+    <path d="M9 5V3.5h6V5" />
+    <path d="M9 11h6M9 15h4" />
+  </Svg>
+);
+export const Chevron = ({ size = 14 }: P) => (
+  <Svg size={size}>
+    <path d="M9 6l6 6-6 6" />
+  </Svg>
+);
+export const Printer = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M7 9V4h10v5" />
+    <rect x="4" y="9" width="16" height="7" rx="2" />
+    <path d="M7 14h10v6H7z" />
+  </Svg>
+);
+export const Download = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M12 4v11" />
+    <path d="M7 10l5 5 5-5" />
+    <path d="M5 20h14" />
+  </Svg>
+);
+export const Shield = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
+    <path d="M9 12l2 2 4-4" />
+  </Svg>
+);
+export const Alert = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M12 4l9 16H3z" />
+    <path d="M12 10v4M12 17v.01" />
+  </Svg>
+);
+export const Check = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M5 12l4.5 4.5L19 7" />
+  </Svg>
+);
+export const Steps = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M4 19h5v-5h5V9h6" />
+  </Svg>
+);
+export const Crossing = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M4 5v14M20 5v14" />
+    <path d="M8 8h8M8 12h8M8 16h8" />
+  </Svg>
+);
+export const Pin = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" />
+    <circle cx="12" cy="10" r="2" />
+  </Svg>
+);
+export const Coins = ({ size }: P) => (
+  <Svg size={size}>
+    <ellipse cx="12" cy="7" rx="6" ry="2.5" />
+    <path d="M6 7v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7" />
+    <path d="M6 12v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5" />
+  </Svg>
+);
+export const Wheelchair = ({ size }: P) => (
+  <Svg size={size}>
+    <circle cx="11" cy="4.5" r="1.5" />
+    <path d="M11 7v6h5l2 5" />
+    <path d="M8 10.5a5 5 0 1 0 6.5 7" />
+  </Svg>
+);
+export const Eye = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+    <circle cx="12" cy="12" r="2.5" />
+  </Svg>
+);
+export const Info = ({ size }: P) => (
+  <Svg size={size}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5M12 8v.01" />
+  </Svg>
+);

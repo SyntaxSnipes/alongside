@@ -16,7 +16,7 @@ export function Controls({ values, maxBudgetAED, onChange }: { values: ControlVa
     if (Number.isFinite(n) && n >= 0 && n <= 5) onChange({ ...values, weights: { ...values.weights, [p]: n } });
   };
   return (
-    <section aria-labelledby="controls-h" className="controls no-print">
+    <section aria-labelledby="controls-h" className="card controls no-print">
       <h2 id="controls-h">Budget and priorities</h2>
       <div className="field">
         <label htmlFor="budget-range">Budget: {aed(values.budgetAED)}</label>

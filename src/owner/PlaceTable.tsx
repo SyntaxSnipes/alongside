@@ -22,9 +22,9 @@ function Location({ p }: { p: PlaceRow }) {
   return (
     <td>
       {p.guess ? (
-        <strong className="badge badge-guess">Guess: check on campus</strong>
+        <strong className="badge badge-danger">Guess: check on campus</strong>
       ) : p.toConfirm ? (
-        <strong className="badge badge-confirm">Location to confirm</strong>
+        <strong className="badge badge-outline">Location to confirm</strong>
       ) : null}
       <span className="range">{p.coordConfidence ? COORD_CONFIDENCE_WORDS[p.coordConfidence] : 'not recorded'}</span>
     </td>
@@ -36,7 +36,7 @@ export function PlaceTable({ d }: { d: Dashboard }) {
   const guesses = d.places.filter((p) => p.guess);
   const toConfirm = d.places.filter((p) => p.toConfirm);
   return (
-    <section aria-labelledby="places-h">
+    <section aria-labelledby="places-h" className="card">
       <h2 id="places-h" tabIndex={-1}>
         Places
       </h2>
@@ -54,7 +54,7 @@ export function PlaceTable({ d }: { d: Dashboard }) {
         A step-free entrance counts only once the team has checked it: one the university reports is treated as not known in every figure.
       </p>
       <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="places-caption">
-        <table className="places">
+        <table className="places data-table">
           <caption id="places-caption">Each place, where its entrance is, and whether that entrance is step-free</caption>
           <thead>
             <tr>

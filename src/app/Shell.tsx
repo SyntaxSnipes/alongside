@@ -1,6 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { Butterfly, Chart, Chevron, Clipboard, Route, type IconProps } from './icons';
 import { NAV_ORDER, ROUTES, hrefFor, type RouteId } from './routes';
 import { SimulatedBanner } from './SimulatedBanner';
+import { useSite } from './site-context';
 import { UpdateNotice } from './UpdateNotice';
 
 interface ShellProps {
@@ -10,10 +12,19 @@ interface ShellProps {
   children: ReactNode;
 }
 
+const NAV_ICON: Record<(typeof NAV_ORDER)[number], (p: IconProps) => React.JSX.Element> = { owner: Chart, nav: Route, audit: Clipboard };
+
+/** The site the pages show, for the sidebar card and the eyebrow. */
+function useSiteLabel(): { short: string; name: string } {
+  const { choice } = useSite();
+  return choice.kind === 'bundled' ? { short: choice.site.shortName, name: choice.site.name } : { short: 'Opened file', name: choice.fileName };
+}
+
 export function Shell({ route, containsSimulatedData, children }: ShellProps) {
   const mainRef = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
   const info = ROUTES[route];
+  const site = useSiteLabel();
 
   // On a single-page app, changing the hash does not tell a screen reader that a new page
   // arrived. Update the title and move focus to the new page's <h1> so it is announced.
@@ -45,50 +56,81 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
       >
         Skip to main content
       </a>
-      <SimulatedBanner show={containsSimulatedData} />
-      <header className="site-header">
-        <div className="wrap site-header-inner">
+      <div className="app">
+        <header className="sidebar">
           <a className="brand" href={hrefFor('home')} aria-current={route === 'home' ? 'page' : undefined}>
-            ButterflyNAV
+            <span className="logo-tile">
+              <Butterfly size={22} />
+            </span>
+            <span className="wordmark">ButterflyNAV</span>
           </a>
-          <nav aria-label="Main">
-            <ul className="site-nav">
-              {NAV_ORDER.map((id) => (
-                <li key={id}>
-                  <a href={hrefFor(id)} aria-current={route === id ? 'page' : undefined}>
-                    {ROUTES[id].navLabel}
-                  </a>
-                </li>
-              ))}
+          <nav aria-label="Main" className="side-nav">
+            <p className="nav-label" aria-hidden="true">
+              Pages
+            </p>
+            <ul>
+              {NAV_ORDER.map((id) => {
+                const Icon = NAV_ICON[id];
+                return (
+                  <li key={id}>
+                    <a href={hrefFor(id)} aria-current={route === id ? 'page' : undefined}>
+                      <Icon />
+                      <span>{ROUTES[id].navLabel}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
+          <div className="workspace-card">
+            <p className="nav-label">Site</p>
+            <p className="workspace-name">{site.name}</p>
+            <p className="workspace-meta">Works offline after the first visit</p>
+          </div>
+        </header>
+        <div className="content">
+          <UpdateNotice />
+          <main id="main" ref={mainRef} tabIndex={-1}>
+            {/* Inside <main> so it is in a landmark and read first after "Skip to main content". */}
+            <SimulatedBanner show={containsSimulatedData} />
+            <div className="page-head">
+              {route !== 'home' && (
+                <nav aria-label="Breadcrumb" className="breadcrumb">
+                  <ol>
+                    <li>
+                      <a href={hrefFor('home')}>ButterflyNAV</a>
+                      <Chevron />
+                    </li>
+                    <li aria-current="page">{info.title}</li>
+                  </ol>
+                </nav>
+              )}
+              {info.eyebrow && <p className="eyebrow">{info.eyebrow.replace('{site}', site.short)}</p>}
+              <h1 id="page-title" tabIndex={-1}>
+                {info.title}
+              </h1>
+              {info.description && <p className="page-desc">{info.description}</p>}
+            </div>
+            {children}
+          </main>
+          <footer className="site-footer">
+            <div>
+              <p>
+                <strong>Prototype decision aid.</strong> It does not replace a cane, guide dog, orientation and mobility training or personal
+                judgement.
+              </p>
+              <p>Prototype for the WFEO World Engineering Day Hackathon 2027, Challenge 1: Inclusive Mobility.</p>
+            </div>
+            <p>
+              Map data{' '}
+              <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">
+                © OpenStreetMap contributors
+              </a>
+              , Open Database Licence.
+            </p>
+          </footer>
         </div>
-      </header>
-      <UpdateNotice />
-      <main id="main" ref={mainRef} tabIndex={-1} className="band">
-        <div className="wrap">
-          <h1 id="page-title" tabIndex={-1}>
-            {info.title}
-          </h1>
-          {children}
-        </div>
-      </main>
-      <footer className="site-footer band">
-        <div className="wrap">
-          <p>
-            <strong>Prototype decision aid.</strong> It does not replace a cane, guide dog, orientation and
-            mobility training or personal judgement.
-          </p>
-          <p>
-            Map data{' '}
-            <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">
-              © OpenStreetMap contributors
-            </a>
-            , available under the Open Database Licence.
-          </p>
-          <p>Prototype for the WFEO World Engineering Day Hackathon 2027, Challenge 1: Inclusive Mobility.</p>
-        </div>
-      </footer>
+      </div>
     </>
   );
 }

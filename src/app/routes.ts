@@ -11,11 +11,21 @@ export interface RouteInfo {
   title: string;
   /** Label in the main navigation; absent for pages not listed there. */
   navLabel?: string;
+  /** Small uppercase line above the <h1>; "{site}" becomes the chosen site's short name. */
+  eyebrow?: string;
+  /** One muted line under the <h1>. */
+  description?: string;
 }
 
 export const ROUTES: Record<RouteId, RouteInfo> = {
   home: { id: 'home', title: 'ButterflyNAV' },
-  owner: { id: 'owner', title: 'Owner dashboard', navLabel: 'Owner dashboard' },
+  owner: {
+    id: 'owner',
+    title: 'Owner dashboard',
+    navLabel: 'Owner dashboard',
+    eyebrow: '{site} / Access audit',
+    description: 'Which fixes open the most key trips per dirham, for wheelchair users and blind or low-vision people.',
+  },
   nav: { id: 'nav', title: 'Find a route', navLabel: 'Find a route' },
   audit: { id: 'audit', title: 'Field audit', navLabel: 'Field audit' },
   not_found: { id: 'not_found', title: 'Page not found' },

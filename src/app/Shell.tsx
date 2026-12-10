@@ -5,7 +5,7 @@ import { UpdateNotice } from './UpdateNotice';
 
 interface ShellProps {
   route: RouteId;
-  /** Becomes true once a loaded site pack contains simulated data (wired up in M1). */
+  /** True when the page shows a site pack that contains simulated data. */
   containsSimulatedData: boolean;
   children: ReactNode;
 }

@@ -23,6 +23,10 @@ test('after the first load, the app reloads and navigates with no network', asyn
   // The campus path data (a separate 1 MB file) also comes from the cache.
   await expect(page.getByText(/Path data ready/)).toBeVisible();
 
+  // The dashboard computes everything on the device from its cached site pack.
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Owner dashboard' }).click();
+  await expect(page.getByRole('heading', { name: 'Headline figures' })).toBeVisible();
+
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible"'))).toBe(true);
 });

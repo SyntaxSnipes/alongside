@@ -1,8 +1,58 @@
 {
  "simulated": false,
  "site": "aus",
- "builtAt": "2026-12-10T16:48:00.877Z",
- "budgetAED": null,
+ "areaName": "American University of Sharjah",
+ "packBuiltAt": "2026-12-10T16:48:00.877Z",
+ "auditDates": [],
+ "osm": {
+  "extractTimestamp": "2026-12-10T13:56:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0"
+ },
+ "options": {
+  "budgetAED": null,
+  "weights": {
+   "wheelchair": 1,
+   "blv": 1
+  }
+ },
+ "headline": {
+  "barriers": 20,
+  "barriersByProfile": {
+   "wheelchair": 20,
+   "blv": 20
+  },
+  "barriersAffectingBoth": 20,
+  "trips": 0,
+  "blocked": {
+   "wheelchair": {
+    "optimistic": 0,
+    "pessimistic": 0
+   },
+   "blv": {
+    "optimistic": 0,
+    "pessimistic": 0
+   }
+  },
+  "unlocked": {
+   "wheelchair": {
+    "optimistic": 0,
+    "pessimistic": 0
+   },
+   "blv": {
+    "optimistic": 0,
+    "pessimistic": 0
+   }
+  },
+  "unlockedWeighted": {
+   "optimistic": 0,
+   "pessimistic": 0
+  },
+  "planCostAED": 0,
+  "aedPerTripUnlocked": null,
+  "planSteps": 0,
+  "stepsHelpingBoth": 0
+ },
  "barriersFound": {
   "simulated": false,
   "total": 20,

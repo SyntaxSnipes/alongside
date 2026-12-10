@@ -5,6 +5,7 @@ import { HomePage } from './HomePage';
 import { NotFoundPage } from './NotFoundPage';
 import { useHashRoute, type RouteId } from './routes';
 import { Shell } from './Shell';
+import { SiteProvider, useSite } from './site-context';
 
 const PAGES: Record<RouteId, () => React.JSX.Element> = {
   home: HomePage,
@@ -14,13 +15,24 @@ const PAGES: Record<RouteId, () => React.JSX.Element> = {
   not_found: NotFoundPage,
 };
 
-export function App() {
+/** Pages that show the chosen site pack, and so carry its SIMULATED banner. */
+const SHOWS_PACK: ReadonlySet<RouteId> = new Set(['owner', 'nav']);
+
+function Routed() {
   const route = useHashRoute();
+  const { simulated } = useSite();
   const Page = PAGES[route];
-  // No site pack is loaded yet (M1), so there is no simulated data to flag.
   return (
-    <Shell route={route} containsSimulatedData={false}>
+    <Shell route={route} containsSimulatedData={SHOWS_PACK.has(route) && simulated}>
       <Page />
     </Shell>
+  );
+}
+
+export function App() {
+  return (
+    <SiteProvider>
+      <Routed />
+    </SiteProvider>
   );
 }

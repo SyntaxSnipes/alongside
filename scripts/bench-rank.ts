@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { campusNetwork } from '../src/core/coverage';
+import { buildDashboard, defaultWeights } from '../src/core/dashboard';
 import { haversineM } from '../src/core/geo';
 import { deriveOsmBarriers } from '../src/core/interpret';
 import { buildMetricsContext } from '../src/core/metrics';
@@ -71,6 +72,13 @@ const ctx = buildMetricsContext({
   config,
 });
 const budgetAED = Number(values.budget);
+{
+  // The dashboard's full recomputation for one slider position: ranking, four trip evaluations, route coverage.
+  const ctxB = buildMetricsContext({ nodes: graph.nodes, edges: graph.edges, barriers, checks: [], places, trips, tripSets: [], config, bbox: graph.meta.bbox });
+  const tb = performance.now();
+  buildDashboard(ctxB, { budgetAED, weights: defaultWeights(ctxB) });
+  console.log(`Dashboard recomputation (one slider position): ${(performance.now() - tb).toFixed(0)} ms`);
+}
 const t0 = performance.now();
 const result = rankFixes(ctx, { budgetAED, now: () => performance.now() });
 const ms = performance.now() - t0;

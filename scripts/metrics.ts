@@ -11,7 +11,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parseArgs } from 'node:util';
 import { auditCoverage, barriersFound, buildMetricsContext, evaluateTrips, routeCoverage, tripsBlocked, type Range } from '../src/core/metrics';
-import { rankFixes, unlockCurve, type PlanStep } from '../src/core/rank';
+import { buildDashboard, defaultWeights, metricsJson } from '../src/core/dashboard';
+import { rankFixes, type PlanStep } from '../src/core/rank';
 import { SitePack, formatZodError } from '../src/core/schema';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -138,10 +139,9 @@ function main(): void {
   );
   console.log(`\nWrote ${relative(ROOT, walkPath)} (${rc.toWalk.length} segments to walk)`);
   const out = join(ROOT, 'data', 'sites', site, 'metrics.json');
-  writeFileSync(
-    out,
-    `${JSON.stringify({ simulated, site, builtAt: pack.meta.builtAt, budgetAED: Number.isFinite(budgetAED) ? budgetAED : null, barriersFound: bf, tripsBlocked: tb, auditCoverage: cov, routeCoverage: rc, ranking: { ...r, budgetAED: Number.isFinite(budgetAED) ? budgetAED : null, timings: undefined }, curve: unlockCurve(r) }, null, 1)}\n`,
-  );
+  // The JSON comes from the same function as the dashboard's export, so the two always agree.
+  const dash = buildDashboard(ctx, { budgetAED, weights: defaultWeights(ctx) });
+  writeFileSync(out, `${JSON.stringify(metricsJson(dash, pack), null, 1)}\n`);
   console.log(`\nWrote ${relative(ROOT, out)}${simulated ? '   (SIMULATED)' : ''}`);
   if (pack.meta.osm) console.log('Path data © OpenStreetMap contributors (ODbL)');
 }

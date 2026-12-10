@@ -410,3 +410,44 @@ trip set. Choices made:
 - **The walk plan:** the distinct segments on key routes not yet verified for either group, most-used first.
   `npm run metrics` writes them to `data/sites/<site>/to-walk.geojson`, which opens in offline map apps. Every
   feature is OSM geometry, so the file carries the ODbL attribution.
+
+## 2026-12-10: Owner dashboard (M3)
+
+**One pure module computes the page** (`src/core/dashboard.ts`): headline figures, trip table, before/after
+routes, map geometry, barrier numbering and both exports. `npm run metrics` writes its JSON through the same
+`metricsJson`, so the page and the command cannot disagree (tested on the sample).
+
+**One file per site.** The app loads each site's `pack.json`, including the audit page, which used to load
+`graph.json`. Phones cache one copy of the paths, not two. The sample pack is bundled too (28 kB). A pack can also
+be opened from a file; it is validated and kept in memory only.
+
+**Default site: the simulated sample**, until the pilot pack has places and trips (`DEFAULT_SITE_ID` in
+`src/app/sites.ts`). The choice is remembered on the device. The SIMULATED banner follows the loaded pack, not the
+site's name: a pack is simulated if any record in it is, or if its paths are not from OSM.
+
+**Default budget 100,000 AED, capped at the cost of every rankable fix.** This is an example starting position for
+the slider, not a recommendation; the print view states the budget used.
+
+**Group weights are inputs (0–5), not stored settings.** They change only the ranking objective. Every per-group
+figure is still shown, so a weight of 0 hides nothing.
+
+**"Cost per trip unlocked"** = plan cost ÷ trips unlocked summed over both groups (each group counted with its
+weight). This is the inverse of the "trips per dirham" the ranking maximises, so a trip unlocked for both groups
+counts twice; the page says so next to the figure.
+
+**Map: hand-drawn SVG, no tiles** (as planned). Paths are drawn as three SVG paths (verified solid, estimated dashed,
+unknown dotted), so 2,700 segments stay fast. Barriers are numbered in pack order (the same numbers appear in the
+fix list, the trip text and the CSV) and shaped by kind in five groups: level change, surface or space, crossing,
+tactile or guidance, other. Fixed-by-plan markers get a thick outline. The selected trip is drawn today (wide,
+dashed) and with the plan (solid), and described in text above the map. Colours are at least 3:1 against the
+background in both schemes; the dark marker outline carries the shape on white, where the yellow fill is 1.55:1.
+
+**Speed:** one full recomputation (ranking, four trip evaluations, route coverage) takes 234 ms on the AUS graph
+with 40 simulated trips on a desktop; expect about 1 s on a slow phone. The page recomputes 200 ms after the
+controls stop moving and says "Updating the plan…". A Web Worker remains the second item in the cut order and is
+not built.
+
+**Accessibility:** every figure is text; the map has a title and description and its content is repeated in the
+fix list, trip table and trip text. The slider announces its value in AED and has a number box beside it. Labels are
+unique (the weight boxes were first labelled like the map's radio buttons; renamed after the tests caught the
+ambiguity). axe passes on the loaded dashboard in both schemes.

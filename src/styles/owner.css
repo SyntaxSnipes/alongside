@@ -1,0 +1,235 @@
+/* Owner dashboard. Map line styles carry meaning by pattern (solid / dashed / dotted) as well as
+   colour; every colour was checked at 3:1 or more against its background (docs/DECISIONS.md). */
+:root {
+  --map-verified: #1446a0;
+  --map-estimated: #566175;
+  --map-unknown: #7a8394;
+  --map-today: #c2410c;
+  --map-plan: #0b7a3a;
+  --marker-stroke: #121826;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --map-verified: #78a6ff;
+    --map-estimated: #9ba7bb;
+    --map-unknown: #7d889b;
+    --map-today: #ff8c5a;
+    --map-plan: #4cc27a;
+  }
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+.figures > div {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.75rem;
+  background: var(--panel);
+}
+.figures dt {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.figures dd {
+  margin: 0;
+}
+.figures dd strong {
+  display: block;
+  font-size: 1.35rem;
+}
+.figures dd span,
+.range {
+  display: block;
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.fix-list {
+  padding-left: 0;
+  list-style: none;
+}
+.fix {
+  border-top: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+.fix h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+.fix p {
+  margin: 0.25rem 0;
+}
+
+fieldset.inline {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.trip-summary {
+  border-left: 4px solid var(--blue);
+  padding: 0.25rem 0.75rem;
+  margin: 0.75rem 0;
+}
+.trip-summary p {
+  margin: 0.25rem 0;
+}
+
+.map-figure {
+  margin: 0;
+}
+.site-map {
+  width: 100%;
+  height: min(70vh, 40rem);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.net,
+.route {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.net-verified {
+  stroke: var(--map-verified);
+  stroke-width: 3;
+}
+.net-estimated {
+  stroke: var(--map-estimated);
+  stroke-width: 2;
+  stroke-dasharray: 7 4;
+}
+.net-unknown {
+  stroke: var(--map-unknown);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 4;
+}
+.route-today {
+  stroke: var(--map-today);
+  stroke-width: 9;
+  stroke-dasharray: 10 6;
+  stroke-linecap: butt;
+}
+.route-plan {
+  stroke: var(--map-plan);
+  stroke-width: 4;
+}
+.marker path {
+  fill: var(--yel);
+  stroke: var(--marker-stroke);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.marker.in-plan path {
+  stroke: var(--map-verified);
+  stroke-width: 4;
+}
+.marker text {
+  fill: #121826;
+  font-weight: 700;
+  font-family: var(--font);
+}
+.place-end rect {
+  fill: var(--ink);
+}
+.place-end text {
+  fill: var(--ink);
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.legend {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0.5rem 0;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.attribution {
+  font-size: 0.9rem;
+  color: var(--mute);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+table.trips {
+  border-collapse: collapse;
+  width: 100%;
+}
+table.trips caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+table.trips th,
+table.trips td {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.trips thead th {
+  background: var(--panel);
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  .no-print,
+  .skip-link,
+  .site-header nav,
+  .notice-region {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+  body {
+    font-size: 11pt;
+  }
+  .site-map {
+    height: 16cm;
+    border: 1px solid #000;
+  }
+  section,
+  .fix,
+  .figures > div,
+  tr {
+    break-inside: avoid;
+  }
+  details {
+    display: block;
+  }
+  details > summary {
+    list-style: none;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+  }
+}

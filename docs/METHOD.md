@@ -71,6 +71,8 @@ the answer depends on paths nobody has checked.
 - **Audit coverage:** the share of the campus network (the main connected paths inside the site box; routing
   still uses every path) with at least one "checked" row, by count and by length, and the share verified for each
   group.
+- **Cost per trip unlocked:** plan cost ÷ trips unlocked, summed over both groups with their weights (a trip
+  unlocked for both groups counts twice). It is the inverse of the trips-per-dirham the ranking maximises.
 - **Coverage along key trip routes:** for each group, the share of the key trips' route length that is verified,
   estimated or unknown (weighted by trip weight; the headline routes; a blocked trip uses the route with the
   fewest blocks). Trips with no route at all are listed, not counted. The segments still to verify, most-used

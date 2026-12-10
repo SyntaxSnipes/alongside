@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BARRIER_TYPES, barrierTypeInfo, type MeasureField } from '../core/barrier-types';
 import { buildBarrier, emptyBarrierForm, type BarrierForm, type EntryContext, type FieldError } from '../core/audit-entry';
 import type { BarrierObservation, BarrierType } from '../core/schema';
-import type { GraphState } from '../app/sites';
+import type { PackState } from '../app/sites';
 import { ErrorSummary, FieldMessage, errorOf } from './ErrorSummary';
 import { LocationFields } from './LocationFields';
 
@@ -18,7 +18,7 @@ interface Props {
   ctx: Omit<EntryContext, 'id'>;
   id: string;
   siteId: string;
-  graph: GraphState;
+  graph: PackState;
   maxSnapM: number;
   onSave: (o: BarrierObservation, warnings: string[], photo?: File) => void;
   onCancel: () => void;

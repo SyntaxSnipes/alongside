@@ -1,8 +1,56 @@
 {
  "simulated": true,
+ "warning": "SIMULATED: these figures use invented data and describe no real place.",
  "site": "sample",
- "builtAt": "2026-12-10T16:50:20.308Z",
- "budgetAED": null,
+ "areaName": "Sample campus (SIMULATED)",
+ "packBuiltAt": "2026-12-10T16:50:20.308Z",
+ "auditDates": [
+  "2026-12-11"
+ ],
+ "options": {
+  "budgetAED": null,
+  "weights": {
+   "wheelchair": 1,
+   "blv": 1
+  }
+ },
+ "headline": {
+  "barriers": 12,
+  "barriersByProfile": {
+   "wheelchair": 7,
+   "blv": 9
+  },
+  "barriersAffectingBoth": 4,
+  "trips": 12,
+  "blocked": {
+   "wheelchair": {
+    "optimistic": 5,
+    "pessimistic": 9
+   },
+   "blv": {
+    "optimistic": 1,
+    "pessimistic": 7
+   }
+  },
+  "unlocked": {
+   "wheelchair": {
+    "optimistic": 5,
+    "pessimistic": 4
+   },
+   "blv": {
+    "optimistic": 1,
+    "pessimistic": 1
+   }
+  },
+  "unlockedWeighted": {
+   "optimistic": 6,
+   "pessimistic": 5
+  },
+  "planCostAED": 14000,
+  "aedPerTripUnlocked": 2333.3333333333335,
+  "planSteps": 3,
+  "stepsHelpingBoth": 1
+ },
  "barriersFound": {
   "simulated": true,
   "total": 12,

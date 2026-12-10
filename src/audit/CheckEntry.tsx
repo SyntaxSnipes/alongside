@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { buildCheck, emptyPoint, type CheckForm, type EntryContext, type FieldError } from '../core/audit-entry';
 import { Aspect, type CheckObservation } from '../core/schema';
-import type { GraphState } from '../app/sites';
+import type { PackState } from '../app/sites';
 import { ErrorSummary, FieldMessage, errorOf } from './ErrorSummary';
 import { LocationFields } from './LocationFields';
 
@@ -21,7 +21,7 @@ export const ASPECT_LABELS: Record<Aspect, string> = {
 interface Props {
   ctx: Omit<EntryContext, 'id'>;
   id: string;
-  graph: GraphState;
+  graph: PackState;
   maxSnapM: number;
   onSave: (c: CheckObservation, warnings: string[]) => void;
   onCancel: () => void;

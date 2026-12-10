@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { parseNumber, type FieldError, type PointInput } from '../core/audit-entry';
-import type { GraphState } from '../app/sites';
+import type { PackState } from '../app/sites';
 import { FieldMessage, errorOf } from './ErrorSummary';
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
   value: PointInput;
   onChange: (p: PointInput) => void;
   errors: readonly FieldError[];
-  graph: GraphState;
+  graph: PackState;
   maxSnapM: number;
 }
 

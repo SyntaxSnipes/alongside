@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AUDIT_DEFAULTS } from '../core/audit-config';
 import { addCheck, addObservation, nextRecordId, removeRecord } from '../core/audit-entry';
 import type { AuditFile } from '../core/schema';
-import { SITES, localToday, useGraph } from '../app/sites';
+import { SITES, localToday, usePack, type SiteInfo } from '../app/sites';
 import { BarrierEntry } from './BarrierEntry';
 import { CheckEntry } from './CheckEntry';
 import { ImportExport } from './ImportExport';
@@ -12,8 +12,8 @@ import { deletePhoto, getSetting, loadAudit, saveAudit, savePhoto, setSetting } 
 const INITIALS = /^[A-Z]{2,4}$/;
 
 export function AuditPage() {
-  const site = SITES[0]!;
-  const graph = useGraph(site);
+  const site = SITES.find((s) => s.audit)! as SiteInfo & { audit: NonNullable<SiteInfo['audit']> };
+  const graph = usePack(site);
   const [file, setFile] = useState<AuditFile | undefined>();
   const [problem, setProblem] = useState<string | undefined>();
   const [initials, setInitials] = useState('');
@@ -55,7 +55,7 @@ export function AuditPage() {
   };
 
   if (!file) return <p role="status">Loading the records saved on this phone…</p>;
-  const ctx = { date, auditor: initials, bbox: site.bbox, provenance: site.simulated ? ('simulated' as const) : ('audit' as const) };
+  const ctx = { date, auditor: initials, bbox: site.audit.bbox, provenance: site.simulated ? ('simulated' as const) : ('audit' as const) };
   const id = nextRecordId(file, initials);
   const saved = (rid: string, warnings: string[]) => `Saved ${rid} on this phone.${warnings.length ? ` Check: ${warnings.join(' ')}` : ''}`;
 
@@ -63,7 +63,7 @@ export function AuditPage() {
     <>
       <p>
         Site: <strong>{site.name}</strong>.{' '}
-        {graph.status === 'ready' && `Path data ready (${graph.data.graph.edges.length.toLocaleString('en')} paths).`}
+        {graph.status === 'ready' && `Path data ready (${graph.data.pack.edges.length.toLocaleString('en')} paths).`}
         {graph.status === 'loading' && 'Loading path data…'}
         {graph.status === 'error' && `Path data could not be loaded: ${graph.message}. You can still record; locations are checked later.`}
       </p>
@@ -160,7 +160,7 @@ export function AuditPage() {
         />
       </section>
 
-      <ImportExport file={file} bbox={site.bbox} initials={initials} onMerged={(merged) => void persist(merged, 'Import saved on this phone.')} />
+      <ImportExport file={file} bbox={site.audit.bbox} initials={initials} onMerged={(merged) => void persist(merged, 'Import saved on this phone.')} />
     </>
   );
 }

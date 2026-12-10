@@ -80,3 +80,10 @@ Each entry says what is unknown, why it matters, and how to close it.
   whether a phone with no connection can read the steps aloud is not tested.
 - **"Use my location" accuracy on campus** is not measured. A location more than 25 m from any path is refused.
 - **Tested only in desktop Chromium** (Playwright and axe). Not yet tried with VoiceOver on iOS or TalkBack on Android.
+- **"Blocked here" granularity:** the whole step is blocked. Whether people would rather mark a point on the map is
+  untested.
+- **User reports and privacy:** the notes box asks for no names or personal details, but nothing enforces it. The
+  team should read reports before sharing an audit file.
+- **False or stale reports:** anyone using the app can save one. They stay out of the figures until the team reviews
+  and imports them, but there is no way yet to tell how many reports are wrong.
+

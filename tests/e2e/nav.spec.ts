@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 // ButterflyNAV on the bundled simulated sample. The directions themselves are pinned in
 // tests/core/directions.test.ts; these tests check the page around them.
@@ -102,6 +103,56 @@ test.describe('with a location', () => {
   });
 });
 
+test('"Blocked here" avoids the step for this person, re-routes and can save a user report', async ({ page }) => {
+  await open(page);
+  await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
+  await expect(page.locator('.step-list > li').nth(1)).toContainText('Turn left along the footpath for 100 m.');
+  await page.getByRole('button', { name: 'Blocked here: step 2' }).click();
+
+  // A new route from where step 2 began, announced and focused.
+  await expect(page.getByRole('heading', { name: 'Route from the junction before the blockage to Library, for blind or low-vision people' })).toBeFocused();
+  await expect(page.getByText('Step 2 ("Turn left along the footpath for 100 m.") is now marked blocked for you on this device.')).toBeVisible();
+  await expect(page.locator('.step-list > li').first()).toContainText('Start at the junction before the blockage.');
+  await expect(page.locator('.route-summary')).toContainText('Avoids 1 path you marked blocked');
+
+  // The report is optional and checked like an audit record.
+  const form = page.getByRole('form', { name: 'Tell the audit team about it?' });
+  await form.getByRole('button', { name: 'Save report' }).click();
+  await expect(form.getByText('Error: Choose what kind of obstacle it is.')).toBeVisible();
+  await expect(form.getByLabel('What is in the way?')).toBeFocused();
+  await form.getByLabel('What is in the way?').selectOption({ label: 'Narrow path or obstruction' });
+  await form.getByLabel(/Anything else/).fill('parked van across the path');
+  await form.getByRole('button', { name: 'Save report' }).click();
+  await expect(page.getByText('Saved as report USR-001 on this device.')).toBeVisible();
+  await expect(form).toHaveCount(0);
+
+  const mine = page.getByRole('region', { name: 'Paths you marked blocked' });
+  await expect(mine).toContainText('Step 2: Turn left along the footpath for 100 m.');
+  await expect(mine).toContainText('reported as USR-001');
+  const [dl] = await Promise.all([page.waitForEvent('download'), mine.getByRole('button', { name: 'Download my reports (CSV)' }).click()]);
+  expect(dl.suggestedFilename()).toMatch(/^SIMULATED-butterflynav-user-reports-sample-\d{4}-\d\d-\d\d\.csv$/);
+  expect(readFileSync((await dl.path())!, 'utf8')).toMatch(/\nUSR-001,barrier,\d{4}-\d\d-\d\d,USR,.*,narrow_or_obstruction,.*,estimated,user_report,.*parked van across the path/);
+
+  // The block is kept on this device and used for later routes until removed.
+  await page.reload();
+  await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
+  await expect(page.locator('.route-summary')).toContainText('Avoids 1 path you marked blocked');
+  // Without the block it heads east along the A row (first test); now it goes north instead.
+  await expect(page.locator('.step-list > li').first()).toContainText('Start at Dorm A. Head north');
+  await page.getByRole('button', { name: 'Remove: Step 2: Turn left along the footpath for 100 m.' }).click();
+  await expect(page.getByRole('region', { name: 'Paths you marked blocked' })).toHaveCount(0);
+  await expect(page.getByText('The choices changed since this route was found')).toBeVisible();
+});
+
+test('"Not now" closes the report offer but keeps the block', async ({ page }) => {
+  await open(page);
+  await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
+  await page.getByRole('button', { name: 'Blocked here: step 1' }).click();
+  await page.getByRole('button', { name: 'Not now' }).click();
+  await expect(page.getByRole('form', { name: 'Tell the audit team about it?' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Paths you marked blocked' })).toContainText('not reported');
+});
+
 for (const scheme of ['light', 'dark'] as const) {
   test(`no serious or critical axe violations with a route shown (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
@@ -109,6 +160,11 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.getByText('Route options').click();
     await find(page, 'Dorm A (dorm)', 'Library (library)', 'Wheelchair users');
     await page.getByRole('button', { name: 'Highlight step 1 on the map' }).click();
+    // With a re-routed trip, the report form and the list of blocked paths on screen.
+    await page.getByRole('radio', { name: 'Blind or low-vision people' }).check();
+    await page.getByRole('button', { name: 'Find route' }).click();
+    await page.getByRole('button', { name: 'Blocked here: step 2' }).click();
+    await page.getByRole('button', { name: 'Save report' }).click();
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);

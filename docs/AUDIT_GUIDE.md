@@ -60,7 +60,7 @@ what teammates remember of the campus. That is weaker evidence than a walk, so i
 | `gradient_pct`, `clear_width_cm`, `height_cm`, `step_count`, `length_m` | Only what the table says to record. Leave the rest blank |
 | `aspects` | `checked` rows only: `all`, or what you looked at, separated by `;` (see below) |
 | `verification` | `verified` only if you saw it on site today. `estimated` otherwise: **every desk-audit row** |
-| `estimate_basis` | Only for `estimated`: `desk_audit` (imagery and memory, at a desk), `imagery`, `memory`, `osm_tags` or `other` |
+| `estimate_basis` | Only for `estimated`: `desk_audit` (imagery and memory, at a desk), `imagery`, `memory`, `osm_tags`, `user_report` (made by ButterflyNAV's "Blocked here", never typed by an auditor) or `other` |
 | `photo_file` | File name of the photo on your phone, e.g. `IMG_1234.jpg` |
 | `edge_id` | **Leave blank.** The app fills it in |
 | `notes` | Anything else, including a better fix than the obvious one |
@@ -150,3 +150,18 @@ npm run metrics -- --site aus
 
 `build-pack` reports stretches that may have bent (record them as two rows next time) and checks whose ends are not
 on connected paths.
+
+## User reports from ButterflyNAV
+
+A person using a route can press "Blocked here" on a step and choose to save a report. Each report is a barrier row
+with record id `USR-nnn`, auditor `USR`, `verification` = `estimated` and `estimate_basis` = `user_report`. The person
+only said the obstacle is somewhere along that step, so the point is the start of the step and `gps_accuracy_m` is
+the step's length; `location_note` quotes the step.
+
+Before building a pack with them:
+- **Check each one** (from imagery, or by walking there). Move the point to where the obstacle really is, correct the
+  type, and change the row to `desk_audit` or `verified` if you confirmed it. Delete it if you cannot find it.
+- **Temporary obstacles** (a parked van, works) are real for that person but may be gone. Record them only if they
+  recur.
+- `npm run build-pack` warns when user reports are included, so none slip into the figures unreviewed.
+

@@ -214,6 +214,8 @@ export interface CostModel {
   unknownMode: UnknownMode;
   /** Barriers treated as fixed: their terms are left out. */
   fixed: ReadonlySet<string>;
+  /** 1 = an edge this user marked blocked in ButterflyNAV (never set for the figures). */
+  personalBlocked: Uint8Array;
   edgeTerms: readonly (readonly BarrierTerm[])[];
   nodeTerms: readonly (readonly BarrierTerm[])[];
   /** Where each barrier with an effect for this profile applies (fixed ones included). */
@@ -234,12 +236,19 @@ export interface CostModelOptions {
   unknownMode: UnknownMode;
   /** Barriers treated as fixed (the ranking's "what if"). */
   fixed?: ReadonlySet<string>;
+  /** Edge ids one ButterflyNAV user marked blocked on their device. Routing only; never in the figures. */
+  personalBlocked?: ReadonlySet<string>;
 }
 
 /** Recomputes edge i's two costs from its (unfixed) terms. */
 function setEdgeCost(g: RoutingGraph, m: CostModel, i: number): void {
   const terms = m.edgeTerms[i]!.map((x) => x.term);
   const len = g.edgeLength[i]!;
+  if (m.personalBlocked[i] === 1) {
+    m.edgeCostKnown[i] = Infinity;
+    m.edgeCost[i] = Infinity;
+    return;
+  }
   const known = combineCost(len, terms);
   m.edgeCostKnown[i] = known;
   if (m.edgeUnknown[i] === 0 || m.unknownMode === 'passable') m.edgeCost[i] = known;
@@ -294,10 +303,16 @@ export function buildCostModel(
   g.edges.forEach((e, i) => {
     edgeUnknown[i] = (confidence.get(e.id)?.[profile] ?? 'unknown') === 'unknown' ? 1 : 0;
   });
+  const personalBlocked = new Uint8Array(g.edges.length);
+  for (const id of opts.personalBlocked ?? []) {
+    const i = g.edgeIndex.get(id);
+    if (i !== undefined) personalBlocked[i] = 1;
+  }
   const m: CostModel = {
     profile,
     unknownMode: opts.unknownMode,
     fixed,
+    personalBlocked,
     edgeTerms,
     nodeTerms,
     elements,
@@ -412,7 +427,7 @@ export interface TripResult {
   /** The best route under the cost model (absent for no_route and disconnected). */
   route?: Route;
   /** For no_route: the route crossing the fewest blocks, and what blocks it. */
-  explanation?: { route: Route; barrierIds: string[]; unknownEdgeIds: string[] };
+  explanation?: { route: Route; barrierIds: string[]; unknownEdgeIds: string[]; personalEdgeIds: string[] };
 }
 
 const NO_LABEL: EdgeConfidence = { wheelchair: 'unknown', blv: 'unknown' };
@@ -491,7 +506,7 @@ function explainBlocked(
   const edgeW = new Float64Array(g.edges.length);
   for (let e = 0; e < g.edges.length; e++) {
     const unknownBlock = model.unknownMode === 'blocked' && model.edgeUnknown[e] === 1 ? 1 : 0;
-    edgeW[e] = g.edgeLength[e]! + B * (countBlocks(model.edgeTerms[e]!) + unknownBlock);
+    edgeW[e] = g.edgeLength[e]! + B * (countBlocks(model.edgeTerms[e]!) + unknownBlock + model.personalBlocked[e]!);
   }
   const nodeW = new Float64Array(g.nodes.length);
   for (let n = 0; n < g.nodes.length; n++) nodeW[n] = B * countBlocks(model.nodeTerms[n]!);
@@ -504,7 +519,8 @@ function explainBlocked(
   for (const n of path.nodes.slice(1)) for (const t of model.nodeTerms[n]!) if (t.term.kind === 'block') barrierIds.add(t.barrierId);
   const unknownEdgeIds =
     model.unknownMode === 'blocked' ? path.edges.filter((e) => model.edgeUnknown[e] === 1).map((e) => g.edges[e]!.id) : [];
-  return { route: buildRoute(g, model, confidence, path), barrierIds: [...barrierIds], unknownEdgeIds };
+  const personalEdgeIds = path.edges.filter((e) => model.personalBlocked[e] === 1).map((e) => g.edges[e]!.id);
+  return { route: buildRoute(g, model, confidence, path), barrierIds: [...barrierIds], unknownEdgeIds, personalEdgeIds };
 }
 
 /**
@@ -525,9 +541,24 @@ export function routeTrip(
   for (const t of indicesOf(g, to, 'end')) isTarget[t] = 1;
   const base = { profile: model.profile };
 
-  const baseline = search(g, sources, isTarget, g.edgeLength, null);
+  let baseline = search(g, sources, isTarget, g.edgeLength, null);
   if (baseline.target === -1) {
     return { ...base, outcome: 'disconnected', passable: false, baselineLengthM: null, limitM: null };
+  }
+  // For one ButterflyNAV user, paths they marked blocked do not exist: the shortest path they are
+  // compared with leaves them out too, so their own block is never blamed on a barrier.
+  if (model.personalBlocked.includes(1)) {
+    const w = g.edgeLength.slice();
+    model.personalBlocked.forEach((x, i) => {
+      if (x === 1) w[i] = Infinity;
+    });
+    const own = search(g, sources, isTarget, w, null);
+    if (own.target === -1) {
+      const explanation = explainBlocked(g, model, confidence, sources, isTarget);
+      const len = baseline.dist[baseline.target]!;
+      return { ...base, outcome: 'no_route', passable: false, baselineLengthM: len, limitM: detourRatio * len, ...(explanation && { explanation }) };
+    }
+    baseline = own;
   }
   const baselineLengthM = baseline.dist[baseline.target]!;
   const limitM = detourRatio * baselineLengthM;

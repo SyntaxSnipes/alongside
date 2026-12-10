@@ -10,7 +10,15 @@ export function ConfidenceSwatch({ c }: { c: Confidence }) {
   );
 }
 
-export function StepList({ nav, selected, onSelect }: { nav: NavResult; selected: number | null; onSelect(i: number | null): void }) {
+interface Props {
+  nav: NavResult;
+  selected: number | null;
+  onSelect(i: number | null): void;
+  /** "Blocked here" on step i: avoid its paths from now on and re-route from where it starts. */
+  onBlocked(i: number): void;
+}
+
+export function StepList({ nav, selected, onSelect, onBlocked }: Props) {
   return (
     <ol className="step-list">
       {nav.steps.map((s, i) => (
@@ -24,9 +32,15 @@ export function StepList({ nav, selected, onSelect }: { nav: NavResult; selected
             </p>
           )}
           {s.kind !== 'arrive' && (
-            <button type="button" className="link-button" aria-pressed={selected === i} onClick={() => onSelect(selected === i ? null : i)}>
-              Highlight step {i + 1} on the map
-            </button>
+            <div className="step-actions">
+              <button type="button" className="link-button" aria-pressed={selected === i} onClick={() => onSelect(selected === i ? null : i)}>
+                Highlight step {i + 1} on the map
+              </button>
+              {/* The accessible name starts with the visible words, and says which step (WCAG 2.5.3). */}
+              <button type="button" className="blocked-here" onClick={() => onBlocked(i)} aria-label={`Blocked here: step ${i + 1}`} aria-describedby="blocked-here-hint">
+                Blocked here
+              </button>
+            </div>
           )}
         </li>
       ))}

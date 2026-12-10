@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSite } from '../app/site-context';
+import { download } from '../app/download';
 import { hashQuery } from '../app/routes';
 import { SitePicker } from '../app/SitePicker';
 import { localToday, type LoadedPack } from '../app/sites';
@@ -15,17 +16,6 @@ import { TripTable } from './TripTable';
 
 /** The default budget: an example amount, changed with the slider (docs/DECISIONS.md). */
 const DEFAULT_BUDGET_AED = 100_000;
-
-function download(name: string, type: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 /**
  * ButterflyNAV links to "#/owner?barrier=<id>" from a blocked route. Bring that barrier's fix into

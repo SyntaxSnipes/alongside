@@ -86,7 +86,13 @@ export function RouteMap({ pack, ctx, model, nav, selected }: Props) {
         ].map((e) => (
           <g key={e.label} className="place-end">
             <rect x={e.xy[0] - r * 0.5} y={e.xy[1] - r * 0.5} width={r} height={r} />
-            <text x={e.xy[0] + r} y={e.xy[1] - r} fontSize={r * 1.1}>
+            {/* Labels on the right half run leftwards, so they stay inside the map. */}
+            <text
+              x={e.xy[0] > view.minX + w / 2 ? e.xy[0] - r : e.xy[0] + r}
+              y={e.xy[1] - r}
+              fontSize={r * 1.1}
+              textAnchor={e.xy[0] > view.minX + w / 2 ? 'end' : 'start'}
+            >
               {e.label}
             </text>
           </g>

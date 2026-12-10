@@ -130,3 +130,13 @@ confidence labels, for one person's chosen group and options.
 - **Time** is the route length at 1.0 m/s, a placeholder speed (data/sources.md). It is a rough guide only.
 - **It is a decision aid.** Unknown parts may hold barriers nobody has recorded, and conditions change. The page says
   this above every route.
+
+### "Blocked here" and user reports
+
+- **A personal block changes only that person's routes.** Pressing "Blocked here" on a step makes every path segment
+  of that step unusable in routes on that device, and finds a new route from where the step began. It is never used
+  for the owner dashboard's figures (tested), so one person's report cannot move a headline number.
+- **A user report is a separate, optional step.** It is saved as an audit record, estimated, basis `user_report`,
+  located only to the step. It counts in the figures only after the team imports it into a site pack, like any desk
+  audit record, and build-pack warns when one is included.
+

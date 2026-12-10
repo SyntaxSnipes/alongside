@@ -150,3 +150,25 @@
 .step-dot.selected text {
   fill: #ffffff;
 }
+
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+}
+.blocked-here {
+  min-height: 44px;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+}
+.report-form {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  background: var(--panel);
+}
+.report-form h3 {
+  margin-top: 0;
+}

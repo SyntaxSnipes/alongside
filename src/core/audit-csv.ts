@@ -36,7 +36,7 @@ export const AUDIT_CSV_COLUMNS = [
   'length_m',
   'aspects', // checked rows: "all" or a ;-separated list of aspects
   'verification', // verified | estimated
-  'estimate_basis', // desk_audit | imagery | memory | osm_tags | other (estimated rows only)
+  'estimate_basis', // desk_audit | imagery | memory | osm_tags | user_report | other (estimated rows only)
   'photo_file',
   'edge_id', // filled by the app on export; leave blank on paper
   'notes',

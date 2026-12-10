@@ -19,6 +19,8 @@ export interface NavOptions {
   unknownMode: UnknownMode;
   /** A route counts as usable if its barrier cost is at most this × the shortest path. */
   detourRatio: number;
+  /** Edges this user marked "Blocked here" on their device: never used. */
+  personalBlocked?: ReadonlySet<string>;
 }
 
 export type NavEnd = { kind: 'place'; placeId: string } | { kind: 'node'; nodeId: string; label: string };
@@ -40,6 +42,8 @@ export interface Step {
   edgeIds: string[];
   /** The node where the step starts (for the map). */
   atNodeId: string;
+  /** The node where the step ends. */
+  endNodeId: string;
   text: string;
   /** The least-known label along the step, for this profile. */
   confidence: Confidence;
@@ -130,7 +134,12 @@ const shortDate = (iso: string) => {
 export function verificationWords(b: Barrier): string {
   const v = b.verification;
   if (v.status === 'verified') return `verified on foot ${shortDate(v.date)}`;
-  if (v.status === 'estimated') return v.basis === 'osm_tags' ? 'estimated from map tags' : v.basis === 'desk_audit' ? 'estimated from a desk audit' : `estimated (${v.basis})`;
+  if (v.status === 'estimated') {
+    if (v.basis === 'osm_tags') return 'estimated from map tags';
+    if (v.basis === 'desk_audit') return 'estimated from a desk audit';
+    if (v.basis === 'user_report') return 'reported by a user, not yet checked';
+    return `estimated (${v.basis})`;
+  }
   return 'not verified';
 }
 
@@ -169,7 +178,10 @@ export function navigate(ctx: MetricsContext, from: NavEnd, to: NavEnd, opts: Na
     return { ...base, blocked: { text: `${which} has no entrance known to be step-free.`, barrierIds: [] } };
   }
 
-  const model = buildCostModel(ctx.g, ctx.barriers, ctx.confidence, p, ctx.config, { unknownMode: opts.unknownMode });
+  const model = buildCostModel(ctx.g, ctx.barriers, ctx.confidence, p, ctx.config, {
+    unknownMode: opts.unknownMode,
+    ...(opts.personalBlocked && { personalBlocked: opts.personalBlocked }),
+  });
   const result = routeTrip(ctx.g, model, ctx.confidence, a.ids, b.ids, opts.detourRatio);
   const route = result.route ?? result.explanation?.route ?? null;
   const byBarrier = new Map(ctx.barriers.map((x, i) => [x.id, { barrier: x, number: i + 1 }]));
@@ -183,7 +195,13 @@ export function navigate(ctx: MetricsContext, from: NavEnd, to: NavEnd, opts: Na
   else if (result.outcome === 'no_route') {
     const ids = result.explanation?.barrierIds ?? [];
     const unknown = result.explanation?.unknownEdgeIds.length ?? 0;
-    const parts = [ids.length ? `blocked by ${ids.map(label).join(', ')}` : '', unknown ? `it uses ${unknown} path ${unknown === 1 ? 'segment' : 'segments'} nobody has checked` : ''].filter(Boolean);
+    const mine = result.explanation?.personalEdgeIds.length ?? 0;
+    const segs = (n: number) => `${n} path ${n === 1 ? 'segment' : 'segments'}`;
+    const parts = [
+      ids.length ? `blocked by ${ids.map(label).join(', ')}` : '',
+      unknown ? `it uses ${segs(unknown)} nobody has checked` : '',
+      mine ? `it uses ${segs(mine)} you marked blocked` : '',
+    ].filter(Boolean);
     blocked = { text: `No usable route. The best partial route is ${roundDistance(route?.lengthM ?? 0)} m: ${parts.join('; ')}.`, barrierIds: ids };
   } else if (result.outcome === 'too_long') {
     blocked = {
@@ -325,7 +343,7 @@ function describe(
     if (caution.length) {
       text += ` ${caution.map((x) => `${x.effect === 'block' ? 'Blocked by' : 'Caution:'} ${x.label.toLowerCase()} (barrier #${x.number}, ${x.verification}).`).join(' ')}`;
     }
-    return { kind: gr.kind, turn: gr.turn, distanceM: dist, edgeIds, atNodeId: first.from.id, text, confidence: conf, confidenceText, barriers };
+    return { kind: gr.kind, turn: gr.turn, distanceM: dist, edgeIds, atNodeId: first.from.id, endNodeId: gr.legs.at(-1)!.to.id, text, confidence: conf, confidenceText, barriers };
   });
 
   const last = legs.at(-1);
@@ -336,6 +354,7 @@ function describe(
       distanceM: 0,
       edgeIds: [],
       atNodeId: last.to.id,
+      endNodeId: last.to.id,
       text: `Arrive at ${b.label}${b.place ? entranceName(b.place, last.to.id) : ''}.`,
       confidence: 'verified',
       confidenceText: '',

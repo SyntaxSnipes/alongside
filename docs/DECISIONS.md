@@ -503,3 +503,34 @@ stay the main output.
 no longer moves focus to the page heading when the page has already focused a linked item inside the main area.
 
 **Walking speed** for the time estimate is 1.0 m/s, a placeholder chosen slow on purpose (data/sources.md).
+
+## 2026-12-10: "Blocked here" on route steps
+
+**Decided by the builder:** each route step gets a "Blocked here" button. It blocks that step for this user only,
+re-routes from the current step, and offers to save the obstacle as an audit record (source "user report", status
+estimated).
+
+- **The whole step is blocked, not one segment.** The person knows the obstacle is on this step, not on which of its
+  segments, and a step is what the page shows them. Blocking only the first segment could route them back onto the
+  obstacle further along. The cost is that a long step blocks more path than needed; the person can remove the
+  block from "Paths you marked blocked".
+- **How routing treats it:** the step's segments get infinite cost for this person (in every mode), and count as one
+  block each when explaining a trip with no usable route ("it uses 1 path segment you marked blocked"). The cost
+  model carries a separate `personalBlocked` flag, which the figures never set.
+- **The "too long" test leaves the person's blocked paths out of the shortest path too.** Otherwise the detour their
+  own block forces would be blamed on a barrier ("too long because of barrier #12"), which the first screenshot
+  showed. If no path exists without their blocks, the trip has no usable route and the page says it is their block.
+- **Re-route from the start of the blocked step**, labelled "the junction before the blockage", to the same
+  destination with the same options. The person is assumed to be at or near that step; the page says where the new
+  route starts.
+- **Stored in localStorage**, one list per site, on this device only; nothing is sent anywhere. Unreadable or
+  other-site data starts an empty list. Rejected: IndexedDB, which is asynchronous and gains nothing for a short list.
+- **The report is optional and separate.** It uses new estimate basis `user_report`, auditor "USR" and record ids
+  USR-001, USR-002 …, in the same on-device audit store as the field audit (so the team's audit export includes
+  it). The audit forms do not offer `user_report`. Its point is the start of the step with accuracy = the step's
+  length, and stretch types also get the step's end. On the simulated sample, reports are marked simulated.
+  "Download my reports (CSV)" exports them in the audit CSV format.
+- **build-pack warns** when user reports are included, so they are reviewed before any figure is quoted.
+- Rejected: letting a user report change the person's figures or the shared pack directly. An unchecked report from
+  one person should not move a headline number.
+

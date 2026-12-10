@@ -1,21 +1,37 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { download } from '../app/download';
 import { useSite } from '../app/site-context';
 import { SitePicker } from '../app/SitePicker';
-import type { LoadedPack } from '../app/sites';
+import { localToday, type LoadedPack } from '../app/sites';
+import { loadAudit, saveAudit } from '../audit/store';
 import { AUDIT_DEFAULTS } from '../core/audit-config';
+import { auditToCsv } from '../core/audit-csv';
 import { barrierTypeInfo } from '../core/barrier-types';
-import { barrierNumbers, mapModel } from '../core/dashboard';
+import { barrierNumbers, mapModel, packIsSimulated } from '../core/dashboard';
 import { endNearSnap, navigate, NAV_DEFAULTS, type NavEnd, type NavOptions, type NavResult } from '../core/directions';
 import { buildMetricsContext } from '../core/metrics';
+import {
+  addBlock,
+  addUserReport,
+  blockedEdgeIds,
+  blockFromStep,
+  removeBlock,
+  setReportId,
+  type PersonalBlocks,
+} from '../core/personal-blocks';
 import type { UnknownMode } from '../core/route';
-import type { ProfileId } from '../core/schema';
+import type { BarrierType, ProfileId } from '../core/schema';
 import { km, PROFILE_LABEL } from '../owner/format';
+import { loadBlocks, saveBlocks } from './blocks-store';
 import { PlacePicker } from './PlacePicker';
+import { ReportForm } from './ReportForm';
 import { RouteMap } from './RouteMap';
 import { canSpeak, speak, stopSpeaking } from './speech';
 import { StepList } from './StepList';
 
 const HERE = '__here';
+/** Start label for a route found after "Blocked here". */
+const AFTER_BLOCK = 'the junction before the blockage';
 
 const UNKNOWN_CHOICES: { value: UnknownMode; label: string; hint: string }[] = [
   { value: 'penalty', label: 'Prefer checked paths', hint: 'Takes a slightly longer route if it avoids paths nobody has checked.' },
@@ -34,7 +50,18 @@ interface Request {
   from: string;
   to: string;
   opts: NavOptions;
+  /** The personal blocks in force when it was found, to tell when it is out of date. */
+  blocksKey: string;
 }
+
+interface Shown {
+  req: Request;
+  nav: NavResult;
+  /** Set when this route was found after "Blocked here" on a step of the previous one. */
+  reroute?: { stepNumber: number; stepText: string };
+}
+
+const keyOf = (ids: ReadonlySet<string>) => [...ids].sort().join(' ');
 
 function RouteView({ loaded }: { loaded: LoadedPack }) {
   const { pack, snap } = loaded;
@@ -49,7 +76,18 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   const [unknownMode, setUnknownMode] = useState<UnknownMode>('penalty');
   const [detourRatio, setDetourRatio] = useState(pack.profiles.thresholds.detourRatio.value);
   const [loc, setLoc] = useState<Location>({ status: 'idle' });
-  const [shown, setShown] = useState<{ req: Request; nav: NavResult } | null>(null);
+  const [shown, setShown] = useState<Shown | null>(null);
+  const simulated = useMemo(() => packIsSimulated(pack), [pack]);
+  const [blocks, setBlocksState] = useState<PersonalBlocks>(() => loadBlocks(pack.meta.siteId));
+  const updateBlocks = (f: (b: PersonalBlocks) => PersonalBlocks) =>
+    setBlocksState((prev) => {
+      const next = f(prev);
+      saveBlocks(next);
+      return next;
+    });
+  const personal = useMemo(() => blockedEdgeIds(blocks), [blocks]);
+  const [report, setReport] = useState<{ blockId: string; stepNumber: number; step: NavResult['steps'][number] } | null>(null);
+  const [reportNote, setReportNote] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [speaking, setSpeaking] = useState(false);
@@ -59,7 +97,11 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   useEffect(() => () => stopSpeaking(), []);
 
   const opts: NavOptions = { profile, unknownMode, detourRatio };
-  const stale = shown !== null && (shown.req.from !== from || shown.req.to !== to || JSON.stringify(shown.req.opts) !== JSON.stringify(opts));
+  const stale =
+    shown !== null &&
+    (shown.req.from !== from || shown.req.to !== to || JSON.stringify(shown.req.opts) !== JSON.stringify(opts) || shown.req.blocksKey !== keyOf(personal));
+  const end = (v: string): NavEnd => (v === HERE ? loc.end! : { kind: 'place', placeId: v });
+  const focusResult = () => requestAnimationFrame(() => resultHeading.current?.focus());
 
   const findLocation = () => {
     if (!('geolocation' in navigator)) return setLoc({ status: 'error', message: 'This browser cannot give a location. Choose a place instead.' });
@@ -91,10 +133,50 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
       return;
     }
     setFormError(null);
-    const end = (v: string): NavEnd => (v === HERE ? loc.end! : { kind: 'place', placeId: v });
-    setShown({ req: { from, to, opts }, nav: navigate(ctx, end(from), end(to), opts) });
+    setShown({ req: { from, to, opts, blocksKey: keyOf(personal) }, nav: navigate(ctx, end(from), end(to), { ...opts, personalBlocked: personal }) });
     setSelected(null);
-    requestAnimationFrame(() => resultHeading.current?.focus());
+    setReport(null);
+    setReportNote(null);
+    focusResult();
+  };
+
+  /** "Blocked here" on step i of the route shown: block its paths for this person and route around them. */
+  const blockedHere = (i: number) => {
+    if (!shown) return;
+    stopSpeaking();
+    setSpeaking(false);
+    const step = shown.nav.steps[i]!;
+    const block = blockFromStep(step, i + 1, new Date().toISOString());
+    const nextIds = blockedEdgeIds(addBlock(blocks, block));
+    updateBlocks((b) => addBlock(b, block));
+    const nav = navigate(ctx, { kind: 'node', nodeId: step.atNodeId, label: AFTER_BLOCK }, end(shown.req.to), { ...shown.req.opts, personalBlocked: nextIds });
+    setShown({ req: { ...shown.req, blocksKey: keyOf(nextIds) }, nav, reroute: { stepNumber: i + 1, stepText: step.text } });
+    setReport({ blockId: block.id, stepNumber: i + 1, step });
+    setReportNote(null);
+    setSelected(null);
+    focusResult();
+  };
+
+  const saveReport = async (type: BarrierType | '', notes: string) => {
+    if (!report) return null;
+    try {
+      const { file } = await loadAudit(pack.meta.siteId);
+      const r = addUserReport(ctx, file, { type, notes, step: report.step, stepNumber: report.stepNumber, date: localToday(), provenance: simulated ? 'simulated' : 'audit' });
+      if (!r.ok) return { field: r.field, message: r.message };
+      await saveAudit(r.file);
+      updateBlocks((b) => setReportId(b, report.blockId, r.record.id));
+      setReport(null);
+      setReportNote(`Saved as report ${r.record.id} on this device. The audit team can export it from "Field audit", or you can download your reports below.`);
+      return null;
+    } catch (e) {
+      return { field: 'type' as const, message: `The report could not be saved on this device (${e instanceof Error ? e.message : String(e)}).` };
+    }
+  };
+
+  const downloadReports = async () => {
+    const { file } = await loadAudit(pack.meta.siteId);
+    const mine = file.observations.filter((o) => o.verification.status === 'estimated' && o.verification.basis === 'user_report');
+    download(`${simulated ? 'SIMULATED-' : ''}butterflynav-user-reports-${pack.meta.siteId}-${localToday()}.csv`, 'text/csv', auditToCsv({ ...file, observations: mine, checks: [] }));
   };
 
   const nav = shown?.nav;
@@ -201,6 +283,31 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
             Route from {nav.from} to {nav.to}, for {PROFILE_LABEL[nav.profile].toLowerCase()}
           </h2>
 
+          {shown?.reroute && (
+            <p className="notice" role="status">
+              Step {shown.reroute.stepNumber} ("{shown.reroute.stepText}") is now marked blocked for you on this device. This new route starts where
+              that step began and avoids it.
+            </p>
+          )}
+          {report && (
+            <ReportForm
+              key={report.blockId}
+              stepNumber={report.stepNumber}
+              stepText={report.step.text}
+              simulated={simulated}
+              onSave={saveReport}
+              onDismiss={() => {
+                setReport(null);
+                focusResult();
+              }}
+            />
+          )}
+          {reportNote && (
+            <p className="notice" role="status">
+              {reportNote}
+            </p>
+          )}
+
           {nav.blocked && (
             <div className="notice problem">
               <p>
@@ -233,6 +340,11 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                 <li>
                   {nav.summary.crossings} {nav.summary.crossings === 1 ? 'road crossing' : 'road crossings'}.
                 </li>
+                {blocks.blocks.length > 0 && (
+                  <li>
+                    Avoids {blocks.blocks.length} {blocks.blocks.length === 1 ? 'path' : 'paths'} you marked blocked (listed below).
+                  </li>
+                )}
                 <li>
                   How well this route is known: {Math.round(nav.summary.shares.verified * 100)}% verified on foot, {Math.round(nav.summary.shares.estimated * 100)}% estimated,{' '}
                   {Math.round(nav.summary.shares.unknown * 100)}% unknown.
@@ -263,7 +375,10 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
               <div className="nav-layout">
                 <div>
                   <h3>Steps</h3>
-                  <StepList nav={nav} selected={selected} onSelect={setSelected} />
+                  <p className="hint" id="blocked-here-hint">
+                    "Blocked here" avoids that step's paths in your routes, on this device only, and finds a new route from where the step starts.
+                  </p>
+                  <StepList nav={nav} selected={selected} onSelect={setSelected} onBlocked={blockedHere} />
                 </div>
                 <div>
                   <h3>Map</h3>
@@ -272,6 +387,39 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
               </div>
             </>
           )}
+        </section>
+      )}
+
+      {blocks.blocks.length > 0 && (
+        <section aria-labelledby="my-blocks-h">
+          <h2 id="my-blocks-h">Paths you marked blocked</h2>
+          <p className="hint">
+            Kept on this device only and used in your routes, never in the owner dashboard's figures. Remove one when the way is clear again.
+          </p>
+          <ul className="record-list">
+            {blocks.blocks.map((b) => (
+              <li key={b.id}>
+                <p className="record-title">{b.description}</p>
+                <p className="record-detail">
+                  Marked {b.createdAt.slice(0, 10)}
+                  {b.reportId ? `; reported as ${b.reportId}` : '; not reported'}.
+                </p>
+                <button type="button" onClick={() => updateBlocks((f) => removeBlock(f, b.id))} aria-label={`Remove: ${b.description}`}>
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="actions">
+            <button type="button" onClick={() => updateBlocks((f) => ({ ...f, blocks: [] }))}>
+              Remove all
+            </button>
+            {blocks.blocks.some((b) => b.reportId) && (
+              <button type="button" onClick={() => void downloadReports()}>
+                Download my reports (CSV)
+              </button>
+            )}
+          </div>
         </section>
       )}
     </>

@@ -71,6 +71,12 @@ export function buildPack(input: BuildPackInput): { pack?: SitePack; report: Bui
     report.errors.push('simulated records in a real site: refused (pass --allow-simulated to override; the pack is then labelled SIMULATED)');
   }
   if (report.errors.length > 0) return { report };
+  const userReports = (audit?.observations ?? []).filter((o) => o.verification.status === 'estimated' && o.verification.basis === 'user_report').map((o) => o.id);
+  if (userReports.length > 0) {
+    report.warnings.push(
+      `${userReports.length} ButterflyNAV user ${userReports.length === 1 ? 'report' : 'reports'} included (${userReports.join(', ')}): each is placed only at the start of a route step and not checked by the team; review before quoting figures`,
+    );
+  }
 
   const snap = buildSnapIndex(graph.edges, graph.meta.projection);
   const rg = buildRoutingGraph(graph);

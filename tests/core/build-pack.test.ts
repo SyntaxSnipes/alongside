@@ -84,6 +84,15 @@ describe('buildPack', () => {
     expect(pack?.meta.auditDates).toEqual(['2026-12-11']);
   });
 
+  it('includes a ButterflyNAV user report as an estimated barrier, with a warning to review it', () => {
+    const report = { ...obs('USR-001', 'narrow_or_obstruction', { lat: 0, lon: 0.0005 }), recorded: { date: '2026-12-11', auditor: 'USR' }, verification: { status: 'estimated', basis: 'user_report' } };
+    const r = buildPack(input({ audit: audit({ observations: [report] }) }));
+    expect(r.pack?.barriers.find((b) => b.id === 'audit:USR-001')?.verification).toMatchObject({ status: 'estimated', basis: 'user_report' });
+    expect(r.report.warnings).toEqual([
+      '1 ButterflyNAV user report included (USR-001): each is placed only at the start of a route step and not checked by the team; review before quoting figures',
+    ]);
+  });
+
   it('resolves a stretch across edges into the path between its ends', () => {
     // From 0.5 u along 1-2 to 0.5 u along 3-4: edges 1-2, 2-3, 3-4; path 2 u for 2 u end to end.
     const a = audit({ observations: [obs('MA-002', 'broken_paving', { lat: 0.00002, lon: 0.0005 }, { lat: 0.00002, lon: 0.0025 })] });

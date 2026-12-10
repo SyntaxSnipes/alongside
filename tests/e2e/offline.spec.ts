@@ -1,0 +1,26 @@
+import { expect, test } from '@playwright/test';
+
+// The core offline promise: after one visit with a connection, the app loads, navigates
+// and renders its font with the network switched off.
+test('after the first load, the app reloads and navigates with no network', async ({ page, context }) => {
+  await page.goto('./');
+
+  // Wait until the service worker is installed and active, and the app has said so.
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await expect(page.getByText('ButterflyNAV is ready to work offline.')).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload();
+
+  // The page must now come from the service worker cache, not the network.
+  expect(await page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ButterflyNAV');
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Field audit' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Field audit');
+
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible"'))).toBe(true);
+});

@@ -1,0 +1,10 @@
+{
+  "//": "Editor-only config covering every file. `npm run typecheck` uses the three stricter split configs instead.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client", "vite-plugin-pwa/client"]
+  },
+  "include": ["src", "scripts", "tests", "*.config.ts"]
+}

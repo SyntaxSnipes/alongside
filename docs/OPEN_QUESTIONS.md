@@ -1,0 +1,63 @@
+# Open questions
+
+Anything not verified in a working session: facts, prices, standards, behaviour on real devices.
+Each entry says what is unknown, why it matters, and how to close it.
+
+## Devices and platform
+
+- **Is the app installable with only an SVG icon?** The manifest lists a single `icon.svg` (`sizes: any`).
+  Not checked whether Android Chrome and iOS Safari offer "Install" / "Add to Home Screen" with an SVG-only icon,
+  or need 192/512 px PNGs. Matters only for the "installable" claim; offline use works without installing.
+  Close by trying on one Android and one iOS phone; if needed, add PNGs (cut list item 4).
+- **Do the colour pairs meet WCAG 2.2 AA?** Partly closed (2026-12-10). The shell's text pairs were measured
+  with the WCAG formula and all pass 4.5:1; the lowest is mute text on panel, 5.72:1 (light) and 7.15:1 (dark).
+  axe passes on every route in light and dark mode. Still open: colours added later for barriers, confidence
+  styling and routes on the map (must also pass 3:1 against the map background). Close in M3/M6.
+
+## Data sources and usage policies
+
+- **Exact usage limits of the main Overpass instance (overpass-api.de).** Its policy page
+  (https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/) blocked automated fetching on
+  2026-12-10, so it has not been read. The OSM wiki page "Overpass_API" (read 2026-12-10) says the main instance
+  allows "one-off manual queries", gives no numeric limits, and calls use in apps "strongly discouraged".
+  ButterflyNAV only queries Overpass from the one-time import script, never from the app. Close by reading the
+  FOSSGIS page in a browser before running the import.
+  The Nominatim policy (read 2026-12-10) requires at most 1 request per second, an identifying User-Agent and
+  caching. Only one lookup was made.
+
+## Audit method
+
+- **Which app shows GPS coordinates offline on each teammate's phone?** Not tested. Each auditor should check
+  one in airplane mode before the walk (docs/AUDIT_GUIDE.md "Before you go").
+- **How far off is phone GPS near campus buildings?** Unknown; "several metres" is an assumption, not a measurement.
+  The audit records `gps_accuracy_m` and a `location_note` for each row. Close by comparing a few recorded points
+  with the mapped paths after the first walk.
+- **Barrier type definitions are the team's own wording**, not taken from a standard or reviewed by disabled people.
+  Close by asking a disability services office or a wheelchair user / BLV pedestrian to review the list.
+- **Excel and Arabic text:** saving as plain "CSV" (not "CSV UTF-8") may lose non-Latin characters. Not tested on the
+  team's Excel version. The guide tells auditors to use CSV UTF-8.
+- **Maximum snap distance (25 m) and duplicate radius (10 m) are placeholders: unsourced.** Starting guesses, not
+  measured. In a dry run with 300 random points inside the campus box, 67 were more than 25 m from any mapped path
+  (buildings, open ground), as expected for random points. Close by looking at the warnings from the first real walk:
+  real barriers flagged as "far from any path" mean either the radius is too small or OSM is missing a path.
+
+## Profiles, thresholds and costs
+
+- **Maximum ramp gradient 8.33 % (1:12) and minimum clear width 90 cm** are common reference values, **not verified
+  as UAE requirements**. Candidate source to check: the Dubai Universal Design Code. Until read, both stay
+  "placeholder: unsourced" in `data/profiles.json`.
+- **Block gradient 12 %** is a placeholder with no source at all.
+- **Penalty levels** (25 / 75 / 200 m added; ×1.25 / ×2 / ×3) and the unknown-segment penalty (low) are
+  placeholders. They change which trips count as passable, so report results at both ends of a range.
+- **Detour ratio 1.5** is carried over from the reference prototype; no source.
+- **The effect matrix** is the build prompt's starting proposal and has not been reviewed by wheelchair users or
+  blind or low-vision people. Each cell's note says so.
+- **Unit costs:** six are the reference prototype's placeholders ("not quotes"). Five have no number yet and are
+  left out of ranking: tactile paving, audible signal retrofit, head-height fix, shoreline guide (per metre),
+  "other". The team needs a citable source for each before any cost is quoted.
+- **Bent-stretch ratio (2×) is a placeholder: unsourced.** A checked or barrier stretch whose path is more than twice
+  the straight-line distance between its ends is flagged. Tune after the first walk.
+- **"Helps" threshold (10 % cost drop) is a placeholder: unsourced.** It decides which fixes count as helping a
+  group when they do not unlock a trip outright.
+- **Penalty sensitivity is not measured.** Trips blocked depend on the placeholder penalty sizes; halving and doubling
+  them was planned and deferred (DECISIONS.md, M2 item 4).

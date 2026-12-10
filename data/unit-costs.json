@@ -1,0 +1,82 @@
+{
+  "currency": "AED",
+  "costs": [
+    {
+      "key": "dropped_kerb",
+      "description": "Dropped kerb with tactile paving",
+      "unit": "each",
+      "costAED": 6000,
+      "source": "placeholder: unsourced (carried over from reference/step-free-fix-ranker.html, which says \"Unit costs are placeholders, not quotes\")"
+    },
+    {
+      "key": "ramp",
+      "description": "Ramp with handrails",
+      "unit": "each",
+      "costAED": 45000,
+      "source": "placeholder: unsourced (carried over from reference/step-free-fix-ranker.html, which says \"Unit costs are placeholders, not quotes\")"
+    },
+    {
+      "key": "resurface",
+      "description": "Resurface path segment",
+      "unit": "each",
+      "costAED": 15000,
+      "source": "placeholder: unsourced (carried over from reference/step-free-fix-ranker.html, which says \"Unit costs are placeholders, not quotes\")"
+    },
+    {
+      "key": "regrade",
+      "description": "Regrade path or add landings",
+      "unit": "each",
+      "costAED": 60000,
+      "source": "placeholder: unsourced (carried over from reference/step-free-fix-ranker.html, which says \"Unit costs are placeholders, not quotes\")"
+    },
+    {
+      "key": "raised_crossing",
+      "description": "Raised marked crossing",
+      "unit": "each",
+      "costAED": 25000,
+      "source": "placeholder: unsourced (carried over from reference/step-free-fix-ranker.html, which says \"Unit costs are placeholders, not quotes\")"
+    },
+    {
+      "key": "relocate_obstruction",
+      "description": "Relocate bollards or furniture",
+      "unit": "each",
+      "costAED": 2000,
+      "source": "placeholder: unsourced (carried over from reference/step-free-fix-ranker.html, which says \"Unit costs are placeholders, not quotes\")"
+    },
+    {
+      "key": "tactile_paving",
+      "description": "Tactile warning paving at one location",
+      "unit": "each",
+      "costAED": null,
+      "source": "needs a cost"
+    },
+    {
+      "key": "audible_signal",
+      "description": "Audible and tactile push-button retrofit, one crossing",
+      "unit": "each",
+      "costAED": null,
+      "source": "needs a cost"
+    },
+    {
+      "key": "head_height_fix",
+      "description": "Trim, raise or guard one overhang",
+      "unit": "each",
+      "costAED": null,
+      "source": "needs a cost"
+    },
+    {
+      "key": "shoreline_guide",
+      "description": "Guiding edge, per metre",
+      "unit": "m",
+      "costAED": null,
+      "source": "needs a cost"
+    },
+    {
+      "key": "other_fix",
+      "description": "Fix described in the record notes",
+      "unit": "lump_sum",
+      "costAED": null,
+      "source": "needs a cost"
+    }
+  ]
+}

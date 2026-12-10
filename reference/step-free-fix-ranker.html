@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-free fix ranker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering tool a campus or city facilities team would use
+   IDEA an access-audit site plan, drawn like wayfinding signage, with a costed fix schedule beside it
+   PICTURE the path network with numbered barrier markers and the selected trip routed before and after the plan
+   COLOUR access-sign blue band, white or night ground, tactile-paving yellow for barriers, orange for today's route
+   TYPE Atkinson Hyperlegible throughout (made for low-vision readers)
+   LAYOUT finding band on top; map 60% + ranked fixes 40% on a laptop; stacked title, map, fixes on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#121826,#e8edf6);--mute:light-dark(#566175,#9ba7bb);--line:light-dark(#d6dce6,#27334b);--panel:light-dark(#f2f5fa,#111a2c);--walk:light-dark(#e3e7ee,#1d2841);--bldg:light-dark(#1d2a44,#c9d4e8);--route:light-dark(#1450c8,#78a6ff);--warn:light-dark(#d4500f,#ff8c5a);--yel:#ffc800;--blue:#1446a0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--blue);color:#fff;padding-bottom:28px}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance;max-width:24ch}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:14px 24px;margin:0}
+.kpis div{border-top:2px solid rgba(255,255,255,.5);padding-top:8px}
+.kpis dt{font-size:14px;opacity:.88}
+.kpis dd{margin:0;font-size:clamp(26px,3vw,36px);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sim{font-size:14px;margin:16px 0 0;opacity:.92}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:14px}
+.controls label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.controls output{color:var(--ink);font-weight:700;font-size:16px;white-space:nowrap}
+input,select,button,textarea{font:inherit;font-size:16px;color:var(--ink)}
+select,input[type=number],input[type=text],textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:44px}
+input[type=range]{accent-color:var(--blue);width:min(320px,80vw);height:44px}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+button:hover{border-color:var(--route)}
+button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.row:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.fig{position:relative;min-height:470px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:6px;border-top:5px solid}
+.legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--yel);color:#111;font-size:12px;margin-right:6px;vertical-align:middle}
+.side{display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.row{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:4px 10px;padding:10px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:4px}
+.row:hover{background:color-mix(in srgb,var(--route) 8%,transparent)}
+.row.sel{background:color-mix(in srgb,var(--yel) 22%,transparent)}
+.row .n{font-weight:700;font-size:18px;color:var(--route)}
+.row .t{font-weight:700}
+.row .s{font-size:14px;color:var(--mute)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.later .n{color:var(--mute)}
+.sub{font-size:14px;color:var(--mute);margin:14px 0 4px}
+.ed{display:grid;gap:10px}
+.ed label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.ed .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:15px;color:var(--mute);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:400}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input[type=number]{width:6.5em;min-height:40px;padding:6px 8px;text-align:right}
+.ok{color:var(--route);font-weight:700}
+.bad{color:var(--warn);font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin-bottom:8px}
+textarea{width:100%;min-height:200px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.msg{font-size:14px;color:var(--mute);min-height:1.4em}
+footer{font-size:14px;color:var(--mute)}
+@media(min-width:901px){.mapcol{position:sticky;top:12px}.fig{min-height:540px}}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:300px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(prefers-reduced-motion:no-preference){.rt{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .9s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="finding">Ranking step-free fixes</h1>
+  <dl class="kpis">
+    <div><dt>Daily trips step-free today</dt><dd id="kToday">-</dd></div>
+    <div><dt>Step-free with this plan</dt><dd id="kPlan">-</dd></div>
+    <div><dt>Plan cost</dt><dd id="kCost">-</dd></div>
+    <div><dt>AED per daily trip unlocked</dt><dd id="kPer">-</dd></div>
+  </dl>
+  <p class="sim">Simulated data: the campus layout, barriers, trip counts and unit costs are invented for this demo. Replace them with a one-day audit of a real site.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="controls">
+    <label for="budget">Budget <output id="budgetOut">AED 60,000</output>
+      <input type="range" id="budget" min="0" max="250000" step="5000" value="60000"></label>
+    <label for="trip">Trip shown on map <select id="trip"></select></label>
+    <div class="seg" role="group" aria-label="Map mode">
+      <button type="button" id="mSel" aria-pressed="true">Select barrier</button>
+      <button type="button" id="mLog" aria-pressed="false">Log new barrier</button>
+    </div>
+    <div class="seg"><button type="button" id="undo">Undo</button><button type="button" id="reset">Reset sample</button></div>
+  </div>
+  <div class="main">
+    <div class="mapcol">
+      <div class="fig" id="fig"><svg id="map" role="img" aria-label="Path network with barriers and the selected route"></svg></div>
+      <div class="legend">
+        <span><i style="border-color:var(--warn);opacity:.55"></i>Wheelchair route today</span>
+        <span><i style="border-color:var(--route)"></i>Wheelchair route with plan</span>
+        <span><i style="border-top-style:dashed;border-top-width:2px;border-color:var(--mute)"></i>Shortest walk (no barriers)</span>
+        <span><b>3</b>Barrier (square blocks, circle slows)</span>
+      </div>
+      <p class="msg" id="mapMsg"></p>
+    </div>
+    <div class="side">
+      <div class="panel" id="editor"></div>
+      <div class="panel">
+        <h2>Ranked fixes</h2>
+        <p class="hint">Ordered by extra daily step-free trips per AED. Fixes that only work together are bundled.</p>
+        <div id="rank"></div>
+        <button type="button" id="copyCsv" style="margin-top:12px">Copy plan as CSV</button>
+        <span class="msg" id="csvMsg"></span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Trips measured</h2>
+  <p class="hint">A trip counts as step-free when a wheelchair route exists with no blocking barrier and its effort is at most 1.5 times the shortest walk. Edit daily trip counts to test other assumptions.</p>
+  <div class="scroll"><table class="stack" id="trips"><thead><tr><th>Trip</th><th class="num">Daily trips</th><th class="num">Shortest walk</th><th>Today</th><th>With plan</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Audit log</h2>
+  <div class="scroll"><table class="stack" id="audit"><thead><tr><th>#</th><th>Barrier</th><th>Effect</th><th>Fix</th><th class="num">Cost</th><th>In plan</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap cols">
+  <div>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Load the walking network for the site (OpenStreetMap in the full version).</li>
+      <li>Audit once on foot: log each barrier on the path segment it affects, with its type and a fix.</li>
+      <li>Route every measured trip for a wheelchair user. Blocking barriers remove the segment; slowing barriers triple its effort.</li>
+      <li>Rank fixes greedily by extra step-free daily trips per AED, checking pairs of fixes when no single fix helps alone, until the budget runs out.</li>
+      <li>Show the barrier map, the ranked list and each trip before and after.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Use it for another site</h2>
+    <p class="hint">The model is plain JSON: places, path segments, barriers and trips. Paste another site's data and load it, or copy this one.</p>
+    <label for="json" class="hint">Site data (JSON)</label>
+    <textarea id="json" spellcheck="false"></textarea>
+    <div class="seg" style="margin-top:8px"><button type="button" id="copyJson">Copy</button><button type="button" id="loadJson">Load pasted data</button></div>
+    <p class="msg" id="jsonMsg"></p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Prototype for the WFEO World Engineering Day Hackathon 2027, Challenge 1 (Inclusive Mobility). Unit costs are placeholders, not quotes. Limits: routing ignores surface width, kerb height detail and time of day; trip counts are assumed, not counted.</div></footer>
+
+<script>
+{
+const TYPES={
+  kerb:{n:'Kerb with no dropped kerb',sev:'block',fix:'Dropped kerb with tactile paving',cost:6000},
+  steps:{n:'Steps with no ramp',sev:'block',fix:'Ramp with handrails',cost:45000},
+  paving:{n:'Broken or uneven paving',sev:'hard',fix:'Resurface path segment',cost:15000},
+  slope:{n:'Slope steeper than 1:12',sev:'hard',fix:'Regrade path or add landings',cost:60000},
+  crossing:{n:'Unmarked road crossing',sev:'hard',fix:'Raised marked crossing',cost:25000},
+  obstruct:{n:'Obstruction, under 90 cm clear',sev:'block',fix:'Relocate bollards or furniture',cost:2000}
+};
+const SAMPLE={
+  places:[['G','Main gate',40,300,-10,-16,'start'],['BS','Bus stop',40,440,-10,28,'start'],['P','Car park',220,570,14,5,'start'],['D','Dorms',840,570,-14,5,'end'],['L','Library',460,100,14,5,'start'],['EB','Engineering',720,100,14,5,'start'],['AB','Arts and sciences',220,100,14,5,'start'],['SC','Student centre',480,380,14,5,'start'],['MC','Clinic',910,300,8,-16,'end']],
+  junctions:[['a',120,300],['b',120,440],['c',220,200],['d',340,200],['e',460,200],['f',600,200],['g',720,200],['h',840,200],['i',220,300],['j',340,300],['k',480,300],['l',600,300],['m',720,300],['n',840,300],['o',220,440],['p',340,440],['q',480,440],['r',600,440],['s',720,440],['t',840,440]],
+  edges:'G-a BS-b a-b a-i b-o P-o AB-c L-e EB-g EB-f D-t MC-n c-d d-e e-f f-g g-h i-j j-k k-l l-m m-n o-p p-q q-r r-s s-t c-i i-o d-j j-p e-k k-SC SC-q f-l l-r g-m m-s h-n n-t',
+  barriers:[[1,'a-i','kerb'],[2,'b-o','paving'],[3,'c-d','steps'],[4,'i-j','slope'],[5,'j-k','kerb'],[6,'p-q','crossing'],[7,'e-k','obstruct'],[8,'L-e','steps'],[9,'g-m','paving'],[10,'l-m','kerb'],[11,'s-t','kerb'],[12,'n-t','slope','block'],[13,'EB-g','steps'],[14,'r-s','crossing'],[15,'m-s','obstruct']],
+  trips:[['BS','SC',400],['BS','L',300],['G','EB',250],['P','AB',220],['D','L',350],['D','EB',300],['D','BS',280],['D','MC',60],['P','MC',40]]
+};
+function fromSample(){
+  return {
+    nodes:[...SAMPLE.places.map(p=>({id:p[0],name:p[1],x:p[2],y:p[3],lx:p[4],ly:p[5],la:p[6]})),...SAMPLE.junctions.map(j=>({id:j[0],x:j[1],y:j[2]}))],
+    edges:SAMPLE.edges.split(' ').map(s=>s.split('-')),
+    barriers:SAMPLE.barriers.map(b=>{const t=TYPES[b[2]];return {id:b[0],edge:b[1],type:b[2],sev:b[3]||t.sev,fix:t.fix,cost:t.cost}}),
+    trips:SAMPLE.trips.map(t=>({from:t[0],to:t[1],daily:t[2]}))
+  };
+}
+let site=fromSample();
+const HARD=3,MAXR=1.5;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aed=v=>'AED '+Math.round(v).toLocaleString('en-US');
+const ekey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+const normEdge=s=>{const [a,b]=s.split('-');return ekey(a,b)};
+let N={},adj={};
+function build(){
+  N={};adj={};
+  for(const n of site.nodes){N[n.id]=n;adj[n.id]=[]}
+  for(const [a,b] of site.edges){if(!N[a]||!N[b])continue;const len=Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y);adj[a].push([b,len]);adj[b].push([a,len])}
+}
+function edgeState(fixed){
+  const st={};
+  for(const b of site.barriers){if(fixed.has(b.id))continue;const k=normEdge(b.edge);if(b.sev==='block')st[k]='block';else if(st[k]!=='block')st[k]='hard'}
+  return st;
+}
+function route(src,dst,st){
+  const dist={},raw={},prev={},done=new Set();
+  for(const id in N){dist[id]=Infinity}
+  dist[src]=0;raw[src]=0;
+  while(true){
+    let u=null,best=Infinity;
+    for(const id in dist)if(!done.has(id)&&dist[id]<best){best=dist[id];u=id}
+    if(u===null||u===dst)break;
+    done.add(u);
+    for(const [v,len] of adj[u]){
+      const s=st?st[ekey(u,v)]:null;
+      if(s==='block')continue;
+      const w=s==='hard'?len*HARD:len;
+      if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;raw[v]=raw[u]+len;prev[v]=u}
+    }
+  }
+  if(dist[dst]===Infinity)return null;
+  const path=[dst];while(path[0]!==src)path.unshift(prev[path[0]]);
+  return {eff:dist[dst],m:raw[dst],path};
+}
+function score(fixed){
+  const st=edgeState(fixed);let ok=0;const per=[];
+  for(const t of site.trips){
+    const ped=route(t.from,t.to,null),wc=route(t.from,t.to,st);
+    const ratio=wc&&ped?wc.eff/ped.eff:Infinity;
+    const good=ratio<=MAXR;if(good)ok+=t.daily;
+    per.push({ped,wc,ratio,good});
+  }
+  return {ok,per};
+}
+function greedy(budget,startFixed){
+  const fixed=new Set(startFixed||[]);const steps=[];let left=budget,cur=score(fixed).ok;
+  while(true){
+    const cand=site.barriers.filter(b=>!fixed.has(b.id)&&b.cost<=left);
+    let best=null;
+    for(const b of cand){const g=score(new Set([...fixed,b.id])).ok-cur;if(g>0){const r=g/b.cost;if(!best||r>best.r)best={ids:[b.id],g,cost:b.cost,r}}}
+    if(!best){
+      for(let x=0;x<cand.length;x++)for(let y=x+1;y<cand.length;y++){
+        const c=cand[x].cost+cand[y].cost;if(c>left)continue;
+        const g=score(new Set([...fixed,cand[x].id,cand[y].id])).ok-cur;
+        if(g>0){const r=g/c;if(!best||r>best.r)best={ids:[cand[x].id,cand[y].id],g,cost:c,r}}
+      }
+    }
+    if(!best)break;
+    best.ids.forEach(id=>fixed.add(id));left-=best.cost;cur+=best.g;steps.push(best);
+  }
+  return {fixed,steps,ok:cur};
+}
+let budget=60000,tripIx=0,mode='sel',selId=null,undoStack=[],R={};
+function compute(){
+  build();
+  const base=score(new Set());
+  const plan=greedy(budget);
+  const after=score(plan.fixed);
+  const more=greedy(Infinity,plan.fixed);
+  R={base,plan,after,more,total:site.trips.reduce((s,t)=>s+t.daily,0)};
+}
+const pct=v=>R.total?Math.round(100*v/R.total)+'%':'0%';
+function render(){
+  compute();
+  const spent=R.plan.steps.reduce((s,x)=>s+x.cost,0),gain=R.after.ok-R.base.ok;
+  $('finding').textContent=spent?`${aed(spent)} of fixes makes ${pct(R.after.ok)} of daily campus trips step-free, up from ${pct(R.base.ok)}`:`${pct(R.base.ok)} of daily campus trips are step-free today`;
+  $('kToday').textContent=`${pct(R.base.ok)} of ${R.total.toLocaleString('en-US')}`;
+  $('kPlan').textContent=pct(R.after.ok);
+  $('kCost').textContent=aed(spent);
+  $('kPer').textContent=gain?aed(spent/gain):'-';
+  $('budgetOut').textContent=aed(budget);
+  renderRank();renderTrips();renderAudit();renderEditor();drawMap();
+  $('json').value=JSON.stringify(site,null,1);
+}
+const bById=id=>site.barriers.find(b=>b.id===id);
+function rankRow(s,i,later){
+  const names=s.ids.map(id=>{const b=bById(id);return `#${id} ${esc(TYPES[b.type]?.n||b.type)}`}).join(' + ');
+  const fixes=s.ids.map(id=>esc(bById(id).fix)).join(' + ');
+  return `<div class="row${later?' later':''}${s.ids.includes(selId)?' sel':''}" tabindex="0" data-id="${s.ids[0]}"><span class="n">${i+1}</span><span><span class="t">${names}</span><br><span class="s">${fixes}</span></span><span class="v">+${s.g} trips/day<br><span class="s">${aed(s.cost)}</span></span></div>`;
+}
+function renderRank(){
+  const a=R.plan.steps,b=R.more.steps;
+  let h=a.length?a.map((s,i)=>rankRow(s,i,false)).join(''):'<p class="hint">No fix fits this budget.</p>';
+  if(b.length)h+=`<p class="sub">Next if the budget grows (${aed(b.reduce((s,x)=>s+x.cost,0))} more)</p>`+b.map((s,i)=>rankRow(s,a.length+i,true)).join('');
+  const rest=site.barriers.filter(x=>!R.plan.fixed.has(x.id)&&!R.more.fixed.has(x.id));
+  if(rest.length)h+=`<p class="sub">No extra step-free trips on the measured routes: ${rest.map(x=>'#'+x.id).join(', ')}</p>`;
+  $('rank').innerHTML=h;
+}
+const tripName=t=>`${N[t.from]?.name||t.from} to ${N[t.to]?.name||t.to}`;
+function status(p){
+  if(!p.wc)return '<span class="bad">Blocked</span>';
+  if(!p.good)return `<span class="bad">Detour too hard (${p.ratio.toFixed(1)}×)</span>`;
+  return `<span class="ok">Step-free</span>, ${Math.round(p.wc.m)} m${p.ratio>1.01?` (${p.ratio.toFixed(1)}×)`:''}`;
+}
+function renderTrips(){
+  $('trips').tBodies[0].innerHTML=site.trips.map((t,i)=>`<tr><td data-l="Trip">${esc(tripName(t))}</td><td class="num" data-l="Daily trips"><input type="number" min="0" step="10" value="${t.daily}" data-trip="${i}" aria-label="Daily trips, ${esc(tripName(t))}"></td><td class="num" data-l="Shortest walk">${R.base.per[i].ped?Math.round(R.base.per[i].ped.m)+' m':'-'}</td><td data-l="Today">${status(R.base.per[i])}</td><td data-l="With plan">${status(R.after.per[i])}</td></tr>`).join('');
+  const sel=$('trip');sel.innerHTML=site.trips.map((t,i)=>`<option value="${i}">${esc(tripName(t))}</option>`).join('');
+  if(tripIx>=site.trips.length)tripIx=0;sel.value=tripIx;
+}
+function renderAudit(){
+  $('audit').tBodies[0].innerHTML=site.barriers.map(b=>`<tr class="${b.id===selId?'row sel':''}" data-id="${b.id}" style="cursor:pointer"><td data-l="#">${b.id}</td><td data-l="Barrier">${esc(TYPES[b.type]?.n||b.type)}</td><td data-l="Effect">${b.sev==='block'?'Blocks wheelchairs':'Slows, 3× effort'}</td><td data-l="Fix">${esc(b.fix)}</td><td class="num" data-l="Cost">${aed(b.cost)}</td><td data-l="In plan">${R.plan.fixed.has(b.id)?'<span class="ok">Funded</span>':'No'}</td></tr>`).join('');
+}
+function renderEditor(){
+  const ed=$('editor');
+  if(mode==='log'){ed.innerHTML=`<h3>Log a barrier</h3><div class="ed"><label for="logType">Barrier type<select id="logType">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('')}</select></label><p class="hint">Then tap the path segment on the map where you found it.</p></div>`;if(window._lt)$('logType').value=window._lt;$('logType').onchange=e=>window._lt=e.target.value;return}
+  const b=bById(selId);
+  if(!b){ed.innerHTML='<h3>Barrier details</h3><p class="hint">Select a numbered barrier on the map or in a list to edit its effect, fix and cost.</p>';return}
+  ed.innerHTML=`<h3>Barrier #${b.id}: ${esc(TYPES[b.type]?.n||b.type)}</h3><div class="ed">
+  <div class="two"><label for="eType">Type<select id="eType">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${k===b.type?' selected':''}>${t.n}</option>`).join('')}</select></label>
+  <label for="eSev">Effect<select id="eSev"><option value="block"${b.sev==='block'?' selected':''}>Blocks wheelchairs</option><option value="hard"${b.sev==='hard'?' selected':''}>Slows, 3× effort</option></select></label></div>
+  <label for="eFix">Fix<input type="text" id="eFix" value="${esc(b.fix)}"></label>
+  <div class="two"><label for="eCost">Cost (AED)<input type="number" id="eCost" min="0" step="500" value="${b.cost}"></label>
+  <label>&nbsp;<button type="button" id="eDel">Delete barrier</button></label></div>
+  <p class="hint">${R.plan.fixed.has(b.id)?'Funded in the current plan.':'Not funded at this budget.'}</p></div>`;
+  $('eType').onchange=e=>{snap();const t=TYPES[e.target.value];Object.assign(b,{type:e.target.value,sev:t.sev,fix:t.fix,cost:t.cost});render()};
+  $('eSev').onchange=e=>{snap();b.sev=e.target.value;render()};
+  $('eFix').onchange=e=>{snap();b.fix=e.target.value;render()};
+  $('eCost').onchange=e=>{snap();b.cost=Math.max(0,+e.target.value||0);render()};
+  $('eDel').onclick=()=>{snap();site.barriers=site.barriers.filter(x=>x!==b);selId=null;render()};
+}
+const s=$('map');let T=null;
+function drawMap(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const xs=site.nodes.map(n=>n.x),ys=site.nodes.map(n=>n.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const padL=W<520?24:40,padR=W<520?24:110,padY=40;
+  const k=Math.min((W-padL-padR)/(x1-x0||1),(H-2*padY)/(y1-y0||1));
+  const ox=padL+((W-padL-padR)-(x1-x0)*k)/2,oy=padY+((H-2*padY)-(y1-y0)*k)/2;
+  T={k,X:x=>ox+(x-x0)*k,Y:y=>oy+(y-y0)*k};const {X,Y}=T;
+  const st=edgeState(new Set());
+  let h='';
+  h+=site.edges.map(([a,b])=>N[a]&&N[b]?`<line x1="${X(N[a].x)}" y1="${Y(N[a].y)}" x2="${X(N[b].x)}" y2="${Y(N[b].y)}" stroke="var(--walk)" stroke-width="12" stroke-linecap="round"/>`:'').join('');
+  const t=site.trips[tripIx],pb=R.base.per[tripIx],pa=R.after.per[tripIx];
+  const poly=(p,attr)=>{if(!p)return '';let L=0;for(let i=1;i<p.path.length;i++)L+=Math.hypot(N[p.path[i]].x-N[p.path[i-1]].x,N[p.path[i]].y-N[p.path[i-1]].y)*k;return `<polyline points="${p.path.map(id=>X(N[id].x)+','+Y(N[id].y)).join(' ')}" fill="none" stroke-linejoin="round" stroke-linecap="round" style="--len:${Math.ceil(L)}" ${attr}/>`};
+  if(t){
+    h+=poly(pb.ped,'stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 6"');
+    h+=poly(pb.wc,'stroke="var(--warn)" stroke-opacity=".5" stroke-width="11"');
+    h+=poly(pa.wc,'class="rt" stroke="var(--route)" stroke-width="5"');
+  }
+  if(mode==='log')h+=site.edges.map(([a,b])=>N[a]&&N[b]?`<line class="hit" data-e="${a}-${b}" x1="${X(N[a].x)}" y1="${Y(N[a].y)}" x2="${X(N[b].x)}" y2="${Y(N[b].y)}" stroke="var(--yel)" stroke-opacity=".25" stroke-width="22" style="cursor:crosshair"/>`:'').join('');
+  for(const n of site.nodes){if(!n.name)continue;const on=t&&(n.id===t.from||n.id===t.to);
+    h+=`<rect x="${X(n.x)-9}" y="${Y(n.y)-9}" width="18" height="18" rx="4" fill="${on?'var(--route)':'var(--bldg)'}"/>`;
+    if(W>=520||on)h+=`<text x="${X(n.x)+(n.lx||12)}" y="${Y(n.y)+(n.ly||5)}" text-anchor="${n.la||'start'}" font-size="14" font-weight="${on?700:400}" fill="var(--ink)">${esc(n.name)}</text>`}
+  const seen={};
+  for(const b of site.barriers){
+    const [a,c]=b.edge.split('-');if(!N[a]||!N[c])continue;
+    const kk=normEdge(b.edge),o=(seen[kk]=(seen[kk]||0)+1)-1;
+    const mx=X((N[a].x+N[c].x)/2)+o*20,my=Y((N[a].y+N[c].y)/2);
+    const fx=R.plan.fixed.has(b.id),sel=b.id===selId,r=11;
+    const fill=fx?'var(--route)':'var(--yel)',ink=fx?'#fff':'#111';
+    const shape=b.sev==='block'?`<rect x="${mx-r}" y="${my-r}" width="${2*r}" height="${2*r}" rx="3" fill="${fill}" stroke="#111" stroke-width="1.2"/>`:`<circle cx="${mx}" cy="${my}" r="${r}" fill="${fill}" stroke="#111" stroke-width="1.2"/>`;
+    h+=`<g class="bm" data-id="${b.id}" style="cursor:pointer" role="button" aria-label="Barrier ${b.id}">${sel?`<circle cx="${mx}" cy="${my}" r="${r+7}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`:''}${shape}<text x="${mx}" y="${my+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}" stroke="none">${fx?'✓':b.id}</text></g>`;
+  }
+  s.innerHTML=h;
+  let m='';
+  if(t){m=`${tripName(t)}: today ${pb.wc?(pb.good?'step-free':'detour too hard'):'no wheelchair route'}; with plan ${pa.wc?(pa.good?'step-free, '+Math.round(pa.wc.m)+' m':'detour too hard'):'still no route'}.`}
+  $('mapMsg').textContent=m;
+}
+const ro=new ResizeObserver(()=>{if(R.base)drawMap()});ro.observe(s);
+function snap(){undoStack.push(JSON.stringify(site));if(undoStack.length>50)undoStack.shift()}
+function select(id){selId=id;mode='sel';setMode();render()}
+function setMode(){$('mSel').setAttribute('aria-pressed',mode==='sel');$('mLog').setAttribute('aria-pressed',mode==='log')}
+s.addEventListener('click',e=>{
+  const bm=e.target.closest('.bm');if(bm&&mode==='sel'){select(+bm.dataset.id);return}
+  const hit=e.target.closest('.hit');
+  if(hit&&mode==='log'){snap();const ty=window._lt||'kerb',tt=TYPES[ty];const id=Math.max(0,...site.barriers.map(b=>b.id))+1;site.barriers.push({id,edge:hit.dataset.e,type:ty,sev:tt.sev,fix:tt.fix,cost:tt.cost});select(id)}
+});
+document.addEventListener('click',e=>{const r=e.target.closest('#rank .row,#audit tr[data-id]');if(r)select(+r.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#rank .row'))select(+e.target.dataset.id)});
+$('trips').addEventListener('change',e=>{const i=e.target.dataset.trip;if(i!==undefined){snap();site.trips[+i].daily=Math.max(0,+e.target.value||0);render()}});
+$('budget').addEventListener('input',e=>{budget=+e.target.value;render()});
+$('trip').addEventListener('change',e=>{tripIx=+e.target.value;render()});
+$('mSel').onclick=()=>{mode='sel';setMode();render()};
+$('mLog').onclick=()=>{mode='log';selId=null;setMode();render()};
+$('undo').onclick=()=>{const p=undoStack.pop();if(p){site=JSON.parse(p);render()}};
+$('reset').onclick=()=>{snap();site=fromSample();selId=null;render()};
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);$(msg).textContent='Copied.'}catch(_){$(msg).textContent='Copy was blocked here. Select the text and copy it by hand.'}}
+$('copyJson').onclick=()=>copy($('json').value,'jsonMsg');
+$('copyCsv').onclick=()=>{const rows=[['rank','status','barriers','fix','cost_aed','extra_daily_trips','aed_per_trip']];[...R.plan.steps.map(s=>['funded',s]),...R.more.steps.map(s=>['next',s])].forEach(([st,x],i)=>rows.push([i+1,st,x.ids.map(id=>'#'+id).join('+'),x.ids.map(id=>bById(id).fix).join(' + '),x.cost,x.g,Math.round(x.cost/x.g)]));copy(rows.map(r=>r.map(v=>/[",]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n'),'csvMsg')};
+$('loadJson').onclick=()=>{
+  try{const d=JSON.parse($('json').value);
+    if(!Array.isArray(d.nodes)||!Array.isArray(d.edges)||!Array.isArray(d.barriers)||!Array.isArray(d.trips))throw new Error('needs nodes, edges, barriers and trips arrays');
+    const ids=new Set(d.nodes.map(n=>String(n.id)));
+    for(const t of d.trips)if(!ids.has(t.from)||!ids.has(t.to))throw new Error('trip uses an unknown place: '+t.from+' or '+t.to);
+    snap();site=d;selId=null;tripIx=0;render();$('jsonMsg').textContent='Loaded.';
+  }catch(err){$('jsonMsg').textContent='Could not load: '+err.message}
+};
+render();
+}
+</script>
+</body>
+</html>

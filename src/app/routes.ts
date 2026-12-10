@@ -1,0 +1,47 @@
+import { useSyncExternalStore } from 'react';
+
+// Hash routes (#/owner, #/nav, #/audit): no server rewrites needed, so the build works offline
+// and from any folder or static host. See docs/DECISIONS.md.
+
+export type RouteId = 'home' | 'owner' | 'nav' | 'audit' | 'not_found';
+
+export interface RouteInfo {
+  id: RouteId;
+  /** Text of the page's <h1> and its <title>. */
+  title: string;
+  /** Label in the main navigation; absent for pages not listed there. */
+  navLabel?: string;
+}
+
+export const ROUTES: Record<RouteId, RouteInfo> = {
+  home: { id: 'home', title: 'ButterflyNAV' },
+  owner: { id: 'owner', title: 'Owner dashboard', navLabel: 'Owner dashboard' },
+  nav: { id: 'nav', title: 'Find a route', navLabel: 'Find a route' },
+  audit: { id: 'audit', title: 'Field audit', navLabel: 'Field audit' },
+  not_found: { id: 'not_found', title: 'Page not found' },
+};
+
+/** Order of links in the main navigation. */
+export const NAV_ORDER = ['owner', 'nav', 'audit'] as const satisfies readonly RouteId[];
+
+const PATHS: Record<string, RouteId> = { '': 'home', '/': 'home', '/owner': 'owner', '/nav': 'nav', '/audit': 'audit' };
+
+/** "#/owner" → "owner". Ignores a trailing slash and anything after "?". Unknown → "not_found". */
+export function parseHash(hash: string): RouteId {
+  const path = (hash.startsWith('#') ? hash.slice(1) : hash).split('?')[0]?.replace(/(.)\/+$/, '$1') ?? '';
+  return PATHS[path] ?? 'not_found';
+}
+
+export function hrefFor(id: Exclude<RouteId, 'not_found'>): string {
+  return id === 'home' ? '#/' : `#/${id}`;
+}
+
+function subscribe(onChange: () => void): () => void {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+}
+
+/** Current route, re-rendering whenever the hash changes (links, back/forward, typed URL). */
+export function useHashRoute(): RouteId {
+  return useSyncExternalStore(subscribe, () => parseHash(window.location.hash));
+}

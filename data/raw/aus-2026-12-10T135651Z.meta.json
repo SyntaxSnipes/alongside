@@ -1,0 +1,12 @@
+{
+  "bbox": {
+    "south": 25.3027,
+    "west": 55.4832,
+    "north": 25.3193,
+    "east": 55.5007
+  },
+  "name": "American University of Sharjah",
+  "site": "aus",
+  "query": "[out:json][timeout:120][bbox:25.3027,55.4832,25.3193,55.5007];\nway[\"highway\"~\"^(footway|path|pedestrian|steps|cycleway|living_street|corridor|service|residential|unclassified|tertiary|tertiary_link|track|primary|primary_link|secondary|secondary_link|trunk|trunk_link)$\"]->.walk;\n(.walk; .walk >;);\nout body;\n(\n  nwr[\"entrance\"];\n  nwr[\"highway\"=\"bus_stop\"];\n  nwr[\"public_transport\"=\"platform\"];\n  nwr[\"amenity\"~\"^(library|clinic|doctors|hospital|parking|university|college|bus_station)$\"];\n  nwr[\"barrier\"~\"^(gate|lift_gate)$\"];\n  nwr[\"building\"][\"name\"];\n);\nout tags center;",
+  "fetchedAt": "2026-12-10T13:58:02.616Z"
+}

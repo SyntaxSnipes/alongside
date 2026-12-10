@@ -1,0 +1,48 @@
+{
+  "version": 0.6,
+  "generator": "hand-written fixture for tests/core/osm-graph.test.ts (layout described in that file)",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-01T00:00:00Z",
+    "copyright": "Hand-written test data in the shape of an Overpass API response. Not real OpenStreetMap data."
+  },
+  "elements": [
+    { "type": "node", "id": 1, "lat": 0, "lon": 0 },
+    { "type": "node", "id": 2, "lat": 0, "lon": 0.001, "tags": { "barrier": "bollard" } },
+    { "type": "node", "id": 3, "lat": 0, "lon": 0.002 },
+    { "type": "node", "id": 4, "lat": 0, "lon": 0.003 },
+    { "type": "node", "id": 5, "lat": 0.001, "lon": 0.002 },
+    { "type": "node", "id": 6, "lat": 0.002, "lon": 0.002, "tags": { "barrier": "kerb", "kerb": "raised" } },
+    { "type": "node", "id": 7, "lat": 0.0015, "lon": 0.002, "tags": { "highway": "crossing", "crossing:signals": "yes", "crossing:markings": "zebra", "traffic_signals:sound": "locate", "tactile_paving": "partial" } },
+    { "type": "node", "id": 8, "lat": 0.0015, "lon": 0.0015 },
+    { "type": "node", "id": 9, "lat": 0.0015, "lon": 0.0025 },
+    { "type": "node", "id": 10, "lat": 0.003, "lon": 0.002 },
+    { "type": "node", "id": 11, "lat": 0.001, "lon": 0.003 },
+    { "type": "node", "id": 12, "lat": -0.001, "lon": 0 },
+    { "type": "node", "id": 13, "lat": -0.001, "lon": 0.001 },
+    { "type": "node", "id": 14, "lat": -0.002, "lon": 0 },
+    { "type": "node", "id": 15, "lat": 0.004, "lon": 0.002 },
+    { "type": "node", "id": 16, "lat": 0.004, "lon": 0.003 },
+    { "type": "node", "id": 17, "lat": 0.005, "lon": 0.003 },
+    { "type": "node", "id": 18, "lat": 0, "lon": 0.004 },
+    { "type": "node", "id": 21, "lat": 0.0025, "lon": 0.002 },
+
+    { "type": "way", "id": 100, "nodes": [1, 2, 3], "tags": { "highway": "footway", "width": "1.2", "surface": "paving_stones", "smoothness": "good" } },
+    { "type": "way", "id": 101, "nodes": [3, 4], "tags": { "highway": "footway", "footway": "sidewalk", "incline": "-8%" } },
+    { "type": "way", "id": 102, "nodes": [3, 5], "tags": { "highway": "steps", "ramp": "no", "handrail": "yes", "step_count": "12", "incline": "up" } },
+    { "type": "way", "id": 103, "nodes": [5, 7, 6], "tags": { "highway": "footway", "footway": "crossing", "crossing": "traffic_signals" } },
+    { "type": "way", "id": 104, "nodes": [8, 7, 9], "tags": { "highway": "service" } },
+    { "type": "way", "id": 105, "nodes": [6, 21, 10], "tags": { "highway": "footway", "wheelchair": "limited", "width": "16'3\"" } },
+    { "type": "way", "id": 106, "nodes": [4, 11], "tags": { "highway": "footway", "foot": "no" } },
+    { "type": "way", "id": 107, "nodes": [1, 12], "tags": { "highway": "primary" } },
+    { "type": "way", "id": 108, "nodes": [2, 13], "tags": { "highway": "residential", "sidewalk": "separate" } },
+    { "type": "way", "id": 109, "nodes": [12, 14], "tags": { "highway": "secondary", "sidewalk": "both" } },
+    { "type": "way", "id": 110, "nodes": [10, 15], "tags": { "highway": "path", "access": "private", "incline": "10°" } },
+    { "type": "way", "id": 111, "nodes": [15, 16], "tags": { "highway": "cycleway", "access": "no", "foot": "yes" } },
+    { "type": "way", "id": 112, "nodes": [16, 17], "tags": { "highway": "path", "access": "no" } },
+    { "type": "way", "id": 113, "nodes": [4, 18], "tags": { "highway": "footway", "surface": "asphalt", "width": "0,6", "incline": "yes" } },
+
+    { "type": "node", "id": 19, "lat": 0.0005, "lon": 0.0005, "tags": { "entrance": "main", "name": "Library" } },
+    { "type": "node", "id": 20, "lat": -0.0005, "lon": 0.0005, "tags": { "highway": "bus_stop", "name": "Stop A" } },
+    { "type": "way", "id": 200, "center": { "lat": 0.0005, "lon": 0.0015 }, "tags": { "building": "university", "name": "Engineering" } }
+  ]
+}

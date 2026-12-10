@@ -1,0 +1,42 @@
+{
+  "name": "butterflynav",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline audit, fix ranking and profile-specific routing for step-free and blind/low-vision access.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.core.json && tsc -p tsconfig.app.json && tsc -p tsconfig.node.json && tsc -p tsconfig.e2e.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "import-osm": "tsx scripts/import-osm.ts",
+    "import-audit": "tsx scripts/import-audit.ts",
+    "bench-route": "tsx scripts/bench-route.ts"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "5.3.1",
+    "idb": "8.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
+  }
+}

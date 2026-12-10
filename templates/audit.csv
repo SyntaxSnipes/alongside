@@ -1,0 +1,1 @@
+record_id,record_type,date,auditor,lat,lon,gps_accuracy_m,to_lat,to_lon,location_note,barrier_type,gradient_pct,clear_width_cm,height_cm,step_count,length_m,aspects,verification,estimate_basis,photo_file,edge_id,notes

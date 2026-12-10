@@ -1,0 +1,75 @@
+# Method
+
+How ButterflyNAV turns map data and an on-foot audit into routes and numbers. Every threshold, penalty and cost
+named here is in `data/profiles.json` or `data/unit-costs.json`, and every one is currently a placeholder (see
+`data/sources.md` and `docs/OPEN_QUESTIONS.md`). Sections are added as each part is built.
+
+## Facts first, interpretation second
+
+OpenStreetMap tags and audit rows are stored as facts: what is there and what was measured. Whether a fact blocks or
+slows a group is decided afterwards from the profiles config, so a corrected threshold never means re-auditing.
+
+## Barrier effects
+
+Each barrier has an effect per group: **block** (the path is removed), **penalty** (`low`, `medium` or `high`) or
+**none**. The matrix and its notes are in `data/profiles.json`. Measurements refine it: a gradient below the maximum
+ramp gradient has no effect, one at or above the block gradient blocks; a clear width at or above the minimum has no
+effect on wheelchair users.
+
+**Point barriers add a fixed distance; stretch barriers multiply length.** A kerb or crossing adds metres once (25,
+75 or 200 m). Broken paving or a steep slope over a stretch multiplies its length (×1.25, ×2 or ×3). With a
+multiplier only, a kerb's penalty would depend on how long the map edge it sits on happens to be: on the AUS campus,
+edges next to crossings range from 0.8 m to 1,382 m.
+
+## Confidence: verified, estimated, unknown
+
+> **A path is verified for a group when a teammate checked it for everything that group cares about; estimated when
+> we know at least one of those things, from the audit or the map; unknown when we know none of them.**
+
+- What each group cares about: wheelchair users: steps, kerbs, slope, surface, width, obstructions. Blind and low
+  vision: steps, kerbs, surface, obstructions, head-height hazards, crossing signals (only where there is a
+  crossing), tactile paving, guiding edges.
+- Checked: the aspects of "checked" audit rows on the path, plus those of audit barriers marked verified on it.
+- Known from the map: OSM tags on the path or its end points (surface, smoothness, width, incline, steps, handrail,
+  kerb, tactile paving, crossing signals). `wheelchair=*` counts for wheelchair users only.
+- Before the walk, on the AUS campus network: wheelchair 0 % verified, 2.1 % estimated, 97.9 % unknown; blind and low
+  vision 0 %, 3.1 %, 96.9 % (by length; `npm run bench-route -- --site aus`).
+
+## Routes and when a trip counts as passable
+
+- **Baseline:** the shortest walking route by length, ignoring every barrier.
+- **Route:** the cheapest route for the group, where cost = length × stretch multipliers + point penalties, and
+  blocked paths are removed.
+- **Passable:** a route exists and its cost is at most **1.5 × the baseline length** (the detour ratio). Otherwise
+  the trip is **blocked** for that group. The ratio turns "you can get there, but only by a long or hard detour" into
+  a yes/no that can be counted; 1.5 is a placeholder carried over from the reference prototype.
+- **Unknown paths:** for headline numbers they are treated as passable (we count only barriers we know about). The
+  pessimistic figure treats them as blocked. In ButterflyNAV the user chooses between avoiding them (a ×1.25
+  penalty that steers the route) and treating them as passable. The avoidance penalty steers the route but is not
+  counted in the passable test, so it cannot on its own make a trip count as blocked.
+- **Blocked trips are explained:** a second search finds the route crossing the fewest blocks (each block costs more
+  than the whole graph's length, so fewer blocks always wins over a shorter path), and names those blocks. This is
+  the link from a blocked trip to the fix that would open it.
+
+## The numbers
+
+Every trip-based number is given twice: **optimistic** (unknown paths treated as passable, so only known barriers
+count; this is the headline) and **pessimistic** (unknown paths treated as blocked). The gap between them is how much
+the answer depends on paths nobody has checked.
+
+- **Barriers found:** total, by type, by group affected, how many affect both groups, by verification status and by
+  source. Barriers that cannot be ranked are listed: no fix (closures), no cost yet, or a stretch not yet placed.
+- **Trips blocked:** per group, for all trips and per trip set, as a count and weighted by trip weight; also trips
+  blocked for at least one group and for both.
+- **Entrances:** wheelchair users only use entrances not marked inaccessible. A trip through an entrance whose
+  accessibility is unknown is flagged. A place with no usable entrance blocks the trip.
+- **Trips unlocked per dirham:** for one fix or a plan, the weighted trips that go from blocked to passable (trip
+  weight × group weight, summed over both groups) divided by the cost in AED, also shown per 10,000 AED. A fix is one
+  barrier; barriers with no known cost are not ranked.
+- **Fixes helping both groups:** a fix helps a group if it makes at least one trip passable for that group, or makes
+  a trip that was already passable at least 10 % cheaper (placeholder). Fixes that help both are flagged and counted.
+- **Audit coverage:** the share of paths with at least one "checked" row, by count and by length, and the share
+  verified for each group.
+- **Not yet measured:** how much trips blocked change if the penalty sizes are halved or doubled. The penalty sizes
+  are placeholders and do affect which trips count as blocked.
+

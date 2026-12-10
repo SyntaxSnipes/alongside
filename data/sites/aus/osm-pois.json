@@ -1,0 +1,1236 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "extractTimestamp": "2026-12-10T13:56:51Z",
+  "pois": [
+    {
+      "osmType": "way",
+      "osmId": 1467214665,
+      "lat": 25.3119258,
+      "lon": 55.4841469,
+      "kind": "aerialway_platform",
+      "tags": {
+        "aerialway": "yes",
+        "operator": "uSky Transport",
+        "public_transport": "platform"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242030048,
+      "lat": 25.3112384,
+      "lon": 55.4920508,
+      "kind": "amenity:library",
+      "name": "AUS Library",
+      "tags": {
+        "amenity": "library",
+        "name": "AUS Library"
+      }
+    },
+    {
+      "osmType": "relation",
+      "osmId": 17341288,
+      "lat": 25.3076359,
+      "lon": 55.4951551,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "osmType": "relation",
+      "osmId": 17341289,
+      "lat": 25.3092934,
+      "lon": 55.4954971,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173653903,
+      "lat": 25.3142276,
+      "lon": 55.4960272,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173653915,
+      "lat": 25.31325,
+      "lon": 55.494136,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173653917,
+      "lat": 25.3136724,
+      "lon": 55.49562,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173653937,
+      "lat": 25.3136103,
+      "lon": 55.4957165,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658843,
+      "lat": 25.3127803,
+      "lon": 55.4986512,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658847,
+      "lat": 25.3148775,
+      "lon": 55.4963932,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658852,
+      "lat": 25.3136913,
+      "lon": 55.494893,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658854,
+      "lat": 25.3126081,
+      "lon": 55.4983588,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658865,
+      "lat": 25.3130283,
+      "lon": 55.4957708,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658869,
+      "lat": 25.3129336,
+      "lon": 55.4950736,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658880,
+      "lat": 25.3135217,
+      "lon": 55.4949661,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658884,
+      "lat": 25.312308,
+      "lon": 55.495978,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658893,
+      "lat": 25.3115393,
+      "lon": 55.4942302,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658895,
+      "lat": 25.3107755,
+      "lon": 55.4957515,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658896,
+      "lat": 25.3128793,
+      "lon": 55.4951901,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658903,
+      "lat": 25.3115953,
+      "lon": 55.4975732,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658908,
+      "lat": 25.3131311,
+      "lon": 55.4958144,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658912,
+      "lat": 25.3131773,
+      "lon": 55.4987024,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173658913,
+      "lat": 25.3118512,
+      "lon": 55.497995,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173660533,
+      "lat": 25.311319,
+      "lon": 55.496256,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173660535,
+      "lat": 25.3142366,
+      "lon": 55.497023,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173660542,
+      "lat": 25.3112443,
+      "lon": 55.4969491,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173660549,
+      "lat": 25.3137021,
+      "lon": 55.4961064,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173660551,
+      "lat": 25.3099818,
+      "lon": 55.4962199,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 173660552,
+      "lat": 25.3144516,
+      "lon": 55.4966503,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 179693944,
+      "lat": 25.3151006,
+      "lon": 55.4925831,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 199248677,
+      "lat": 25.3102583,
+      "lon": 55.4957715,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 204636617,
+      "lat": 25.3027822,
+      "lon": 55.4894177,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 204775327,
+      "lat": 25.3055568,
+      "lon": 55.4915223,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205041336,
+      "lat": 25.3140006,
+      "lon": 55.4905724,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205714979,
+      "lat": 25.306464,
+      "lon": 55.4934474,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205715388,
+      "lat": 25.3109388,
+      "lon": 55.493195,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205715395,
+      "lat": 25.3104116,
+      "lon": 55.4942391,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205718907,
+      "lat": 25.3131511,
+      "lon": 55.4916434,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205718908,
+      "lat": 25.3139719,
+      "lon": 55.4931581,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205718913,
+      "lat": 25.3139541,
+      "lon": 55.4923102,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205718917,
+      "lat": 25.3134529,
+      "lon": 55.4932009,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205718924,
+      "lat": 25.3141399,
+      "lon": 55.4932114,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205718927,
+      "lat": 25.3130753,
+      "lon": 55.4924919,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205718930,
+      "lat": 25.3144433,
+      "lon": 55.4926011,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719348,
+      "lat": 25.3151111,
+      "lon": 55.4898234,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719364,
+      "lat": 25.3152168,
+      "lon": 55.4902415,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719372,
+      "lat": 25.316128,
+      "lon": 55.4906901,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719378,
+      "lat": 25.3149939,
+      "lon": 55.4925395,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719380,
+      "lat": 25.3156696,
+      "lon": 55.4914167,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719398,
+      "lat": 25.3151351,
+      "lon": 55.4931795,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719405,
+      "lat": 25.3153542,
+      "lon": 55.4899756,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719416,
+      "lat": 25.3149781,
+      "lon": 55.4900893,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719419,
+      "lat": 25.3157822,
+      "lon": 55.4914372,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205719420,
+      "lat": 25.3149423,
+      "lon": 55.4916628,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 211666753,
+      "lat": 25.3045142,
+      "lon": 55.4832418,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 211666768,
+      "lat": 25.3041587,
+      "lon": 55.4840276,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 242995495,
+      "lat": 25.3028107,
+      "lon": 55.4897412,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 1262490865,
+      "lat": 25.3100729,
+      "lon": 55.4857777,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 1262490866,
+      "lat": 25.3080399,
+      "lon": 55.4875003,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 1264092163,
+      "lat": 25.3129669,
+      "lon": 55.4983622,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 1264092175,
+      "lat": 25.3122503,
+      "lon": 55.4960952,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242030038,
+      "lat": 25.3118572,
+      "lon": 55.4910433,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242030040,
+      "lat": 25.3098301,
+      "lon": 55.4938006,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242030041,
+      "lat": 25.3111492,
+      "lon": 55.4904318,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242030042,
+      "lat": 25.309961,
+      "lon": 55.4925829,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242030045,
+      "lat": 25.3096943,
+      "lon": 55.4882002,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242030049,
+      "lat": 25.3102469,
+      "lon": 55.4885921,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242694073,
+      "lat": 25.3079,
+      "lon": 55.4924595,
+      "kind": "amenity:parking",
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 205717627,
+      "lat": 25.3109977,
+      "lon": 55.4919323,
+      "kind": "amenity:university",
+      "name": "American University Of Sharjah",
+      "tags": {
+        "amenity": "university",
+        "barrier": "fence",
+        "name": "الجامعة الاميركية في الشارقة",
+        "name:ar": "الجامعة الاميركية في الشارقة",
+        "name:en": "American University Of Sharjah",
+        "name:ml": "അമേരിക്കൻ യൂണിവേഴ്സിറ്റി ഷാർജ",
+        "website": "https://www.aus.edu/",
+        "wikidata": "Q4115992",
+        "wikipedia": "en:American University of Sharjah"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242078069,
+      "lat": 25.3117408,
+      "lon": 55.4923737,
+      "kind": "bus_stop",
+      "tags": {
+        "highway": "bus_stop"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242732039,
+      "lat": 25.3075848,
+      "lon": 55.4903835,
+      "kind": "bus_stop",
+      "tags": {
+        "highway": "bus_stop"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242883896,
+      "lat": 25.31048,
+      "lon": 55.4887903,
+      "kind": "bus_stop",
+      "tags": {
+        "highway": "bus_stop"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 7242883897,
+      "lat": 25.3082298,
+      "lon": 55.4925346,
+      "kind": "bus_stop",
+      "tags": {
+        "highway": "bus_stop"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 2150172382,
+      "lat": 25.3124017,
+      "lon": 55.4890212,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 2156874468,
+      "lat": 25.3086147,
+      "lon": 55.4953217,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 6424390029,
+      "lat": 25.308454,
+      "lon": 55.4938104,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 8139202154,
+      "lat": 25.3125032,
+      "lon": 55.4899588,
+      "kind": "entrance",
+      "tags": {
+        "door": "sliding",
+        "entrance": "secondary",
+        "level": "0",
+        "ref": "EXIT-02"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11726924600,
+      "lat": 25.3071119,
+      "lon": 55.4942208,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11726924601,
+      "lat": 25.3074228,
+      "lon": 55.4937071,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11726924605,
+      "lat": 25.308933,
+      "lon": 55.4948127,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11744789501,
+      "lat": 25.309209,
+      "lon": 55.4912818,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11744789507,
+      "lat": 25.3087613,
+      "lon": 55.4909484,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11744789513,
+      "lat": 25.3083068,
+      "lon": 55.4906173,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11744789526,
+      "lat": 25.3088777,
+      "lon": 55.4896851,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11744789531,
+      "lat": 25.309323,
+      "lon": 55.4900175,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11744789532,
+      "lat": 25.3097781,
+      "lon": 55.490353,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11745042340,
+      "lat": 25.3114805,
+      "lon": 55.49228,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "main"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11749996139,
+      "lat": 25.3112524,
+      "lon": 55.491441,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11749996140,
+      "lat": 25.3117032,
+      "lon": 55.4917724,
+      "kind": "entrance",
+      "tags": {
+        "entrance": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 1602471624,
+      "lat": 25.3065654,
+      "lon": 55.488603,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 1602471642,
+      "lat": 25.3155247,
+      "lon": 55.4951874,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 1602471665,
+      "lat": 25.3154662,
+      "lon": 55.4952826,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 1602471680,
+      "lat": 25.3137646,
+      "lon": 55.4884535,
+      "kind": "gate",
+      "tags": {
+        "access": "private",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 1602471725,
+      "lat": 25.3065096,
+      "lon": 55.488697,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 1602532031,
+      "lat": 25.319754,
+      "lon": 55.4982104,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 1602532342,
+      "lat": 25.3196139,
+      "lon": 55.4984363,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 2145673569,
+      "lat": 25.3039947,
+      "lon": 55.4908876,
+      "kind": "gate",
+      "tags": {
+        "barrier": "lift_gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 2145734760,
+      "lat": 25.3123399,
+      "lon": 55.4998011,
+      "kind": "gate",
+      "tags": {
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 2145761676,
+      "lat": 25.3024821,
+      "lon": 55.485098,
+      "kind": "gate",
+      "tags": {
+        "barrier": "lift_gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 2145761830,
+      "lat": 25.3024103,
+      "lon": 55.4850453,
+      "kind": "gate",
+      "tags": {
+        "barrier": "lift_gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 2145854449,
+      "lat": 25.3054298,
+      "lon": 55.4945092,
+      "kind": "gate",
+      "tags": {
+        "barrier": "lift_gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 6426406283,
+      "lat": 25.3130143,
+      "lon": 55.4874498,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 6426406391,
+      "lat": 25.3130653,
+      "lon": 55.4874871,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 6426444272,
+      "lat": 25.3135438,
+      "lon": 55.4883613,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 6426444273,
+      "lat": 25.3132153,
+      "lon": 55.4955621,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 6426444274,
+      "lat": 25.3148894,
+      "lon": 55.4928055,
+      "kind": "gate",
+      "tags": {
+        "access": "private",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 10072585352,
+      "lat": 25.3191925,
+      "lon": 55.4851218,
+      "kind": "gate",
+      "tags": {
+        "access": "private",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 10171711257,
+      "lat": 25.3120097,
+      "lon": 55.4907708,
+      "kind": "gate",
+      "tags": {
+        "access": "permissive",
+        "barrier": "gate"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11730226183,
+      "lat": 25.3102246,
+      "lon": 55.4860806,
+      "kind": "gate",
+      "tags": {
+        "barrier": "gate",
+        "foot": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11740798468,
+      "lat": 25.3109807,
+      "lon": 55.4878149,
+      "kind": "gate",
+      "tags": {
+        "barrier": "gate",
+        "foot": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11740799069,
+      "lat": 25.3106894,
+      "lon": 55.4879048,
+      "kind": "gate",
+      "tags": {
+        "barrier": "gate",
+        "foot": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 11748061124,
+      "lat": 25.3131133,
+      "lon": 55.4893357,
+      "kind": "gate",
+      "tags": {
+        "barrier": "gate",
+        "foot": "yes"
+      }
+    },
+    {
+      "osmType": "node",
+      "osmId": 14333042352,
+      "lat": 25.3106131,
+      "lon": 55.4885001,
+      "kind": "gate",
+      "tags": {
+        "access": "no",
+        "barrier": "gate",
+        "locked": "yes"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 204579327,
+      "lat": 25.3023307,
+      "lon": 55.488223,
+      "kind": "named_building",
+      "name": "College of Medicine (M27)",
+      "tags": {
+        "addr:city": "Sharjah",
+        "addr:housenumber": "College of Medicine, Universit of Sharjah",
+        "addr:postcode": "27272",
+        "addr:street": "S120",
+        "building": "yes",
+        "building:levels": "2",
+        "name": "College of Medicine (M27)"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 867826047,
+      "lat": 25.312365,
+      "lon": 55.490206,
+      "kind": "named_building",
+      "name": "Engeineering and Science Building",
+      "tags": {
+        "addr:city": "Sharjah",
+        "building": "university",
+        "building:levels": "3",
+        "building:levels:underground": "0",
+        "height": "15",
+        "max_level": "2",
+        "min_level": "0",
+        "name": "Engeineering and Science Building",
+        "roof:levels": "0"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 1122565933,
+      "lat": 25.311784,
+      "lon": 55.4885191,
+      "kind": "platform",
+      "tags": {
+        "bus": "yes",
+        "public_transport": "platform"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 1122565934,
+      "lat": 25.3078932,
+      "lon": 55.4909398,
+      "kind": "platform",
+      "tags": {
+        "bus": "yes",
+        "public_transport": "platform"
+      }
+    }
+  ]
+}

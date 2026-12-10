@@ -1,0 +1,358 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "extractTimestamp": "2026-12-10T13:56:51Z",
+  "bbox": {
+    "south": 25.3027,
+    "west": 55.4832,
+    "north": 25.3193,
+    "east": 55.5007
+  },
+  "import": {
+    "waysFetched": 1055,
+    "waysUsed": 972,
+    "excluded": {
+      "indoor_out_of_scope": 81,
+      "not_walkable_highway": 0,
+      "foot_no": 2,
+      "access_no": 0,
+      "sidewalk_separate": 0,
+      "main_road_no_sidewalk": 0,
+      "missing_nodes": 0
+    },
+    "areaOutlines": 0,
+    "selfLoopsSkipped": 1,
+    "zeroLengthSkipped": 0,
+    "nodes": 1879,
+    "edges": 2712,
+    "totalLengthM": 111773.511,
+    "components": [
+      {
+        "nodeCount": 1718,
+        "edgeCount": 2517,
+        "lengthM": 82180.742,
+        "exampleNodeId": "osm:n1603166846"
+      },
+      {
+        "nodeCount": 33,
+        "edgeCount": 39,
+        "lengthM": 11194.272,
+        "exampleNodeId": "osm:n1945165166"
+      },
+      {
+        "nodeCount": 56,
+        "edgeCount": 69,
+        "lengthM": 6921.773,
+        "exampleNodeId": "osm:n10072585388"
+      },
+      {
+        "nodeCount": 2,
+        "edgeCount": 1,
+        "lengthM": 2739.74,
+        "exampleNodeId": "osm:n838108184"
+      },
+      {
+        "nodeCount": 30,
+        "edgeCount": 39,
+        "lengthM": 2532.971,
+        "exampleNodeId": "osm:n2145604361"
+      },
+      {
+        "nodeCount": 5,
+        "edgeCount": 4,
+        "lengthM": 2374.421,
+        "exampleNodeId": "osm:n6528670709"
+      },
+      {
+        "nodeCount": 13,
+        "edgeCount": 16,
+        "lengthM": 1053.742,
+        "exampleNodeId": "osm:n2145707920"
+      },
+      {
+        "nodeCount": 12,
+        "edgeCount": 18,
+        "lengthM": 950.68,
+        "exampleNodeId": "osm:n2216411684"
+      },
+      {
+        "nodeCount": 3,
+        "edgeCount": 4,
+        "lengthM": 734.549,
+        "exampleNodeId": "osm:n2146276685"
+      },
+      {
+        "nodeCount": 2,
+        "edgeCount": 1,
+        "lengthM": 700.572,
+        "exampleNodeId": "osm:n2216028008"
+      },
+      {
+        "nodeCount": 5,
+        "edgeCount": 4,
+        "lengthM": 390.049,
+        "exampleNodeId": "osm:n2146310481"
+      }
+    ],
+    "unrecognised": []
+  },
+  "campusCoverageRule": "edges in the largest connected network whose midpoint lies inside the bbox",
+  "campusCoverage": {
+    "edges": 2507,
+    "totalLengthM": 80532.4,
+    "byKind": {
+      "road": {
+        "edges": 692,
+        "lengthM": 30390.4
+      },
+      "service_road": {
+        "edges": 410,
+        "lengthM": 12895.7
+      },
+      "footway": {
+        "edges": 1379,
+        "lengthM": 35568.2
+      },
+      "path": {
+        "edges": 1,
+        "lengthM": 1091.7
+      },
+      "steps": {
+        "edges": 10,
+        "lengthM": 102.4
+      },
+      "pedestrian": {
+        "edges": 15,
+        "lengthM": 483.3
+      }
+    },
+    "edgeAttributes": {
+      "surface": {
+        "edges": 73,
+        "edgeShare": 0.0291,
+        "lengthM": 1613.9,
+        "lengthShare": 0.02
+      },
+      "smoothness": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "widthM": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "inclinePct": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "wheelchair": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "tactilePaving": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "crossing": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "audibleSignal": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "ramp": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "rampWheelchair": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "handrail": {
+        "edges": 3,
+        "edgeShare": 0.0012,
+        "lengthM": 50.9,
+        "lengthShare": 0.0006
+      },
+      "stepCount": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      }
+    },
+    "anyAccessibilityAttribute": {
+      "edges": 3,
+      "edgeShare": 0.0012,
+      "lengthM": 50.9,
+      "lengthShare": 0.0006
+    },
+    "crossings": {
+      "edges": 0,
+      "signalsKnown": 0,
+      "audibleSignalKnown": 0,
+      "tactilePavingKnown": 0
+    },
+    "steps": {
+      "edges": 10,
+      "rampKnown": 0,
+      "handrailKnown": 3
+    },
+    "nodes": {
+      "total": 1711,
+      "withKerb": 0,
+      "withTactilePaving": 0,
+      "crossingNodes": 148,
+      "crossingNodesSignalsKnown": 10,
+      "crossingNodesAudibleSignalKnown": 0
+    }
+  },
+  "coverage": {
+    "edges": 2712,
+    "totalLengthM": 111773.5,
+    "byKind": {
+      "road": {
+        "edges": 774,
+        "lengthM": 50801.3
+      },
+      "service_road": {
+        "edges": 501,
+        "lengthM": 20841.2
+      },
+      "footway": {
+        "edges": 1392,
+        "lengthM": 36802.7
+      },
+      "path": {
+        "edges": 1,
+        "lengthM": 1091.7
+      },
+      "steps": {
+        "edges": 10,
+        "lengthM": 102.4
+      },
+      "pedestrian": {
+        "edges": 34,
+        "lengthM": 2134.6
+      }
+    },
+    "edgeAttributes": {
+      "surface": {
+        "edges": 76,
+        "edgeShare": 0.028,
+        "lengthM": 2048.3,
+        "lengthShare": 0.0183
+      },
+      "smoothness": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "widthM": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "inclinePct": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "wheelchair": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "tactilePaving": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "crossing": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "audibleSignal": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "ramp": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "rampWheelchair": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      },
+      "handrail": {
+        "edges": 3,
+        "edgeShare": 0.0011,
+        "lengthM": 50.9,
+        "lengthShare": 0.0005
+      },
+      "stepCount": {
+        "edges": 0,
+        "edgeShare": 0,
+        "lengthM": 0,
+        "lengthShare": 0
+      }
+    },
+    "anyAccessibilityAttribute": {
+      "edges": 3,
+      "edgeShare": 0.0011,
+      "lengthM": 50.9,
+      "lengthShare": 0.0005
+    },
+    "crossings": {
+      "edges": 0,
+      "signalsKnown": 0,
+      "audibleSignalKnown": 0,
+      "tactilePavingKnown": 0
+    },
+    "steps": {
+      "edges": 10,
+      "rampKnown": 0,
+      "handrailKnown": 3
+    },
+    "nodes": {
+      "total": 1879,
+      "withKerb": 0,
+      "withTactilePaving": 0,
+      "crossingNodes": 154,
+      "crossingNodesSignalsKnown": 10,
+      "crossingNodesAudibleSignalKnown": 0
+    }
+  }
+}

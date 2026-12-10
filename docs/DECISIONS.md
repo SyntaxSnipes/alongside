@@ -1,0 +1,295 @@
+# Decision log
+
+Short entries: date, decision, why, alternatives rejected.
+
+## 2026-12-10 · M0 setup
+
+**Package versions (checked on the npm registry on 2026-12-10, pinned exactly).**
+react / react-dom 19.3.1, vite 8.4.2, @vitejs/plugin-react 6.3.1, vite-plugin-pwa 2.0.0 (Workbox 7.4.1),
+typescript 6.0.3, zod 4.6.7, idb 8.0.4, @fontsource/atkinson-hyperlegible 5.3.1, tsx 4.23.15,
+vitest 5.1.2, @playwright/test 1.65.2, @axe-core/playwright 4.14.1.
+Changes from what the build prompt assumed: Vite is now on major 8 and Vitest on major 5, and both
+need a newer Node (next entry).
+
+**Node 24 LTS, pinned in `.nvmrc`.** Vite 8 needs Node ≥ 20.19; Vitest 5 and @axe-core/playwright need ≥ 22.12.
+The machine had 20.18. Rejected: older Vite/Vitest majors (would work on Node 20, but we'd be starting on
+outdated tools); Node 26 (newer LTS, but 24 has had more time in use).
+
+**TypeScript 6.0.3, not 7.0.2.** 7.0 is the new native compiler and was only weeks old. typescript-eslint
+(8.75) supports TypeScript only up to 6.0. 6.0 is the low-risk choice under a 2-day deadline.
+
+**No ESLint for now.** typescript-eslint doesn't support TS 7, and eslint-plugin-jsx-a11y doesn't support ESLint 10.
+Strict TypeScript, unit tests and axe checks cover the important ground. Can be added later if time allows.
+
+**Hash routes (`#/owner`, `#/nav`, `#/audit`) with no router library.** Three routes don't justify a dependency.
+Hash routes need no server rewrites, so the build works from any static host or folder and offline.
+Rejected: react-router 8 (needs Node ≥ 22.22, and is far more than we need).
+
+**Relative base (`base: './'`).** The built app runs from any path, which supports the
+"another site can reuse this" claim.
+
+**Service worker update mode `prompt`, not `autoUpdate`.** An automatic reload during a field audit would
+interrupt the auditor. The shell will offer a "new version ready" button instead (M0 item 3).
+
+**Core purity is checked by tools, not just by convention.** `tsconfig.core.json` compiles `src/core` with no DOM
+library and no ambient types, and `tests/core/purity.test.ts` fails if core imports anything other than relative
+files or `zod`. Both checks were tested with a deliberately bad file.
+
+**Five tsconfigs.** Base options plus one per environment: core (pure), app (DOM), node (config, scripts, unit tests),
+e2e (Playwright: Node runner plus browser callbacks). `tsconfig.json` is only for the editor.
+
+**Font: Atkinson Hyperlegible (original), self-hosted via @fontsource, OFL-1.1.** Same family as the reference
+prototype. Rejected: "Atkinson Hyperlegible Next" (looks different from the reference; no need to change);
+Google Fonts (breaks offline, sends requests outside the app). The e2e test checks that no request leaves localhost.
+
+**Dark mode via a `prefers-color-scheme` media query, not CSS `light-dark()`.** The reference used `light-dark()`,
+which older phone browsers don't support.
+
+**Schema and plan decisions approved on 2026-12-10** (detailed schemas in the M0 proposal; implemented in M1/M2):
+- Edge ids are stable (`osm:w<way>:n<a>-n<b>`, `man:<id>`) so audit records survive a re-import; if an id
+  disappears, `build-pack` re-snaps the record from its stored latitude and longitude and reports it.
+- `containsSimulatedData`, audit coverage and per-profile confidence are computed on load and never read from
+  the file, so a hand-edited pack can't claim "no simulated data".
+- Every pack and audit export has a `siteId`; audits are stored per site; importing an audit for a different site
+  is refused. This keeps the simulated sample from mixing with the real pilot.
+- Confidence: "estimated" means *at least one* relevant fact is known (from tags or a partial check), not
+  *all*. With "all", nearly every segment would be "unknown" before the audit.
+- Missing campus paths are added with `manual-edges.geojson`, merged by `build-pack`, rather than an in-app
+  edge editor (no UI work; geojson.io or JOSM can produce the file). The editor becomes a stretch goal.
+- Order change: confirm the campus boundary and run the OSM import right after M0, before the `/audit` form, so
+  auditors snap to the real network. `templates/audit.csv` lets the paper audit start regardless.
+- Cut order if time runs short: speech → ranking Web Worker → audit photos → install icons and polish →
+  brute-force ranking test limited to about 8 fixes.
+
+## 2026-12-10 · M0 item 3: offline shell
+
+**Focus moves to the new page's `<h1>` on every route change, and the title updates.** In a single-page app a hash
+change is silent to screen readers; moving focus to the heading makes the new page get announced. Not done on first
+load, where the browser's own page-load announcement applies. Rejected: an aria-live "navigated to…" message (can
+be read twice alongside the focus change).
+
+**The skip link moves focus with script instead of following `href="#main"`.** With hash routes, following the
+link would change the hash to `#main` and show "Page not found". The `href` stays for semantics.
+
+**Focus ring is yellow with a dark outer ring, not yellow alone as in the reference.** Measured: yellow is 1.55:1
+on white (fails the 3:1 for focus indicators); the dark ring is 17.73:1 on white, yellow is 5.60:1 on the blue
+header and 12.05:1 on the dark background. Either ring alone fails somewhere; together, one always passes.
+
+**OSM attribution is in the footer of every page**, not only on map views. Simplest way to never miss a page
+where OSM data appears; costs one line.
+
+**Service worker states shown to the user:** "ready to work offline" after the first install, and "new version
+ready" with Reload now / Later. In prompt mode the service worker does not control the page on the very first
+visit, only from the next load, so the offline test waits for it to be ready and then reloads.
+
+**Offline test has a control.** Run once by hand with service workers blocked: the offline reload fails with
+`net::ERR_INTERNET_DISCONNECTED`. So the passing test really depends on the service worker cache.
+
+**Axe runs on every route in both light and dark mode** (WCAG 2.0/2.1/2.2 A and AA tags).
+
+## 2026-12-10 · Pilot area and OSM import (M2 item 1, pulled forward)
+
+**Pilot bounding box 25.3027, 55.4832, 25.3193, 55.5007 (S, W, N, E)**, confirmed by the builder. It is the AUS campus
+polygon (OSM way 205717627, found with one Nominatim lookup) plus ~150 m on each side. The polygon is also tagged
+`barrier=fence`, so the margin takes in the roads outside each gate.
+
+**OSM wiki pages read on 2026-12-10 for the tag mapping:** Key:kerb, Key:tactile_paving, Key:crossing,
+Key:crossing:signals, Key:traffic_signals:sound, Key:incline, Key:smoothness, Key:wheelchair, Tag:highway=steps,
+Key:width, Key:surface, Key:sidewalk, Key:access, Key:foot (its value list did not load; values taken from Key:access).
+
+**The import records facts only; barriers are derived later** (`deriveOsmBarriers`, in build-pack). Some barriers
+depend on thresholds in config, so changing a threshold must not need a re-import. Rejected: making barriers in
+the import, as the build prompt suggested.
+
+**Fragments are reported by the import, dropped by build-pack.** A fragment may be joined by a hand-added path.
+
+**Schema changes forced by the wiki:** kerb moved to `Node.attrs` (kerbs and crossings are tagged on nodes);
+crossing is `{kind, signals?, markings?}` because `crossing=traffic_signals|uncontrolled|marked|unmarked|zebra` are
+deprecated in favour of `crossing:signals` and `crossing:markings` (both read, current tags win); audible signal is
+`yes|no|locate|walk` (`locate` only helps find the pole); tactile paving adds `partial|contrasted|primitive`;
+new edge attributes `wheelchair`, `ramp`, `rampWheelchair`, `handrail`, `stepCount`.
+
+**Walkability:** `foot=*` overrides `access=*`. Excluded: `foot=no|use_sidepath`, `access=no|use_sidepath` without
+foot, roads whose sidewalks are all mapped separately (else they'd be counted twice), and primary/secondary/trunk
+roads with no sidewalk and no foot access. **Kept: `access=private|permissive|customers|destination`.** A campus is
+private land and its students and staff are the intended users. Every exclusion is counted in the report.
+
+**`ramp=separate` on steps is read as "these steps have no ramp"**: the ramp is its own way in the graph, so routing
+finds it and the steps themselves stay a barrier.
+
+**Unreadable values are counted, never guessed.** For example `incline=yes` (a documented tagging mistake) and `width=0,6`
+(decimal comma) appear in the report. `width=2km` (missing space) is accepted, because its meaning is unambiguous.
+
+**Projection error measured, not assumed:** across the pilot box, local-metre distances differ from haversine by at
+most 0.121 m (0.0069%) (`tests/core/geo.test.ts`).
+
+**Overpass etiquette:** one request per import, identifying User-Agent, raw response saved so later runs are offline,
+no automatic retries. On 2026-12-10 the first attempt and a retry after 90 s both got HTTP 502 ("at capacity", the server asks for
+backoff); with the builder's OK, a further retry after 3 min succeeded (OSM data as of 2026-12-10T13:56:51Z).
+
+**Indoor ways are out of scope for the pilot** (builder's decision, 2026-12-10). Excluded: `highway=corridor` and
+any way with `indoor` other than `no` (reason `indoor_out_of_scope`). The AUS import had 81 such ways (one building's
+floors 0–2), and none of them connected to the outdoor network. Routes end at building entrances; indoor routing
+is a roadmap item.
+
+**Quoted coverage uses the "campus network"**: edges in the largest connected network whose midpoint (average of
+the two end nodes) lies inside the bbox. The whole import also counts the tails of roads that run past the bbox and
+disconnected outside fragments, which would overstate the campus (111.8 km vs 80.5 km). Both views are in
+`coverage.json`; the zero counts hold in both.
+
+## 2026-12-10 · M1 item 1: audit template and barrier types
+
+**Auditors record observations and measurements, not judgements.** For example "gradient 9%", not "too steep".
+Thresholds and per-group effects are applied later from config, so correcting a threshold never needs a re-walk,
+and auditors need no knowledge of standards.
+
+**One CSV format (22 columns) for paper, spreadsheet and app exports.** `edge_id` is left blank on paper and filled
+by the app. The template is the header row only, so example rows cannot leak into real data. Examples live in
+`docs/AUDIT_GUIDE.md` with IDs starting `EX-`. Separate measurement columns rather than one generic `measure`
+column: harder to fill in wrongly.
+
+**"Checked" rows are a from → to stretch**; build-pack marks the shortest path between the two snapped ends.
+Auditors record one row per straight stretch so the shortest path matches the walked one.
+
+**Gradient by spirit level:** hold a 1 m level horizontal with one end on the slope; the gap in cm equals the
+gradient in % (rise ÷ 100 cm run). Exact by definition (same rise/run as OSM `incline`), apart from measuring error.
+Rejected for now: phone inclinometer apps (accuracy unknown).
+
+**Tests keep template, guide and type list in step:** the template header must equal `AUDIT_CSV_COLUMNS`; the guide
+must mention every barrier type and aspect; the example rows are parsed and each value is checked against its
+column. A first version that only counted columns missed a row with one value too many and one too few; the
+stricter check now catches it.
+
+## 2026-12-10 · M1: CSV audit import
+
+**Audit files hold observations, not Barriers** (approved). A CSV row becomes a `BarrierObservation` or
+`CheckObservation`: what was seen, where, measured values, who and when. build-pack adds the per-group effect, fix
+and cost from config, and resolves checked stretches to edges. `AuditFile` replaces `AuditExport`. Pack-level
+`Barrier.observationId` links each barrier back to its CSV row.
+
+**Own CSV parser (`src/core/csv.ts`), not papaparse** (approved). ~60 lines, no dependency, tested on: byte-order
+mark, CRLF and CR line ends, quoted commas, line breaks and `""` inside quotes, `;` delimiter (some Excel locales),
+Arabic text, and an unclosed quote.
+
+**Blank `verification` is an error, not a default of "verified".** Defaulting would inflate the share of verified
+segments, which is the number the uncertainty range rests on. Checked rows must be `verified` (you walked it).
+
+**Rows with errors are left out and listed by file, row, record id and column; nothing is dropped silently.**
+Common mistakes get a hint: `kerb` → `kerb_not_dropped`, `14 cm` → `14`, `0,6` → `0.6`, swapped lat/lon.
+In the report, a warning repeated on many rows prints three times plus a count, so errors stay visible.
+
+**Merging:** an identical record in two files is kept once; the same `record_id` with different content is left
+out with an error naming both files; same-type observations within 10 m are listed as possible duplicates and never
+deleted automatically (approved). Files from different sites, or simulated mixed with real, are refused.
+
+**CSV carries what paper can; JSON is the lossless format.** Desk-time `affectsOverride` and the coordinates'
+capture method are not CSV columns. Rows imported from CSV get `method: "csv"`. `CheckObservation` keeps
+`locationNote` and `notes` apart so CSV → JSON → CSV is lossless (tested).
+
+**Snapping checks every segment (no spatial index).** Measured on the AUS graph: 307 points against 2,712 edges in
+about 60 ms. Not worth the complexity of an index.
+
+**Placeholders:** maximum snap distance 25 m, duplicate radius 10 m (`src/core/audit-config.ts`, labelled
+"placeholder: unsourced"; see OPEN_QUESTIONS.md).
+
+## 2026-12-10 · M2 item 2: profiles config and barrier effects
+
+**Point barriers add metres; stretch barriers multiply length** (approved; changes the build prompt's
+length × multiplier rule). Measured on the AUS graph: median edge 18.1 m, 10th percentile 5.6 m, outdoor steps
+4–18 m, edges next to crossings 0.8–1,382 m. Under a multiplier, a "high" ×3 kerb on a 5 m edge adds 10 m and the
+same kerb on a 300 m edge adds 600 m: the penalty depended on how the map was split. Penalties are now named levels
+(`low`, `medium`, `high`), each with an added distance and a multiplier in `data/profiles.json`. All six numbers are
+placeholders. Rejected: node costs only (a stretch of broken paving is not a point), and keeping multipliers.
+
+**Penalty sizes change which trips count as passable**, not only which route is chosen, because passable means
+cost ≤ 1.5 × baseline. A test shows a 300 m trip with one point barrier: medium → 375 (passable), high → 500
+(blocked). Report results at the low and high ends of the penalty values in the uncertainty range.
+
+**Where barriers attach.** Audit points: the snapped edge and position. Audit stretches: both end edges, marked
+unresolved until routing fills in the path between them. OSM kerbs and crossings: the node itself, paid once when
+a route arrives there (151 of the 154 AUS crossing points have a footpath meeting them). OSM steps: the middle of
+the steps edge. OSM incline and smoothness: the whole edge.
+
+**Measurements refine the matrix, through rules named in the config** (`rule: gradient | clear_width |
+handrail_and_tactile`), so the team can see and remove them. Boundaries: a gradient exactly at the maximum ramp
+value counts as too steep; a width exactly at the minimum passes. Downhill counts the same as uphill.
+
+**OSM rules create a barrier only from a known fact.** Untagged signals, kerbs or tactile paving create nothing,
+so those places stay "unknown" instead of guessed. `ramp=yes` on steps is not enough (it may be a bicycle or pram
+channel); only `ramp:wheelchair=yes` removes the steps barrier. Width is not checked on roads (carriageway width).
+`traffic_signals:sound=locate` is not treated as "no audible signal". On AUS: 20 barriers (10 steps, 10 crossings
+tagged without signals).
+
+**An audit barrier of the same type within 10 m replaces the OSM estimate** (same placeholder radius as duplicates).
+
+**Fixes with no known cost have `costAED: null` ("needs a cost")** and are left out of ranking, rather than given a
+made-up number. Six costs are carried over from the reference prototype, still labelled placeholders. A closure has
+no capital fix (`fix: null`). Per-metre fixes use the measured length, then the end-to-end distance, else 1 with
+`quantityAssumed: true`.
+
+**The per-profile confidence rule moves to the routing item**: it needs checked stretches resolved to edges first.
+
+## 2026-12-10 · M2 item 3: routing and confidence
+
+**Dijkstra with a binary heap and lazy deletion**, over a compact copy of the graph (typed arrays, adjacency in
+compressed rows). Walking is undirected; the gradient rule uses the absolute value, so direction does not matter.
+Checked against a plain linear-scan Dijkstra on 200 seeded random graphs with random barriers.
+
+**Node costs are paid on arrival; the start node's own cost is not.** A trip starting at a kerb is not charged for it.
+
+**Three unknown-segment modes** (approved): `passable` (headline), `penalty` (×1.25, ButterflyNAV's "avoid
+unknown"), `blocked` (pessimistic end of the range).
+
+**The passable test leaves out the unknown penalty** (decision 1, approved): barrier cost ≤ detour ratio × baseline.
+The penalty steers the route towards known paths; it should not on its own make a trip count as blocked. Before the
+walk, about 98 % of the AUS campus network is unknown, so counting it would put nearly every route at 1.25× before any
+barrier. A floating-point tolerance of 1e-9 m lets exactly 1.5× count as passable.
+
+**Confidence rule** (decision 2, approved): see docs/METHOD.md. `crossing_signal` only applies on crossing edges and
+edges touching a crossing point. A profile with nothing relevant on an edge is verified only if the edge was checked.
+
+**Explaining a blocked trip** (decision 3, approved with the builder's change): a second search where each block
+costs the total length of the graph plus 1 m (1,040 m + 1 on the toy graph; about 111.8 km + 1 on AUS), instead of a
+fixed 10 km. That search measures paths by **length only, without penalties**: a path without repeated nodes is
+shorter than the whole graph, so one extra block always costs more than any detour. With penalties included, a
+penalised route could cost more than the total length and the guarantee would break. A test shows a 10 km constant
+choosing a two-block route on a graph scaled to 104 km, where total + 1 m correctly chooses the one-block route.
+In "blocked" mode, unknown edges count as blocks and are named.
+
+**Stretches resolve by the shortest path by length** between the two snapped points, including the partial end
+edges. A path longer than 2× the straight-line distance is flagged as "bent" (decision 4; placeholder: unsourced).
+
+**No routing speed-up yet.** On AUS, one trip takes 0.15–0.25 ms (200 random campus pairs per profile and mode,
+`npm run bench-route -- --site aus`). The per-origin and Web Worker options are left to the ranking item, to be
+decided from its own timings.
+
+## 2026-12-10 · M2 item 4: metrics
+
+**Entrances** (approved): wheelchair users can use any entrance not marked `accessibleEntrance: false`; an entrance
+marked `null` is allowed but the trip is flagged "entrance accessibility unknown" when its route uses it (or, with no
+route, when one is usable). If every entrance of a place is `false`, wheelchair trips to or from it are blocked
+("no usable entrance"). Blind and low-vision users can use every entrance. Steps at an entrance that could be fixed
+should be recorded as a barrier, so ranking can fund the fix.
+
+**One barrier = one fix** (approved). Not ranking candidates, and listed by "barriers found" instead: no fix
+(closure), no cost ("needs a cost"), unresolved stretch. Trips unlocked = trips going from blocked to passable,
+counted as trip weight × group weight (both default 1), summed over groups: the same objective the ranking will use.
+"Blocked for both" and "for at least one group" are counted by trip weight only.
+
+**A fix "helps" a group** (approved) if it makes a trip passable for that group, or lowers the cost of a trip
+passable before and after by at least 10 % (`thresholds.helpsCostDropPct`, placeholder: unsourced; exactly 10 %
+counts). Each fix is compared with today, nothing else fixed; the ranking adds per-step gains.
+
+**Headline = optimistic** (unknown paths passable: known barriers only); **pessimistic** (unknown paths blocked)
+is computed for every trip-based figure and shown beside it (approved).
+
+**Penalty sensitivity runs: dropped for now, future item** (builder's decision). The plan was to report trips blocked
+with every penalty halved and doubled, since penalty sizes decide which trips count as passable (see M2 item 2).
+Not built; until it is, METHOD.md says the penalty sizes are untested placeholders that affect the counts.
+
+**Coverage = edges with at least one "checked" row** (approved), by count and by length, plus the verified share per
+group from the confidence rule. Measured over the edges in the site pack.
+
+**References are checked before any metric runs:** every trip's places, every entrance node and every trip set's
+trips must exist; all problems are listed at once. Every result carries `simulated`, computed from the barriers,
+checks, places and trip estimates actually used.

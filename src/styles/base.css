@@ -1,0 +1,206 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font);
+}
+
+/* Focus ring: yellow with a dark outer ring. The reference used yellow alone, which measures
+   1.55:1 on white (WCAG 1.4.11 asks for 3:1). Yellow is 5.60:1 on the blue header and
+   12.05:1 on the dark background; the dark ring is 17.73:1 on white. So on every background
+   at least one ring passes. */
+:focus-visible {
+  outline: 3px solid var(--yel);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px #121826;
+}
+
+/* Programmatic focus targets (h1 after navigation, <main> after skip link) need no ring. */
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a {
+  color: var(--route);
+  text-underline-offset: 0.15em;
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--route);
+}
+
+.band {
+  padding: clamp(24px, 3.5vw, 48px) max(5vw, 16px);
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.08;
+  margin: 0 0 18px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Skip link: off-screen until focused with the keyboard. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--yel);
+  color: #111;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Header band in access-sign blue. White on #1446a0 measures 8.70:1. */
+.site-header {
+  background: var(--blue);
+  color: #fff;
+  padding: 0 max(5vw, 16px);
+}
+
+.site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.site-header a {
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 4px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Current page: bold and a thick underline, so it is not shown by colour alone. */
+.site-header a[aria-current='page'] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.site-header a:not([aria-current='page']) {
+  text-decoration: none;
+}
+
+.site-header a:not([aria-current='page']):hover {
+  text-decoration: underline;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px max(5vw, 16px);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* SIMULATED banner: the text carries the meaning, the yellow and border reinforce it. */
+.sim-banner {
+  background: var(--yel);
+  color: #111;
+  border-bottom: 3px solid #111;
+  padding: 10px max(5vw, 16px);
+}
+
+.lede {
+  font-size: 18px;
+  max-width: 60ch;
+}
+
+.area-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 16px;
+  max-width: 60ch;
+}
+
+.area-list a {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.area-list p {
+  margin: 4px 0 0;
+  color: var(--mute);
+}
+
+.placeholder {
+  color: var(--mute);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.site-footer p {
+  margin: 0 0 8px;
+  max-width: 75ch;
+}

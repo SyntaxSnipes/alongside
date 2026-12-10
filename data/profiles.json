@@ -1,0 +1,279 @@
+{
+  "version": "2026-12-10.1",
+  "profiles": [
+    {
+      "id": "wheelchair",
+      "name": "Wheelchair users",
+      "weight": 1,
+      "caresAbout": [
+        "steps",
+        "kerb",
+        "slope",
+        "surface",
+        "width",
+        "obstruction"
+      ]
+    },
+    {
+      "id": "blv",
+      "name": "Blind and low vision",
+      "weight": 1,
+      "caresAbout": [
+        "steps",
+        "kerb",
+        "surface",
+        "obstruction",
+        "head_height",
+        "crossing_signal",
+        "tactile",
+        "shoreline"
+      ]
+    }
+  ],
+  "penaltyLevels": {
+    "low": {
+      "addM": 25,
+      "multiplier": 1.25,
+      "source": "placeholder: unsourced"
+    },
+    "medium": {
+      "addM": 75,
+      "multiplier": 2,
+      "source": "placeholder: unsourced"
+    },
+    "high": {
+      "addM": 200,
+      "multiplier": 3,
+      "source": "placeholder: unsourced (multiplier 3 is the reference prototype HARD value, itself a placeholder)"
+    }
+  },
+  "effects": {
+    "kerb_not_dropped": {
+      "wheelchair": {
+        "kind": "block",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "none",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      }
+    },
+    "dropped_kerb_no_tactile": {
+      "wheelchair": {
+        "kind": "none",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "penalty",
+        "level": "medium",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people. Road edge not detectable underfoot."
+      }
+    },
+    "steps_no_ramp": {
+      "wheelchair": {
+        "kind": "block",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "penalty",
+        "level": "low",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people. Small penalty; none when a handrail and a tactile warning are both known present.",
+        "rule": "handrail_and_tactile"
+      }
+    },
+    "slope_steep": {
+      "wheelchair": {
+        "kind": "penalty",
+        "level": "medium",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people. Refined by the measured gradient: below maxRampGradientPct none, at or above blockGradientPct block.",
+        "rule": "gradient"
+      },
+      "blv": {
+        "kind": "none",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      }
+    },
+    "broken_paving": {
+      "wheelchair": {
+        "kind": "penalty",
+        "level": "medium",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "penalty",
+        "level": "medium",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people. Trip hazard."
+      }
+    },
+    "narrow_or_obstruction": {
+      "wheelchair": {
+        "kind": "block",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people. Refined by the measured clear width: at or above minClearWidthCm none.",
+        "rule": "clear_width"
+      },
+      "blv": {
+        "kind": "penalty",
+        "level": "medium",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people. Collision risk, whatever the width."
+      }
+    },
+    "head_height_obstruction": {
+      "wheelchair": {
+        "kind": "none",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "penalty",
+        "level": "high",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people. Not found by a long cane."
+      }
+    },
+    "signal_no_audible": {
+      "wheelchair": {
+        "kind": "none",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "penalty",
+        "level": "high",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      }
+    },
+    "uncontrolled_crossing": {
+      "wheelchair": {
+        "kind": "penalty",
+        "level": "medium",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "penalty",
+        "level": "high",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      }
+    },
+    "no_shoreline": {
+      "wheelchair": {
+        "kind": "none",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "penalty",
+        "level": "medium",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      }
+    },
+    "tactile_missing_or_damaged": {
+      "wheelchair": {
+        "kind": "none",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "penalty",
+        "level": "medium",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      }
+    },
+    "closure": {
+      "wheelchair": {
+        "kind": "block",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      },
+      "blv": {
+        "kind": "block",
+        "note": "Starting proposal from docs/BUILD_PROMPT.md section 4; not yet reviewed by disabled people."
+      }
+    },
+    "other": {
+      "wheelchair": {
+        "kind": "none",
+        "note": "No default: set the effect per record with an override (notes are required for this type)."
+      },
+      "blv": {
+        "kind": "none",
+        "note": "No default: set the effect per record with an override (notes are required for this type)."
+      }
+    }
+  },
+  "defaultFix": {
+    "kerb_not_dropped": {
+      "description": "Dropped kerb with tactile paving",
+      "unitCostKey": "dropped_kerb"
+    },
+    "dropped_kerb_no_tactile": {
+      "description": "Add tactile paving at the dropped kerb",
+      "unitCostKey": "tactile_paving"
+    },
+    "steps_no_ramp": {
+      "description": "Ramp with handrails",
+      "unitCostKey": "ramp"
+    },
+    "slope_steep": {
+      "description": "Regrade path or add landings",
+      "unitCostKey": "regrade"
+    },
+    "broken_paving": {
+      "description": "Resurface path segment",
+      "unitCostKey": "resurface"
+    },
+    "narrow_or_obstruction": {
+      "description": "Relocate bollards or furniture",
+      "unitCostKey": "relocate_obstruction"
+    },
+    "head_height_obstruction": {
+      "description": "Trim or raise the overhang, or guard it at ground level",
+      "unitCostKey": "head_height_fix"
+    },
+    "signal_no_audible": {
+      "description": "Retrofit an audible and tactile push-button unit",
+      "unitCostKey": "audible_signal"
+    },
+    "uncontrolled_crossing": {
+      "description": "Raised marked crossing",
+      "unitCostKey": "raised_crossing"
+    },
+    "no_shoreline": {
+      "description": "Add a guiding edge (kerb, wall line or guidance paving)",
+      "unitCostKey": "shoreline_guide"
+    },
+    "tactile_missing_or_damaged": {
+      "description": "Lay or replace tactile warning paving",
+      "unitCostKey": "tactile_paving"
+    },
+    "closure": null,
+    "other": {
+      "description": "Fix described in the record notes",
+      "unitCostKey": "other_fix"
+    }
+  },
+  "thresholds": {
+    "maxRampGradientPct": {
+      "value": 8.33,
+      "unit": "%",
+      "source": "placeholder: unsourced (1:12 is a common reference value, not verified as a UAE requirement; see docs/OPEN_QUESTIONS.md)"
+    },
+    "blockGradientPct": {
+      "value": 12,
+      "unit": "%",
+      "source": "placeholder: unsourced"
+    },
+    "minClearWidthCm": {
+      "value": 90,
+      "unit": "cm",
+      "source": "placeholder: unsourced (about 90 cm is a common reference value, not verified as a UAE requirement; see docs/OPEN_QUESTIONS.md)"
+    },
+    "detourRatio": {
+      "value": 1.5,
+      "unit": "ratio",
+      "source": "placeholder: unsourced (carried over from the reference prototype MAXR)"
+    },
+    "helpsCostDropPct": {
+      "value": 10,
+      "unit": "%",
+      "source": "placeholder: unsourced"
+    }
+  },
+  "unknownPenalty": {
+    "level": "low",
+    "source": "placeholder: unsourced"
+  }
+}

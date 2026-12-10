@@ -1,0 +1,33 @@
+/* Visual language carried over from reference/step-free-fix-ranker.html:
+   access-sign blue band, tactile-paving yellow for barriers and focus, Atkinson Hyperlegible.
+   Dark mode uses a media query rather than CSS light-dark(), which older phone browsers lack.
+   Contrast of each text pair is to be checked against WCAG 2.2 AA in M6 (axe + manual). */
+:root {
+  color-scheme: light dark;
+  --blue: #1446a0;       /* access-sign blue, header band, pressed buttons */
+  --yel: #ffc800;        /* tactile-paving yellow: barriers and focus ring */
+  --bg: #ffffff;
+  --ink: #121826;
+  --mute: #566175;
+  --line: #d6dce6;
+  --panel: #f2f5fa;
+  --walk: #e3e7ee;
+  --bldg: #1d2a44;
+  --route: #1450c8;
+  --warn: #d4500f;
+  --font: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --ink: #e8edf6;
+    --mute: #9ba7bb;
+    --line: #27334b;
+    --panel: #111a2c;
+    --walk: #1d2841;
+    --bldg: #c9d4e8;
+    --route: #78a6ff;
+    --warn: #ff8c5a;
+  }
+}

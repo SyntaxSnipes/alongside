@@ -1,0 +1,9 @@
+{
+  "//": "src/core must stay pure: no DOM lib and no ambient types, so any use of window/document/Node APIs fails here.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src/core/**/*.ts"]
+}

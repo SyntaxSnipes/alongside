@@ -202,11 +202,18 @@ export type Effect = z.infer<typeof Effect>;
 
 const AuditorInitials = z.string().regex(/^[A-Z]{2,4}$/, 'auditor initials: 2 to 4 capital letters');
 
+/**
+ * What an estimate rests on. desk_audit = judged away from the site from street-level or aerial imagery
+ * and the team's memory (docs/AUDIT_GUIDE.md); imagery and memory are the single-source forms.
+ */
+export const EstimateBasis = z.enum(['osm_tags', 'desk_audit', 'imagery', 'memory', 'other']);
+export type EstimateBasis = z.infer<typeof EstimateBasis>;
+
 export const Verification = z.discriminatedUnion('status', [
   z.object({ status: z.literal('verified'), date: IsoDate, auditor: AuditorInitials }),
   z.object({
     status: z.literal('estimated'),
-    basis: z.enum(['osm_tags', 'imagery', 'memory', 'other']),
+    basis: EstimateBasis,
     note: z.string().optional(),
   }),
   z.object({ status: z.literal('unknown') }),
@@ -300,6 +307,9 @@ export const SegmentCheck = z.object({
   id: Id,
   edgeId: Id,
   aspects: z.array(Aspect).min(1),
+  /** verified = checked on foot; estimated = checked away from the site (a desk audit): never makes a path verified. */
+  status: z.enum(['verified', 'estimated']).default('verified'),
+  basis: EstimateBasis.optional(),
   date: IsoDate,
   auditor: AuditorInitials,
   provenance: z.enum(['audit', 'simulated']),
@@ -525,6 +535,13 @@ export const CheckObservation = z.object({
   /** Missing = a check of the nearest edge only. */
   to: LatLon.optional(),
   aspects: z.array(Aspect).min(1),
+  /** verified = walked and checked on site; estimated = checked from imagery or memory (with its basis). */
+  check: z
+    .discriminatedUnion('status', [
+      z.object({ status: z.literal('verified') }),
+      z.object({ status: z.literal('estimated'), basis: EstimateBasis }),
+    ])
+    .default({ status: 'verified' }),
   recorded: Recorded,
   locationNote: z.string().optional(),
   notes: z.string().optional(),

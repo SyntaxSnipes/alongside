@@ -1,6 +1,6 @@
 # Method
 
-How ButterflyNAV turns map data and an on-foot audit into routes and numbers. Every threshold, penalty and cost
+How ButterflyNAV turns map data and an audit into routes and numbers. Every threshold, penalty and cost
 named here is in `data/profiles.json` or `data/unit-costs.json`, and every one is currently a placeholder (see
 `data/sources.md` and `docs/OPEN_QUESTIONS.md`). Sections are added as each part is built.
 
@@ -8,6 +8,23 @@ named here is in `data/profiles.json` or `data/unit-costs.json`, and every one i
 
 OpenStreetMap tags and audit rows are stored as facts: what is there and what was measured. Whether a fact blocks or
 slows a group is decided afterwards from the profiles config, so a corrected threshold never means re-auditing.
+
+## Where the pilot's data comes from
+
+- **Paths:** OpenStreetMap, extract of 2026-12-10 (© OpenStreetMap contributors, ODbL).
+- **Barriers and checked paths: a desk audit, not a walk.** The team could not walk the campus before the deadline,
+  so barriers and checks were recorded from street-level imagery, aerial imagery and teammates' memory. Every such
+  record is `estimated` with basis `desk_audit`, and notes name the imagery and its date.
+- **What this means for the numbers:**
+  - **No path on the pilot campus is verified** for either group: the verified share is 0 % by design, not by
+    omission. Every figure rests on OSM tags and desk estimates.
+  - **Some barriers cannot be seen from a desk** (kerb heights, gradients, audible signals, head-height hazards,
+    today's closures), so they are under-recorded. The headline figure, which treats unknown paths as passable,
+    therefore probably understates the trips blocked; the pessimistic figure (unknown paths blocked) is the bound on
+    the other side.
+  - Imagery may be years old: a barrier may since have been fixed, or a new one built.
+- The method and code are the same for an on-foot audit: those records are `verified`, and only they make a path
+  verified.
 
 ## Barrier effects
 
@@ -29,7 +46,8 @@ edges next to crossings range from 0.8 m to 1,382 m.
 - What each group cares about: wheelchair users: steps, kerbs, slope, surface, width, obstructions. Blind and low
   vision: steps, kerbs, surface, obstructions, head-height hazards, crossing signals (only where there is a
   crossing), tactile paving, guiding edges.
-- Checked: the aspects of "checked" audit rows on the path, plus those of audit barriers marked verified on it.
+- Checked: the aspects of "checked" audit rows done **on foot** on the path, plus those of audit barriers marked
+  verified on it. Checks and barriers from a desk audit count only towards "estimated".
 - Known from the map: OSM tags on the path or its end points (surface, smoothness, width, incline, steps, handrail,
   kerb, tactile paving, crossing signals). `wheelchair=*` counts for wheelchair users only.
 - Before the walk, on the AUS campus network: wheelchair 0 % verified, 2.1 % estimated, 97.9 % unknown; blind and low
@@ -96,4 +114,3 @@ the answer depends on paths nobody has checked.
   the worst case (a cheap fix with the best ratio used the budget a bigger fix needed). Trips that need three or
   more fixes at once are only unlocked if the earlier fixes are chosen for other trips.
 - **Speed:** on the AUS graph with 20 candidate fixes and 40 test trips for both groups, ranking takes about 0.2 s.
-

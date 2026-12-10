@@ -3,7 +3,7 @@
  "warning": "SIMULATED: these figures use invented data and describe no real place.",
  "site": "sample",
  "areaName": "Sample campus (SIMULATED)",
- "packBuiltAt": "2026-12-10T16:50:20.308Z",
+ "packBuiltAt": "2026-12-10T17:13:24.702Z",
  "auditDates": [
   "2026-12-11"
  ],
@@ -454,6 +454,12 @@
    "lengthM": 1000,
    "shareByCount": 0.5,
    "shareByLength": 0.5
+  },
+  "checkedFromDesk": {
+   "edges": 0,
+   "lengthM": 0,
+   "shareByCount": 0,
+   "shareByLength": 0
   },
   "verified": {
    "wheelchair": {

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { buildCheck, emptyPoint, type CheckForm, type EntryContext, type FieldError } from '../core/audit-entry';
+import { buildCheck, emptyCheckForm, type CheckForm, type EntryContext, type FieldError } from '../core/audit-entry';
 import { Aspect, type CheckObservation } from '../core/schema';
 import type { PackState } from '../app/sites';
 import { ErrorSummary, FieldMessage, errorOf } from './ErrorSummary';
 import { LocationFields } from './LocationFields';
+import { VerificationFields } from './VerificationFields';
 
 export const ASPECT_LABELS: Record<Aspect, string> = {
   steps: 'Steps',
@@ -29,13 +30,7 @@ interface Props {
 
 /** "Checked, no barrier": a straight stretch walked and checked. */
 export function CheckEntry({ ctx, id, graph, maxSnapM, onSave, onCancel }: Props) {
-  const [form, setForm] = useState<CheckForm>(() => ({
-    from: emptyPoint(),
-    to: emptyPoint(),
-    aspects: [...Aspect.options],
-    locationNote: '',
-    notes: '',
-  }));
+  const [form, setForm] = useState<CheckForm>(() => ({ ...emptyCheckForm(), aspects: [...Aspect.options] }));
   const [errors, setErrors] = useState<FieldError[]>([]);
   const [attempt, setAttempt] = useState(0);
   const set = (patch: Partial<CheckForm>) => setForm((f) => ({ ...f, ...patch }));
@@ -57,8 +52,8 @@ export function CheckEntry({ ctx, id, graph, maxSnapM, onSave, onCancel }: Props
     <form onSubmit={submit} noValidate aria-labelledby="check-form-title">
       <h2 id="check-form-title">Record a checked stretch ({id})</h2>
       <p className="hint">
-        Walk one straight stretch, junction to junction, and check it. Record its start and end. If it bends, record two
-        stretches.
+        One straight stretch, junction to junction, checked for the things ticked below. Record its start and end. If it
+        bends, record two stretches. From a desk audit, tick only what the imagery really shows.
       </p>
       <ErrorSummary errors={errors} attempt={attempt} />
       <LocationFields prefix="from" legend="Start of the stretch" value={form.from} onChange={(from) => set({ from })} errors={errors} graph={graph} maxSnapM={maxSnapM} />
@@ -72,7 +67,7 @@ export function CheckEntry({ ctx, id, graph, maxSnapM, onSave, onCancel }: Props
         maxSnapM={maxSnapM}
       />
       <fieldset aria-describedby={aspectsErr ? 'aspects-error' : undefined}>
-        <legend>What did you check and find no barrier?</legend>
+        <legend>What was checked and found clear?</legend>
         <FieldMessage id="aspects-error" message={aspectsErr} />
         <div className="checks">
           {Aspect.options.map((a, i) => (
@@ -88,6 +83,7 @@ export function CheckEntry({ ctx, id, graph, maxSnapM, onSave, onCancel }: Props
           ))}
         </div>
       </fieldset>
+      <VerificationFields value={form} onChange={set} errors={errors} verifiedLabel="I walked and checked it on site today" />
       <div className="field">
         <label htmlFor="location-note">Location note (optional)</label>
         <input id="location-note" value={form.locationNote} onChange={(e) => set({ locationNote: e.target.value })} />

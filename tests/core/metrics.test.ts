@@ -104,7 +104,7 @@ const BARRIERS = [
   bar('cl', 'closure', { kind: 'edge_point', edgeId: 'e7', t: 0.5 }, B, B, 'no_fix', { status: 'unknown' }),
 ];
 const check = (id: string, edgeId: string, aspects: Aspect[]): SegmentCheck => ({
-  id, edgeId, aspects, date: '2026-12-11', auditor: 'MA', provenance: 'audit',
+  id, edgeId, aspects, status: 'verified', date: '2026-12-11', auditor: 'MA', provenance: 'audit',
 });
 const CHECKS = [check('c-e1', 'e1', [...Aspect.options]), check('c-e3', 'e3', ['steps'])];
 const place = (id: string, category: string, entrances: [string, boolean | null][], provenance = 'audit') =>
@@ -322,6 +322,7 @@ describe('6. audit coverage', () => {
       edges: 7,
       lengthM: 580,
       walked: { edges: 2, lengthM: 220, shareByCount: 2 / 7, shareByLength: 220 / 580 }, // e1 + e3
+      checkedFromDesk: { edges: 0, lengthM: 0, shareByCount: 0, shareByLength: 0 },
       verified: {
         // Only e1 was checked for everything; e3's check covered steps only.
         wheelchair: { edges: 1, lengthM: 100, shareByLength: 100 / 580 },
@@ -400,5 +401,17 @@ describe('7. coverage along key trip routes', () => {
       { edgeId: 'e3', lengthM: 100, routes: 2, notVerifiedFor: ['wheelchair', 'blv'] },
     ]);
     expect(rc.network).toEqual({ edges: 3, lengthM: 400, notVerified: { wheelchair: { edges: 2, lengthM: 300 }, blv: { edges: 2, lengthM: 300 } } });
+  });
+});
+
+describe('6. audit coverage: desk checks are counted apart from walked ones', () => {
+  it('an edge checked only from the desk is "checked from the desk", not walked, and not verified', () => {
+    const desk: SegmentCheck = { ...check('d-e2', 'e2', [...Aspect.options]), status: 'estimated', basis: 'desk_audit' };
+    const c = buildMetricsContext({ ...INPUT, checks: [...CHECKS, desk] });
+    const cov = auditCoverage(c);
+    expect(cov.walked.edges).toBe(2);
+    expect(cov.checkedFromDesk).toEqual({ edges: 1, lengthM: 100, shareByCount: 1 / 7, shareByLength: 100 / 580 });
+    expect(cov.verified.wheelchair.edges).toBe(1);
+    expect(c.confidence.get('e2')).toEqual({ wheelchair: 'estimated', blv: 'estimated' });
   });
 });

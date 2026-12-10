@@ -384,17 +384,22 @@ export interface AuditCoverage {
   scope: 'campus_network' | 'all_paths';
   edges: number;
   lengthM: number;
-  /** Edges with at least one "checked" row. */
+  /** Edges with at least one "checked" row done on foot (verified). */
   walked: { edges: number; lengthM: number; shareByCount: number; shareByLength: number };
+  /** Edges checked only away from the site (desk audit: imagery, memory), so estimated, never verified. */
+  checkedFromDesk: { edges: number; lengthM: number; shareByCount: number; shareByLength: number };
   verified: Record<ProfileId, { edges: number; lengthM: number; shareByLength: number }>;
 }
 
 export function auditCoverage(ctx: MetricsContext): AuditCoverage {
-  const checked = new Set(ctx.checks.map((c) => c.edgeId));
+  const checked = new Set(ctx.checks.filter((c) => c.status === 'verified').map((c) => c.edgeId));
+  const deskOnly = new Set(ctx.checks.filter((c) => c.status === 'estimated' && !checked.has(c.edgeId)).map((c) => c.edgeId));
   const edges = ctx.g.edges.filter((e) => ctx.coverageScope.edgeIds.has(e.id));
   const lengthM = edges.reduce((s, e) => s + e.lengthM, 0);
   const walked = edges.filter((e) => checked.has(e.id));
   const walkedLen = walked.reduce((s, e) => s + e.lengthM, 0);
+  const desk = edges.filter((e) => deskOnly.has(e.id));
+  const deskLen = desk.reduce((s, e) => s + e.lengthM, 0);
   const share = (x: number, of: number) => (of > 0 ? x / of : 0);
   const verified = {} as AuditCoverage['verified'];
   for (const p of ProfileId.options) {
@@ -408,6 +413,12 @@ export function auditCoverage(ctx: MetricsContext): AuditCoverage {
     edges: edges.length,
     lengthM,
     walked: { edges: walked.length, lengthM: walkedLen, shareByCount: share(walked.length, edges.length), shareByLength: share(walkedLen, lengthM) },
+    checkedFromDesk: {
+      edges: desk.length,
+      lengthM: deskLen,
+      shareByCount: share(desk.length, edges.length),
+      shareByLength: share(deskLen, lengthM),
+    },
     verified,
   };
 }

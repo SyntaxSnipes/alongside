@@ -82,7 +82,7 @@ describe('parseAuditCsv: errors (row left out)', () => {
     ['bad date', { ...barrier, date: '11/12/2026' }, 'date "11/12/2026" must be YYYY-MM-DD, e.g. 2026-12-11'],
     ['bad initials', { ...barrier, auditor: 'M' }, 'auditor "M" must be 2 to 4 letters (initials)'],
     ['blank verification', { ...barrier, verification: '' }, 'write verified (seen on site) or estimated'],
-    ['estimated without basis', { ...barrier, verification: 'estimated' }, 'estimated rows need estimate_basis: imagery, memory, osm_tags, other'],
+    ['estimated without basis', { ...barrier, verification: 'estimated' }, 'estimated rows need estimate_basis: osm_tags, desk_audit, imagery, memory, other'],
     ['other without notes', { ...barrier, barrier_type: 'other' }, 'barrier_type other needs notes describing the barrier'],
     ['no position at all', { ...barrier, lat: '', lon: '', location_note: '' }, 'give coordinates (lat, lon) or a location_note'],
     ['half a coordinate', { ...barrier, lon: '' }, 'give both lat and lon, or neither'],
@@ -90,7 +90,7 @@ describe('parseAuditCsv: errors (row left out)', () => {
     ['fractional steps', { ...barrier, barrier_type: 'steps_no_ramp', step_count: '2.5', height_cm: '' }, 'step_count must be a whole number above 0'],
     ['bad record type', { ...barrier, record_type: 'barier' }, 'record_type "barier" must be barrier or checked'],
     ['checked with a type', { ...checked, barrier_type: 'closure' }, 'checked rows have no barrier_type; record the barrier on its own row'],
-    ['checked but estimated', { ...checked, verification: 'estimated', estimate_basis: 'memory' }, 'checked rows record a stretch you walked, so they are always verified'],
+    ['checked, estimated, no basis', { ...checked, verification: 'estimated' }, 'estimated rows need estimate_basis: osm_tags, desk_audit, imagery, memory, other'],
     ['checked without start', { ...checked, lat: '', lon: '' }, 'checked rows need start coordinates (lat, lon)'],
     ['unknown aspect with a hint', { ...checked, aspects: 'kerbs;slope' }, 'unknown aspect "kerbs"; did you mean kerb?'],
     ['no aspects', { ...checked, aspects: '' }, 'write all, or the aspects you checked separated by ;'],
@@ -194,5 +194,23 @@ describe('readAuditJson', () => {
     expect(readAuditJson('{').error).toBe('not valid JSON');
     const dup = { ...good, checks: [{ ...good.checks[0]!, id: 'MA-001' }] };
     expect(readAuditJson(JSON.stringify(dup)).error).toContain('duplicate record id "MA-001"');
+  });
+});
+
+describe('parseAuditCsv: desk audit', () => {
+  const barrier = { record_id: 'MA-001', record_type: 'barrier', date: '2026-12-11', auditor: 'MA', lat: '25.3112', lon: '55.4920', barrier_type: 'kerb_not_dropped', verification: 'estimated', estimate_basis: 'desk audit', notes: 'street-level imagery, March 2023' };
+  const checked = { record_id: 'MA-002', record_type: 'checked', date: '2026-12-11', auditor: 'MA', lat: '25.3112', lon: '55.4920', to_lat: '25.3118', to_lon: '55.4925', aspects: 'steps;kerb', verification: 'estimated', estimate_basis: 'desk_audit' };
+
+  it('barrier and checked rows can be estimated from a desk audit ("desk audit" or desk_audit)', () => {
+    const r = run([barrier, checked]);
+    expect(errors(r)).toEqual([]);
+    expect(r.file.observations[0]!.verification).toEqual({ status: 'estimated', basis: 'desk_audit' });
+    expect(r.file.checks[0]!.check).toEqual({ status: 'estimated', basis: 'desk_audit' });
+  });
+
+  it('round trip: an estimated check exports as estimated and imports back unchanged', () => {
+    const r = run([checked]);
+    const back = parseAuditCsv(auditToCsv(r.file), opts);
+    expect(back.file.checks).toEqual(r.file.checks);
   });
 });

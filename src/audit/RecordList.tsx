@@ -23,7 +23,7 @@ export function RecordList({ file, onDelete }: { file: AuditFile; onDelete: (id:
       title: barrierTypeInfo(o.type).label,
       details: [
         where(o.location.from, o.location.note),
-        `${o.recorded.date}, ${o.verification.status === 'estimated' ? `estimated (${o.verification.basis})` : o.verification.status}`,
+        `${o.recorded.date}, ${o.verification.status === 'estimated' ? `estimated (${o.verification.basis.replace('_', ' ')})` : o.verification.status}`,
         o.notes,
         o.photoRef ? 'Photo on this phone' : '',
       ].filter(Boolean),
@@ -31,7 +31,7 @@ export function RecordList({ file, onDelete }: { file: AuditFile; onDelete: (id:
     ...file.checks.map((c) => ({
       id: c.id,
       title: 'Checked, no barrier',
-      details: [where(c.from, c.locationNote), `${c.recorded.date}: ${c.aspects.map((a) => ASPECT_LABELS[a]).join(', ')}`, c.notes ?? ''].filter(Boolean),
+      details: [where(c.from, c.locationNote), `${c.recorded.date}, ${c.check.status === 'estimated' ? `estimated (${c.check.basis.replace('_', ' ')})` : 'verified'}: ${c.aspects.map((a) => ASPECT_LABELS[a]).join(', ')}`, c.notes ?? ''].filter(Boolean),
     })),
   ].sort((a, b) => b.id.localeCompare(a.id, 'en', { numeric: true }));
 

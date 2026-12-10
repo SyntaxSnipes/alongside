@@ -451,3 +451,17 @@ not built.
 fix list, trip table and trip text. The slider announces its value in AED and has a number box beside it. Labels are
 unique (the weight boxes were first labelled like the map's radio buttons; renamed after the tests caught the
 ambiguity). axe passes on the loaded dashboard in both schemes.
+
+## 2026-12-10: The pilot audit is a desk audit
+
+**Decided by the builder:** the team cannot walk the campus, so it audits from street-level imagery, aerial imagery
+and memory. Changes so the data stays honest:
+- **New estimate basis `desk_audit`** for barriers and checked stretches.
+- **Checks have a status.** A checked stretch can now be `estimated` (with a basis) as well as `verified`. An
+  estimated check counts towards "estimated" and never makes a path verified. Before this, every checked row was
+  verified by definition.
+- **Coverage separates "walked" (on foot) from "checked from the desk".**
+- **No default in the audit forms.** Both forms used to start on "verified"; now the auditor must choose, so a desk
+  record is never saved as verified by accident.
+- Rejected: a separate "desk" confidence level between verified and estimated. It would add a fourth label to every
+  figure and map for little gain; estimated with a named basis says the same thing.

@@ -127,6 +127,8 @@ export function buildPack(input: BuildPackInput): { pack?: SitePack; report: Bui
         id: `${c.id}#${i + 1}`,
         edgeId,
         aspects: c.aspects,
+        status: c.check.status,
+        ...(c.check.status === 'estimated' && { basis: c.check.basis }),
         date: c.recorded.date,
         auditor: c.recorded.auditor,
         provenance: c.provenance,

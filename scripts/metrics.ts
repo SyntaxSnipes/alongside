@@ -79,6 +79,7 @@ function main(): void {
   const cov = auditCoverage(ctx);
   console.log(`\n3. Audit coverage (${cov.scope === 'campus_network' ? 'the campus network: main connected paths inside the site box' : 'all paths'})`);
   console.log(`   Walked and checked: ${cov.walked.edges} of ${cov.edges} path segments, ${(cov.walked.lengthM / 1000).toFixed(2)} of ${(cov.lengthM / 1000).toFixed(2)} km (${pct(cov.walked.shareByLength)} by length)`);
+  console.log(`   Checked only from the desk (estimated, never verified): ${cov.checkedFromDesk.edges} segments, ${(cov.checkedFromDesk.lengthM / 1000).toFixed(2)} km (${pct(cov.checkedFromDesk.shareByLength)} by length)`);
   console.log(`   Verified for wheelchair users: ${pct(cov.verified.wheelchair.shareByLength)} by length; for blind or low-vision people: ${pct(cov.verified.blv.shareByLength)}`);
 
   // 3b. Coverage along the key trip routes

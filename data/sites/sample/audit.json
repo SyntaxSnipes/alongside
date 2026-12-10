@@ -350,6 +350,9 @@
     "tactile",
     "shoreline"
    ],
+   "check": {
+    "status": "verified"
+   },
    "recorded": {
     "date": "2026-12-11",
     "auditor": "SIM"
@@ -375,6 +378,9 @@
     "width",
     "obstruction"
    ],
+   "check": {
+    "status": "verified"
+   },
    "recorded": {
     "date": "2026-12-11",
     "auditor": "SIM"
@@ -404,6 +410,9 @@
     "tactile",
     "shoreline"
    ],
+   "check": {
+    "status": "verified"
+   },
    "recorded": {
     "date": "2026-12-11",
     "auditor": "SIM"

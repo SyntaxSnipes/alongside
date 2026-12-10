@@ -61,3 +61,12 @@ Each entry says what is unknown, why it matters, and how to close it.
   group when they do not unlock a trip outright.
 - **Penalty sensitivity is not measured.** Trips blocked depend on the placeholder penalty sizes; halving and doubling
   them was planned and deferred (DECISIONS.md, M2 item 4).
+
+## Desk audit (decided 2026-12-10: the pilot audit is done from a desk)
+
+- **Terms of use of the imagery the team uses.** Not read in this session. Before the submission, check that the
+  terms of each street-level or aerial imagery service allow noting barriers from it for this project, and never
+  copy from it into OpenStreetMap unless that source is explicitly permitted for OSM.
+- **How accurate a desk audit is.** Unknown. Kerb heights, gradients, audible signals and head-height hazards are
+  mostly not visible from imagery; the dates of the imagery used should be noted per record. If anyone can visit
+  even one stretch, comparing desk and on-foot records there would give a first measure.

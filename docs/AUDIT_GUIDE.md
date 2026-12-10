@@ -1,12 +1,42 @@
-# Audit walk: field guide
+# Audit guide: desk audit and on-foot walk
 
-For teammates walking the campus with a phone, paper, or the spreadsheet `templates/audit.csv`.
+For teammates auditing the campus with the spreadsheet `templates/audit.csv`, the app's Field audit page, or paper.
+**The pilot audit is a desk audit** (next section): the team cannot walk the campus before the deadline.
 **Record what you see and measure. Don't decide whether it is "too steep" or "too narrow".** The app applies the
 thresholds later, so if a threshold changes, nobody has to walk again.
 
 Stay safe: don't stand in a road to measure, and don't block a path for long.
 
-## Before you go
+## How the pilot audit is done: a desk audit
+
+We record barriers and checked stretches **at a desk**, from street-level imagery, aerial (satellite) imagery and
+what teammates remember of the campus. That is weaker evidence than a walk, so it is labelled as such everywhere.
+
+- **Every desk row is `estimated`, with `estimate_basis` = `desk_audit`.** In the app, choose "Estimated, not
+  checked on site today" and "Desk audit". Never write `verified` for something you did not see on site that day.
+- **Say what you used in `notes`, with its date:** "street-level imagery, captured March 2023", "aerial imagery",
+  "memory: MA walks this way daily". Imagery can be years out of date; the date tells a reader how far to trust it.
+- **Coordinates:** copy them from the map you are viewing (most map viewers show the coordinates of a point you
+  select). Leave `gps_accuracy_m` blank. Always add a `location_note`.
+- **Record only what the imagery or your memory actually shows. Leave measurements blank** unless someone measured
+  them; never guess a number.
+
+| Can usually be judged from the desk | Usually cannot: leave it out, or say "not visible" in notes |
+|---|---|
+| Steps and whether there is a ramp beside them | Kerb height in cm (whether a kerb is dropped is sometimes visible) |
+| Crossings, and whether they have signals | Whether a signal has an audible or vibrating cue |
+| Tactile paving at crossings, if the imagery is sharp | Gradient of a slope |
+| Broken or missing paving, large obstructions | Clear width in cm, head-height hazards |
+| Open plazas with no edge to follow | Temporary closures, works, parked vehicles today |
+
+- **Checked rows from the desk** are allowed, as `estimated` / `desk_audit`. Tick only the aspects you could really
+  see (for example `steps;surface;tactile`, not `all`). They make a path **estimated, never verified**.
+- **Don't copy anything from commercial imagery into OpenStreetMap.** Whether a given imagery source may be used for
+  OSM, or for this project, is an open question (docs/OPEN_QUESTIONS.md).
+- If anyone does get on site later, record what they see as `verified` rows in the same way. The two kinds of record
+  combine: a path becomes verified only where someone checked it on foot.
+
+## Before you go (on-foot walk)
 
 - [ ] Phone charged; an app that shows your GPS coordinates **works in airplane mode** (test it first).
 - [ ] Tape measure (at least 2 m) and a 1 m spirit level, for kerb heights, widths and slopes.
@@ -23,14 +53,14 @@ Stay safe: don't stand in a road to measure, and don't block a path for long.
 | `record_id` | Your initials and the next number: `MA-001` |
 | `record_type` | `barrier` or `checked` |
 | `date`, `auditor` | `2026-12-11`, `MA` |
-| `lat`, `lon`, `gps_accuracy_m` | From your GPS app. Barrier: where it is. Checked stretch: where the stretch starts |
+| `lat`, `lon`, `gps_accuracy_m` | From your GPS app, or from the map in a desk audit (accuracy blank). Barrier: where it is. Checked stretch: where it starts |
 | `to_lat`, `to_lon` | End of a checked stretch, or end of a long barrier (broken paving, steep slope) |
 | `location_note` | Words that find the spot if GPS is off: "north kerb of the crossing outside the library" |
 | `barrier_type` | An id from the table below. Blank for `checked` rows |
 | `gradient_pct`, `clear_width_cm`, `height_cm`, `step_count`, `length_m` | Only what the table says to record. Leave the rest blank |
 | `aspects` | `checked` rows only: `all`, or what you looked at, separated by `;` (see below) |
-| `verification` | `verified` if you saw it on site today. `estimated` if from memory, photos or the map |
-| `estimate_basis` | Only for `estimated`: `memory`, `imagery`, `osm_tags` or `other` |
+| `verification` | `verified` only if you saw it on site today. `estimated` otherwise: **every desk-audit row** |
+| `estimate_basis` | Only for `estimated`: `desk_audit` (imagery and memory, at a desk), `imagery`, `memory`, `osm_tags` or `other` |
 | `photo_file` | File name of the photo on your phone, e.g. `IMG_1234.jpg` |
 | `edge_id` | **Leave blank.** The app fills it in |
 | `notes` | Anything else, including a better fix than the obvious one |

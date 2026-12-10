@@ -6,6 +6,7 @@ import {
   buildCheck,
   emptyAuditFile,
   emptyBarrierForm,
+  emptyCheckForm,
   emptyPoint,
   nextRecordId,
   parseNumber,
@@ -19,7 +20,8 @@ import { auditToCsv, parseAuditCsv } from '../../src/core/audit-csv';
 const AUS_BBOX = { south: 25.3027, west: 55.4832, north: 25.3193, east: 55.5007 };
 const ctx: EntryContext = { id: 'MA-001', date: '2026-12-11', auditor: 'MA', bbox: AUS_BBOX, provenance: 'audit' };
 const here = { lat: '25.3112', lon: '55.4920', accuracyM: '6', method: 'gnss' as const };
-const form = (over: Partial<BarrierForm>): BarrierForm => ({ ...emptyBarrierForm(), ...over });
+// Most tests record what was seen on site; the choice itself has no default (tested below).
+const form = (over: Partial<BarrierForm>): BarrierForm => ({ ...emptyBarrierForm(), verification: 'verified', ...over });
 const fieldsOf = (r: ReturnType<typeof buildBarrier> | ReturnType<typeof buildCheck>) => (r.ok ? [] : r.errors.map((e) => e.field));
 
 describe('parseNumber', () => {
@@ -112,7 +114,7 @@ describe('buildBarrier', () => {
 
 describe('buildCheck', () => {
   const check = (over: Partial<CheckForm>): CheckForm => ({
-    from: here, to: emptyPoint(), aspects: ['steps', 'kerb'], locationNote: '', notes: '', ...over,
+    from: here, to: emptyPoint(), aspects: ['steps', 'kerb'], locationNote: '', notes: '', verification: 'verified', estimateBasis: '', ...over,
   });
 
   it('builds a checked stretch', () => {
@@ -122,6 +124,7 @@ describe('buildCheck', () => {
       from: { lat: 25.3112, lon: 55.492, accuracyM: 6 },
       to: { lat: 25.3118, lon: 55.4925 },
       aspects: ['steps', 'kerb'],
+      check: { status: 'verified' },
       recorded: { date: '2026-12-11', auditor: 'MA' },
       notes: 'all fine',
       provenance: 'audit',
@@ -130,6 +133,24 @@ describe('buildCheck', () => {
 
   it('needs a start point and at least one aspect', () => {
     expect(fieldsOf(buildCheck(check({ from: emptyPoint(), aspects: [] }), ctx))).toEqual(['from-lat', 'aspects']);
+  });
+
+  it('a desk-audit check is estimated, with its basis', () => {
+    const r = buildCheck(check({ verification: 'estimated', estimateBasis: 'desk_audit' }), ctx);
+    expect(r.ok && r.value.check).toEqual({ status: 'estimated', basis: 'desk_audit' });
+  });
+});
+
+describe('verified or estimated has no default', () => {
+  it('a new form must say which, for barriers and for checks', () => {
+    expect(emptyBarrierForm().verification).toBe('');
+    expect(fieldsOf(buildBarrier({ ...emptyBarrierForm(), type: 'kerb_not_dropped', from: here }, ctx))).toEqual(['verification-verified']);
+    expect(fieldsOf(buildCheck({ ...emptyCheckForm(), from: here, aspects: ['steps'] }, ctx))).toEqual(['verification-verified']);
+  });
+
+  it('a desk-audit barrier is estimated with basis desk_audit', () => {
+    const r = buildBarrier(form({ type: 'kerb_not_dropped', from: here, verification: 'estimated', estimateBasis: 'desk_audit' }), ctx);
+    expect(r.ok && r.value.verification).toEqual({ status: 'estimated', basis: 'desk_audit' });
   });
 });
 
@@ -150,7 +171,7 @@ describe('the audit file on the device', () => {
       ['SK-020', ''],
       ['MA-001', 'edited'],
     ]);
-    const c = buildCheck({ from: here, to: emptyPoint(), aspects: ['steps'], locationNote: '', notes: '' }, { ...ctx, id: 'MA-010' });
+    const c = buildCheck({ ...emptyCheckForm(), from: here, aspects: ['steps'], verification: 'verified' }, { ...ctx, id: 'MA-010' });
     if (!c.ok) throw new Error('setup');
     f = addCheck(f, c.value);
     f = removeRecord(f, 'MA-009');

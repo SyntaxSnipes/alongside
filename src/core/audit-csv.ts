@@ -6,6 +6,7 @@ import {
   BarrierObservation,
   BarrierType,
   CheckObservation,
+  EstimateBasis,
   IsoDate,
   formatZodError,
   type BBox,
@@ -35,7 +36,7 @@ export const AUDIT_CSV_COLUMNS = [
   'length_m',
   'aspects', // checked rows: "all" or a ;-separated list of aspects
   'verification', // verified | estimated
-  'estimate_basis', // imagery | memory | osm_tags | other (estimated rows only)
+  'estimate_basis', // desk_audit | imagery | memory | osm_tags | other (estimated rows only)
   'photo_file',
   'edge_id', // filled by the app on export; leave blank on paper
   'notes',
@@ -74,7 +75,7 @@ export interface ParsedAudit {
 }
 
 const MEASURE_COLUMNS: readonly MeasureField[] = ['gradient_pct', 'clear_width_cm', 'height_cm', 'step_count', 'length_m'];
-const ESTIMATE_BASES = ['imagery', 'memory', 'osm_tags', 'other'] as const;
+const ESTIMATE_BASES = EstimateBasis.options;
 
 /**
  * Closest option to a mistyped value: a unique substring match first (ties broken by a unique
@@ -234,6 +235,15 @@ export function parseAuditCsv(text: string, opts: ParseAuditOptions): ParsedAudi
       err(`verification "${get('verification')}" must be verified or estimated`, 'verification');
     }
 
+    // Both row types: an estimate says what it rests on; a verified row needs no basis.
+    let estimateBasis: EstimateBasis | undefined;
+    if (verification === 'verified' && basis !== '') warn('estimate_basis is only used for estimated rows; ignored', 'estimate_basis');
+    if (verification === 'estimated') {
+      const b = EstimateBasis.safeParse(basis.replace(/[\s-]+/g, '_'));
+      if (b.success) estimateBasis = b.data;
+      else err(`estimated rows need estimate_basis: ${ESTIMATE_BASES.join(', ')}`, 'estimate_basis');
+    }
+
     const fromPoint = from && { ...from, ...(accuracy !== undefined && { accuracyM: accuracy }) };
     const recorded = { date, auditor };
 
@@ -278,16 +288,8 @@ export function parseAuditCsv(text: string, opts: ParseAuditOptions): ParsedAudi
       else if (!from) warn('no coordinates: this barrier stays unplaced until someone places it on the map', 'lat');
 
       let verif: BarrierObservation['verification'] | undefined;
-      if (verification === 'verified') {
-        verif = { status: 'verified', date, auditor };
-        if (basis !== '') warn('estimate_basis is only used for estimated rows; ignored', 'estimate_basis');
-      } else if (verification === 'estimated') {
-        if ((ESTIMATE_BASES as readonly string[]).includes(basis)) {
-          verif = { status: 'estimated', basis: basis as (typeof ESTIMATE_BASES)[number] };
-        } else {
-          err(`estimated rows need estimate_basis: ${ESTIMATE_BASES.join(', ')}`, 'estimate_basis');
-        }
-      }
+      if (verification === 'verified') verif = { status: 'verified', date, auditor };
+      else if (verification === 'estimated' && estimateBasis) verif = { status: 'estimated', basis: estimateBasis };
 
       if (!rowIssues.some((x) => x.severity === 'error') && typeResult.success && verif) {
         const obs = BarrierObservation.safeParse({
@@ -312,7 +314,6 @@ export function parseAuditCsv(text: string, opts: ParseAuditOptions): ParsedAudi
       }
     } else if (recordType === 'checked') {
       if (get('barrier_type') !== '') err('checked rows have no barrier_type; record the barrier on its own row', 'barrier_type');
-      if (verification === 'estimated') err('checked rows record a stretch you walked, so they are always verified', 'verification');
       if (!fromPoint) err('checked rows need start coordinates (lat, lon)', 'lat');
       if (!to) warn('no end point (to_lat, to_lon): treated as a check of the nearest path only', 'to_lat');
       for (const c of MEASURE_COLUMNS) if (get(c) !== '') warn(`${c} is ignored on checked rows`, c);
@@ -340,6 +341,7 @@ export function parseAuditCsv(text: string, opts: ParseAuditOptions): ParsedAudi
           from: fromPoint,
           ...(to && { to }),
           aspects,
+          check: verification === 'estimated' && estimateBasis ? { status: 'estimated', basis: estimateBasis } : { status: 'verified' },
           recorded,
           ...(locationNote && { locationNote }),
           ...(notes && { notes }),
@@ -410,7 +412,8 @@ export function auditToCsv(file: AuditFile): string {
         to_lon: fmt(c.to?.lon),
         location_note: c.locationNote ?? '',
         aspects: all ? 'all' : c.aspects.join(';'),
-        verification: 'verified',
+        verification: c.check.status,
+        estimate_basis: c.check.status === 'estimated' ? c.check.basis : '',
         edge_id: c.edgeIdHint ?? '',
         notes: c.notes ?? '',
       }),

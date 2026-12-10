@@ -7,6 +7,7 @@ import {
   type AuditFile,
   type BBox,
   type BarrierType,
+  type EstimateBasis,
   type Measured,
 } from './schema';
 import { PACK_SCHEMA_VERSION } from './version';
@@ -32,10 +33,21 @@ export interface BarrierForm {
   locationNote: string;
   measures: Record<MeasureField, string>;
   notes: string;
-  verification: 'verified' | 'estimated';
-  estimateBasis: 'imagery' | 'memory' | 'other' | '';
+  verification: VerificationChoice;
+  estimateBasis: FormBasis | '';
   photoRef?: string;
 }
+
+/** No default: the auditor must say whether they saw it on site or are estimating (a desk audit is always estimated). */
+export type VerificationChoice = 'verified' | 'estimated' | '';
+/** Bases offered in the app (osm_tags is only ever set by the import). */
+export type FormBasis = Exclude<EstimateBasis, 'osm_tags'>;
+export const FORM_BASES: readonly { id: FormBasis; label: string }[] = [
+  { id: 'desk_audit', label: 'Desk audit (street-level or aerial imagery, and memory)' },
+  { id: 'imagery', label: 'Imagery only' },
+  { id: 'memory', label: 'Memory only' },
+  { id: 'other', label: 'Other (say what in the notes)' },
+];
 
 export const emptyBarrierForm = (): BarrierForm => ({
   type: '',
@@ -44,7 +56,7 @@ export const emptyBarrierForm = (): BarrierForm => ({
   locationNote: '',
   measures: { gradient_pct: '', clear_width_cm: '', height_cm: '', step_count: '', length_m: '' },
   notes: '',
-  verification: 'verified',
+  verification: '',
   estimateBasis: '',
 });
 
@@ -54,6 +66,26 @@ export interface CheckForm {
   aspects: Aspect[];
   locationNote: string;
   notes: string;
+  verification: VerificationChoice;
+  estimateBasis: FormBasis | '';
+}
+
+export const emptyCheckForm = (): CheckForm => ({
+  from: emptyPoint(),
+  to: emptyPoint(),
+  aspects: [],
+  locationNote: '',
+  notes: '',
+  verification: '',
+  estimateBasis: '',
+});
+
+function readVerification(form: { verification: VerificationChoice; estimateBasis: FormBasis | '' }, errors: FieldError[]): void {
+  if (form.verification === '') {
+    errors.push({ field: 'verification-verified', message: 'Say whether you checked this on site today (verified) or are estimating it.' });
+  } else if (form.verification === 'estimated' && form.estimateBasis === '') {
+    errors.push({ field: 'estimate-basis', message: 'Say what the estimate is based on.' });
+  }
 }
 
 export interface EntryContext {
@@ -163,9 +195,7 @@ export function buildBarrier(form: BarrierForm, ctx: EntryContext): EntryResult<
   if (to && fromBlank) errors.push({ field: 'from-lat', message: 'A stretch needs its start point as well as its end.' });
   const measured = readMeasures(form, info.record, errors);
   if (info.notesRequired && form.notes.trim() === '') errors.push({ field: 'notes', message: `"${info.label}" needs notes saying what it is.` });
-  if (form.verification === 'estimated' && form.estimateBasis === '') {
-    errors.push({ field: 'estimate-basis', message: 'Say what the estimate is based on.' });
-  }
+  readVerification(form, errors);
   if (errors.length > 0) return { ok: false, errors, warnings };
 
   const method = form.from.method;
@@ -184,7 +214,7 @@ export function buildBarrier(form: BarrierForm, ctx: EntryContext): EntryResult<
     verification:
       form.verification === 'verified'
         ? { status: 'verified', date: ctx.date, auditor: ctx.auditor }
-        : { status: 'estimated', basis: form.estimateBasis },
+        : { status: 'estimated', basis: form.estimateBasis as FormBasis },
     provenance: ctx.provenance,
     ...(form.photoRef !== undefined && { photoRef: form.photoRef }),
   });
@@ -192,7 +222,7 @@ export function buildBarrier(form: BarrierForm, ctx: EntryContext): EntryResult<
   return { ok: true, value: parsed.data, warnings };
 }
 
-/** Form → CheckObservation ("checked, no barrier"). Always verified: you walked it. */
+/** Form → CheckObservation ("checked, no barrier"): verified if walked today, estimated from the desk. */
 export function buildCheck(form: CheckForm, ctx: EntryContext): EntryResult<CheckObservation> {
   const errors: FieldError[] = [];
   const warnings: string[] = [];
@@ -202,12 +232,14 @@ export function buildCheck(form: CheckForm, ctx: EntryContext): EntryResult<Chec
     errors.push({ field: 'from-lat', message: 'A checked stretch needs its start point.' });
   }
   if (form.aspects.length === 0) errors.push({ field: 'aspects', message: 'Tick at least one thing you checked.' });
+  readVerification(form, errors);
   if (errors.length > 0) return { ok: false, errors, warnings };
   const parsed = CheckObservation.safeParse({
     id: ctx.id,
     from,
     ...(to && { to: { lat: to.lat, lon: to.lon } }),
     aspects: form.aspects,
+    check: form.verification === 'estimated' ? { status: 'estimated', basis: form.estimateBasis } : { status: 'verified' },
     recorded: { date: ctx.date, auditor: ctx.auditor },
     ...(form.locationNote.trim() !== '' && { locationNote: form.locationNote.trim() }),
     ...(form.notes.trim() !== '' && { notes: form.notes.trim() }),

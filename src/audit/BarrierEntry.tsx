@@ -5,6 +5,7 @@ import type { BarrierObservation, BarrierType } from '../core/schema';
 import type { PackState } from '../app/sites';
 import { ErrorSummary, FieldMessage, errorOf } from './ErrorSummary';
 import { LocationFields } from './LocationFields';
+import { VerificationFields } from './VerificationFields';
 
 const MEASURE_LABELS: Record<MeasureField, { label: string; hint: string }> = {
   gradient_pct: { label: 'Gradient (%)', hint: 'spirit level: the gap in cm under a 1 m level is the gradient in %' },
@@ -150,47 +151,7 @@ export function BarrierEntry({ ctx, id, siteId, graph, maxSnapM, onSave, onCance
         <FieldMessage id="notes-error" message={err('notes')} />
       </div>
 
-      <fieldset>
-        <legend>How do you know?</legend>
-        <div className="choice">
-          <input
-            type="radio"
-            id="verification-verified"
-            name="verification"
-            checked={form.verification === 'verified'}
-            onChange={() => set({ verification: 'verified', estimateBasis: '' })}
-          />
-          <label htmlFor="verification-verified">I saw it on site today (verified)</label>
-        </div>
-        <div className="choice">
-          <input
-            type="radio"
-            id="verification-estimated"
-            name="verification"
-            checked={form.verification === 'estimated'}
-            onChange={() => set({ verification: 'estimated' })}
-          />
-          <label htmlFor="verification-estimated">Estimated, not checked on site today</label>
-        </div>
-        {form.verification === 'estimated' && (
-          <div className="field">
-            <label htmlFor="estimate-basis">Based on</label>
-            <select
-              id="estimate-basis"
-              value={form.estimateBasis}
-              aria-invalid={err('estimate-basis') ? true : undefined}
-              aria-describedby={described('estimate-basis')}
-              onChange={(e) => set({ estimateBasis: e.target.value as BarrierForm['estimateBasis'] })}
-            >
-              <option value="">Choose…</option>
-              <option value="memory">A teammate's memory</option>
-              <option value="imagery">Photos or imagery</option>
-              <option value="other">Other (say in notes)</option>
-            </select>
-            <FieldMessage id="estimate-basis-error" message={err('estimate-basis')} />
-          </div>
-        )}
-      </fieldset>
+      <VerificationFields value={form} onChange={set} errors={errors} verifiedLabel="I saw it on site today" />
 
       <div className="field">
         <label htmlFor="photo">

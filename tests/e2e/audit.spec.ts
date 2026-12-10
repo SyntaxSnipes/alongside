@@ -28,6 +28,7 @@ test('records a barrier with typed coordinates; it survives a reload', async ({ 
   await page.getByLabel('Longitude').fill('55.4920');
   await expect(page.getByText(/Nearest mapped path: \d+ m away|more than 25 m from any mapped path/)).toBeVisible();
   await page.getByLabel(/^Height \(cm\)/).fill('14');
+  await page.getByLabel('I saw it on site today (verified)').check();
   await page.getByRole('button', { name: 'Save barrier' }).click();
 
   await expect(page.getByRole('status').filter({ hasText: 'Saved MA-001 on this phone.' })).toBeFocused();
@@ -48,6 +49,7 @@ test('uses the phone location', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Use my location' }).click();
   await expect(page.getByText('Location added, accurate to about 7 m.')).toBeVisible();
   await expect(page.getByLabel('Latitude')).toHaveValue('25.311200');
+  await page.getByLabel('I saw it on site today (verified)').check();
   await page.getByRole('button', { name: 'Save barrier' }).click();
   await expect(page.getByText('25.31120, 55.49200 (±7 m)')).toBeVisible();
 });
@@ -60,7 +62,8 @@ test('shows every problem, focuses the summary, and each link focuses its field'
   await page.getByRole('button', { name: 'Save barrier' }).click();
   const summary = page.getByRole('alert');
   await expect(summary).toBeFocused();
-  await expect(summary).toContainText('Not saved: there are 3 problems'); // bad latitude, missing longitude, no notes
+  // bad latitude, missing longitude, no notes, and no verified/estimated choice (there is no default)
+  await expect(summary).toContainText('Not saved: there are 4 problems');
   await summary.getByRole('link', { name: /needs notes/ }).click();
   await expect(page.getByLabel(/^Notes/)).toBeFocused();
   await expect(page.getByLabel(/^Notes/)).toHaveAttribute('aria-invalid', 'true');
@@ -82,6 +85,9 @@ test('records a checked stretch, deletes with confirmation, and exports and re-i
   await page.getByRole('group', { name: 'Start of the stretch' }).getByLabel('Latitude').fill('25.3112');
   await page.getByRole('group', { name: 'Start of the stretch' }).getByLabel('Longitude').fill('55.4920');
   await page.getByLabel('Head-height hazards').uncheck();
+  // A desk audit: estimated, never verified.
+  await page.getByLabel(/^Estimated, not checked on site today/).check();
+  await page.getByLabel('Based on').selectOption('desk_audit');
   await page.getByRole('button', { name: 'Save checked stretch' }).click();
   await expect(page.getByText('MA-001 · Checked, no barrier')).toBeVisible();
 
@@ -90,6 +96,7 @@ test('records a checked stretch, deletes with confirmation, and exports and re-i
   const csv = await readFile((await download.path())!, 'utf8');
   expect(csv.split(/\r?\n/)[0]).toMatch(/^record_id,record_type,date,auditor,lat,lon/);
   expect(csv).toContain('MA-001,checked');
+  expect(csv).toMatch(/MA-001,checked,.*,estimated,desk_audit,/);
 
   await page.getByRole('button', { name: 'Delete MA-001' }).click();
   await expect(page.getByRole('button', { name: 'Keep it' })).toBeFocused();

@@ -16,8 +16,8 @@ const node = (id: string, attrs: Record<string, unknown> = {}, kind = 'junction'
   GraphNode.parse({ id, lat: 0, lon: 0, x: 0, y: 0, kind, attrs });
 const edge = (attrs: Record<string, unknown> = {}, kind = 'footway') =>
   GraphEdge.parse({ id: 'e', from: 'A', to: 'B', lengthM: 10, geometry: [[0, 0], [0.0001, 0]], kind, attrs });
-const check = (aspects: Aspect[]): SegmentCheck => ({
-  id: 'c', edgeId: 'e', aspects, date: '2026-12-11', auditor: 'MA', provenance: 'audit',
+const check = (aspects: Aspect[], status: SegmentCheck['status'] = 'verified'): SegmentCheck => ({
+  id: 'c', edgeId: 'e', aspects, status, date: '2026-12-11', auditor: 'MA', provenance: 'audit',
 });
 const barrier = (type: Barrier['type'], at: Barrier['at'], verification: Barrier['verification']): Barrier => ({
   id: 'b', type, notes: 'n', at,
@@ -111,5 +111,15 @@ describe('edgeConfidence: one-sentence rule', () => {
     const at = { kind: 'edge_point', edgeId: 'e', t: 0.5 } as const;
     expect(label({ barriers: [barrier('broken_paving', at, { status: 'estimated', basis: 'memory' })] })?.wheelchair).toBe('estimated');
     expect(label({ barriers: [barrier('broken_paving', at, { status: 'unknown' })] })?.wheelchair).toBe('unknown');
+  });
+});
+
+describe('a desk-audit check (estimated) never makes a path verified', () => {
+  it('checked for everything from the desk: estimated for both groups', () => {
+    const c = { ...check([...Aspect.options], 'estimated'), basis: 'desk_audit' as const };
+    expect(edgeConfidence({ nodes: [node('A'), node('B')], edges: [edge()], barriers: [], checks: [c], config }).get('e')).toEqual({
+      wheelchair: 'estimated',
+      blv: 'estimated',
+    });
   });
 });

@@ -19,6 +19,7 @@ const obs = (id: string, from = BASE, type: BarrierObservation['type'] = 'kerb_n
 });
 const chk = (id: string): CheckObservation => ({
   id,
+  check: { status: 'verified' },
   from: BASE,
   aspects: ['kerb'],
   recorded: { date: '2026-12-11', auditor: id.slice(0, 2) },

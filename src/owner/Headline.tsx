@@ -76,7 +76,8 @@ export function Headline({ d }: { d: Dashboard }) {
               {pct(all.byProfile.wheelchair.share.verified)} wheelchair, {pct(all.byProfile.blv.share.verified)} blind / low vision
             </strong>
             <span>
-              of route length. Campus paths walked: {pct(d.coverage.walked.shareByLength)}
+              of route length. Campus paths walked: {pct(d.coverage.walked.shareByLength)}; checked from the desk (estimated):{' '}
+              {pct(d.coverage.checkedFromDesk.shareByLength)}
             </span>
           </dd>
         </div>

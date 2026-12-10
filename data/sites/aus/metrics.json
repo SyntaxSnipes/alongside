@@ -2,7 +2,7 @@
  "simulated": false,
  "site": "aus",
  "areaName": "American University of Sharjah",
- "packBuiltAt": "2026-12-10T16:48:00.877Z",
+ "packBuiltAt": "2026-12-10T17:13:25.069Z",
  "auditDates": [],
  "osm": {
   "extractTimestamp": "2026-12-10T13:56:51Z",
@@ -147,6 +147,12 @@
   "edges": 2507,
   "lengthM": 80532.43500000001,
   "walked": {
+   "edges": 0,
+   "lengthM": 0,
+   "shareByCount": 0,
+   "shareByLength": 0
+  },
+  "checkedFromDesk": {
    "edges": 0,
    "lengthM": 0,
    "shareByCount": 0,

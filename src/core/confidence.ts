@@ -82,7 +82,8 @@ export function edgeConfidence(input: ConfidenceInput): Map<string, EdgeConfiden
     if (!s) m.set(edgeId, (s = new Set()));
     for (const a of aspects) s.add(a);
   };
-  for (const c of input.checks) add(verified, c.edgeId, c.aspects);
+  // A check from the desk (imagery, memory) is evidence, but never makes a path verified.
+  for (const c of input.checks) add(c.status === 'estimated' ? estimated : verified, c.edgeId, c.aspects);
   for (const b of input.barriers) {
     const aspects = barrierTypeInfo(b.type).aspects;
     const target = b.verification.status === 'verified' ? verified : b.verification.status === 'estimated' ? estimated : undefined;

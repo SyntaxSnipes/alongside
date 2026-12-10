@@ -233,3 +233,25 @@ table.trips thead th {
     content: ' (' attr(href) ')';
   }
 }
+
+/* Places: location flags carry their meaning in words; the border style is a second cue. */
+ul.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+ul.plain li + li {
+  margin-top: 0.35rem;
+}
+.badge-confirm {
+  margin-left: 0;
+  border-style: dashed;
+}
+.badge-guess {
+  margin-left: 0;
+  border-width: 3px;
+}
+.flag-guess {
+  font-weight: 700;
+  color: var(--ink);
+}

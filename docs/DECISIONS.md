@@ -534,3 +534,29 @@ estimated).
 - Rejected: letting a user report change the person's figures or the shared pack directly. An unchecked report from
   one person should not move a headline number.
 
+## 2026-12-10: AUS places and trips from the team's researched file (Prompt B)
+
+- **The team's file `docs/aus-places-trips.json` replaces my OSM-candidate draft** (approved diff). Names, ids and
+  trip sets are the team's; my draft's unnamed buildings and the two unnamed gates are left out (the team chose to
+  skip them). Where they conflicted, the team's file won: OSM node 2150172382 is the Sports Complex entrance, not an
+  ESB door.
+- **ESB gets three entrances** (Entrance Lobby 02, Entrance Lobby 01, EXIT-02), from the note in the team's file, at
+  the team's request.
+- **"Reported" step-free entrances count as unknown in every figure** (approved: changes what the numbers mean).
+  `places.json` now records `stepFreeEntrance` (unknown / reported / verified / not_step_free) instead of a yes/no/null
+  flag, and build-pack derives the figures' flag from it, so the two cannot disagree. Rejected: counting the
+  university's claim as step-free, which would make residence trips look better than anything checked.
+- **The 25 m entrance limit is measured to the nearest path** (as the team's Prompt B asks), not to the nearest
+  junction. The place is then joined at the nearest junction, because routes run between junctions; build-pack prints
+  both distances. Rejected: refusing entrances more than 25 m from a junction, which would drop the men's halls (24.6
+  m from a road, 37.6 m from a junction) instead of flagging it.
+- **Location info is kept per place** (`aka`, `coordConfidence`, `source`, `note`). Assigned or estimated locations
+  are shown as "Location to confirm" in /owner (trip rows and a new Places table) and on the route page; the ±100 m
+  guess is shown as "Location is a guess".
+- **"No step-free route found"** labels trips not passable for wheelchair users in the headline (unknown paths
+  passable), the same rule as the headline count. Not stored in the data: computed, so it updates with the audit.
+- **Three new place categories:** services, sports, prayer. The team's "academic" maps to classroom and "residence"
+  to dorm. Trip labels from the file are not stored: the app builds them from place names.
+- **Trip set ids** were not in the file: `residence-to-class`, `gate-bus-to-buildings`, `daily-services`.
+- **AUS is now the default site** for the dashboard and ButterflyNAV. The end-to-end tests for the sample choose it
+  explicitly.

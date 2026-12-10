@@ -18,6 +18,9 @@ const CATEGORY: Record<string, string> = {
   gate: 'gate',
   bus_stop: 'bus stop',
   parking: 'parking',
+  services: 'services',
+  sports: 'sport',
+  prayer: 'prayer',
   other: 'other',
 };
 

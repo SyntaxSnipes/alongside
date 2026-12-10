@@ -26,6 +26,8 @@ const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 const aed = (x: number) => `${Math.round(x).toLocaleString('en-US')} AED`;
 const range = (r: Range<number>) => `${r.optimistic} (pessimistic ${r.pessimistic})`;
 const pad = (s: string | number, n: number) => String(s).padEnd(n);
+/** Width of the trip-set name column: the longest name plus two spaces (at least 34). */
+let nameW = 34;
 const padL = (s: string | number, n: number) => String(s).padStart(n);
 
 function main(): void {
@@ -41,6 +43,7 @@ function main(): void {
   const pack = parsed.data;
 
   const ctx = buildMetricsContext({ ...pack, config: pack.profiles, bbox: pack.meta.bbox });
+  nameW = Math.max(34, ...pack.tripSets.map((s) => s.name.length + 2));
   const simulated = ctx.containsSimulatedData || pack.meta.osm === null;
   const type = new Map(pack.barriers.map((b) => [b.id, b.type]));
   if (simulated) console.log('\n*** SIMULATED: these figures use invented data and describe no real place. ***');
@@ -63,12 +66,12 @@ function main(): void {
   console.log('\n2. Trips blocked today   (unknown paths passable; in brackets: unknown paths blocked)');
   if (ctx.trips.length === 0) console.log('   No trips: add data/sites/<site>/places.json and rebuild the pack.');
   else {
-    console.log(`   ${pad('Trips', 34)}${padL('n', 4)}  ${pad('Wheelchair', 12)}${pad('Blind/LV', 12)}${pad('Either', 12)}Both`);
+    console.log(`   ${pad('Trips', nameW)}${padL('n', 4)}  ${pad('Wheelchair', 12)}${pad('Blind/LV', 12)}${pad('Either', 12)}Both`);
     tb.optimistic.forEach((o, i) => {
       const p = tb.pessimistic[i]!;
       const cell = (a: number, b: number) => pad(`${a} (${b})`, 12);
       console.log(
-        `   ${pad(o.name, 34)}${padL(o.trips, 4)}  ${cell(o.byProfile.wheelchair.count, p.byProfile.wheelchair.count)}${cell(o.byProfile.blv.count, p.byProfile.blv.count)}${cell(o.anyGroup.count, p.anyGroup.count)}${o.bothGroups.count} (${p.bothGroups.count})`,
+        `   ${pad(o.name, nameW)}${padL(o.trips, 4)}  ${cell(o.byProfile.wheelchair.count, p.byProfile.wheelchair.count)}${cell(o.byProfile.blv.count, p.byProfile.blv.count)}${cell(o.anyGroup.count, p.anyGroup.count)}${o.bothGroups.count} (${p.bothGroups.count})`,
       );
     });
     const unknownEntrance = ctx.trips.filter((t) => evals.optimistic.get(t.id)!.wheelchair.entranceUnknown).map((t) => t.id);
@@ -86,13 +89,13 @@ function main(): void {
   const rc = routeCoverage(ctx);
   if (ctx.trips.length > 0) {
     console.log('\n   Along the key trip routes (share of route length, weighted by trip; routes as in the headline)');
-    console.log(`   ${pad('Trips', 34)}${pad('Wheelchair: verified / estimated / unknown', 44)}Blind/LV: verified / estimated / unknown`);
+    console.log(`   ${pad('Trips', nameW)}${pad('Wheelchair: verified / estimated / unknown', 44)}Blind/LV: verified / estimated / unknown`);
     for (const s of rc.sets) {
       const cell = (p: 'wheelchair' | 'blv') => {
         const b = s.byProfile[p];
         return b.lengthM > 0 ? `${pct(b.share.verified)} / ${pct(b.share.estimated)} / ${pct(b.share.unknown)}` : 'no routes';
       };
-      console.log(`   ${pad(s.name, 34)}${pad(cell('wheelchair'), 44)}${cell('blv')}`);
+      console.log(`   ${pad(s.name, nameW)}${pad(cell('wheelchair'), 44)}${cell('blv')}`);
     }
     const none = [...new Set([...rc.sets[0]!.byProfile.wheelchair.noRoute, ...rc.sets[0]!.byProfile.blv.noRoute])];
     if (none.length) console.log(`   No route at all (not counted): ${none.join(', ')}`);

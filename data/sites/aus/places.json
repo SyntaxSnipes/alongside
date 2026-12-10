@@ -1,0 +1,607 @@
+{
+  "kind": "butterflynav-places",
+  "siteId": "aus",
+  "compiledFrom": {
+    "file": "docs/aus-places-trips.json",
+    "compiled": "2026-12-10",
+    "dataLicence": "Coordinates derived from OpenStreetMap (ODbL, (c) OpenStreetMap contributors); building names from aus.edu"
+  },
+  "places": [
+    {
+      "id": "main-building",
+      "name": "Main Building",
+      "aka": [
+        "MB"
+      ],
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.3097,
+          "lon": 55.4911,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "approx_30m",
+      "source": "Position from OSM map render calibrated on OSM nodes https://www.openstreetmap.org/node/7242030048 and https://www.openstreetmap.org/node/7242030046; layout from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
+      "note": "Front (plaza-facing, southwest) entrance estimated. Bank and post office are inside (OSM nodes). Confirm the door on site.",
+      "provenance": "osm"
+    },
+    {
+      "id": "library",
+      "name": "AUS Library",
+      "category": "library",
+      "entrances": [
+        {
+          "lat": 25.31148,
+          "lon": 55.49228,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node",
+      "source": "https://www.openstreetmap.org/node/11745042340 (entrance=main) next to https://www.openstreetmap.org/node/7242030048 (amenity=library, name 'AUS Library'); https://www.aus.edu/sites/default/files/Academic%20Resources_0/Academic%20Resources/new_faculty_welcome_kit.pdf says the library is behind the Main Building facing the back gate",
+      "note": "entrance=main node sits on the northeast (back gate) side. Confirm it is the library door, not a Main Building door.",
+      "provenance": "osm"
+    },
+    {
+      "id": "esb",
+      "name": "Engineering and Science Building (ESB)",
+      "aka": [
+        "ESB"
+      ],
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.31182,
+          "lon": 55.49011,
+          "stepFreeEntrance": "unknown",
+          "name": "Entrance Lobby 02"
+        },
+        {
+          "lat": 25.312642,
+          "lon": 55.490715,
+          "name": "Entrance Lobby 01",
+          "stepFreeEntrance": "unknown"
+        },
+        {
+          "lat": 25.312502,
+          "lon": 55.489962,
+          "name": "EXIT-02 (sliding door, OSM node 8139202154)",
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_indoor",
+      "source": "https://www.openstreetmap.org/way/867826047 (building outline, misspelled 'Engeineering' in OSM) and indoor room https://www.openstreetmap.org/way/874285766 'ENTRANCE LOBBY 02'",
+      "note": "Coordinate is the inside of Entrance Lobby 02; the outside door is within ~10 m. Other doors: Entrance Lobby 01 (25.312642,55.490715), EXIT-02 sliding door node 8139202154 (25.312502,55.489962). Building has accessible toilets and a service lift mapped indoors (OSM); no passenger lift is mapped.",
+      "provenance": "osm"
+    },
+    {
+      "id": "student-center",
+      "name": "Student Center",
+      "category": "services",
+      "entrances": [
+        {
+          "lat": 25.30978,
+          "lon": 55.49035,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Plaza-side entrance node https://www.openstreetmap.org/node/11744789532; building identified by OSM pharmacy https://www.openstreetmap.org/node/7242694072 and restaurant https://www.openstreetmap.org/node/7242030039 nodes inside it (https://www.aus.edu/sites/default/files/Academic%20Resources_0/Academic%20Resources/new_faculty_welcome_kit.pdf: pharmacy and food outlets are in the Student Center); position on plaza from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
+      "note": "Entrance node is untagged with a name: assigned to the Student Center by position (first building on the northwest side of the plaza). Confirm.",
+      "provenance": "osm"
+    },
+    {
+      "id": "caad",
+      "name": "College of Architecture, Art and Design (CAAD) Building",
+      "aka": [
+        "CAAD"
+      ],
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.30932,
+          "lon": 55.49002,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/11744789531; order of buildings along the plaza from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) (light-blue CAAD between Student Center and LAN)",
+      "note": "Assignment by plaza order; confirm on site.",
+      "provenance": "osm"
+    },
+    {
+      "id": "lan",
+      "name": "Language Building (LAN)",
+      "aka": [
+        "LAN"
+      ],
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.30888,
+          "lon": 55.48969,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/11744789526; plaza order from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
+      "note": "Assignment by plaza order; confirm.",
+      "provenance": "osm"
+    },
+    {
+      "id": "health-center",
+      "name": "University Health Center (LAN lower floor)",
+      "category": "clinic",
+      "entrances": [
+        {
+          "lat": 25.30888,
+          "lon": 55.48969,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "https://www.aus.edu/sites/default/files/Academic%20Resources_0/Academic%20Resources/new_faculty_welcome_kit.pdf: 'University Health Center' is on the lower floor of the LAN building; coordinate = LAN entrance https://www.openstreetmap.org/node/11744789526",
+      "note": "Shares the LAN entrance. Lower floor: check whether there is a lift or ramp to it; that is a key audit item.",
+      "provenance": "osm"
+    },
+    {
+      "id": "as-east-1",
+      "name": "Arts and Sciences building, plaza east row 1 (name to confirm)",
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.30921,
+          "lon": 55.49128,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/11744789501; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows Arts and Sciences buildings (Arts, Chemistry, Physics, HSB) on the southeast side of the plaza",
+      "note": "One of Arts / Chemistry / Physics / HSB. Replace the name after checking the sign on the building.",
+      "provenance": "osm"
+    },
+    {
+      "id": "as-east-2",
+      "name": "Arts and Sciences building, plaza east row 2 (name to confirm)",
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.30876,
+          "lon": 55.49095,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/11744789507; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
+      "note": "As above.",
+      "provenance": "osm"
+    },
+    {
+      "id": "as-east-3",
+      "name": "Arts and Sciences building, plaza east row 3 (name to confirm)",
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.30831,
+          "lon": 55.49062,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/11744789513; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
+      "note": "As above; nearest to the Main Gate drop-off.",
+      "provenance": "osm"
+    },
+    {
+      "id": "sba",
+      "name": "School of Business Administration (SBA) Building",
+      "aka": [
+        "SBA"
+      ],
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.3105,
+          "lon": 55.49252,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "approx_40m",
+      "source": "https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) places SBA (teal) on the southeast side level with the Main Building/Library; position estimated from the OSM map render",
+      "note": "Low confidence: estimate only. Replace with the real door location.",
+      "provenance": "osm"
+    },
+    {
+      "id": "sports-complex",
+      "name": "AUS Sports Complex",
+      "category": "sports",
+      "entrances": [
+        {
+          "lat": 25.3124,
+          "lon": 55.48902,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/2150172382 on the east side of unnamed building https://www.openstreetmap.org/way/1262539857 (~140x106 m) west of ESB; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows the Sports Complex just west of ESB",
+      "note": "Building and entrance are unnamed in OSM; identified by position. Outdoor pitches, track and stadium are further southwest (OSM way 1263691480).",
+      "provenance": "osm"
+    },
+    {
+      "id": "mosque",
+      "name": "AUS Mosque",
+      "category": "prayer",
+      "entrances": [
+        {
+          "lat": 25.31089,
+          "lon": 55.49083,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "approx_20m",
+      "source": "OSM https://www.openstreetmap.org/relation/17366361 (amenity=place_of_worship, building=mosque); centroid read from the OSM render",
+      "note": "Coordinate is the building centre; snap to the nearest path and confirm the door.",
+      "provenance": "osm"
+    },
+    {
+      "id": "womens-welcome-center",
+      "name": "Women's Welcome Center (mini mart)",
+      "category": "services",
+      "entrances": [
+        {
+          "lat": 25.30845,
+          "lon": 55.49381,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/6424390029 beside 'Sharjah Cooperative Society' https://www.openstreetmap.org/node/7540505167; https://www.aus.edu/sites/default/files/Academic%20Resources_0/Academic%20Resources/new_faculty_welcome_kit.pdf: Women's Welcome Center is on the east side in front of the women's residential halls with a mini mart",
+      "note": "Women-only area.",
+      "provenance": "osm"
+    },
+    {
+      "id": "womens-hall-1",
+      "name": "Women's residential hall (AB Women or I Women, confirm)",
+      "category": "dorm",
+      "entrances": [
+        {
+          "lat": 25.30742,
+          "lon": 55.49371,
+          "stepFreeEntrance": "reported",
+          "stepFreeSource": "AUS Residential Halls page states each hall has a ramp at its entrance (university claim, not audited)"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/11726924601 at OSM 'سكن النساء' (women's housing) https://www.openstreetmap.org/way/1262165513; hall names from https://www.aus.edu/node/92056 (AUS Residential Halls page: 'each hall has a ramp at its entrance')",
+      "note": "Hall names AB Women and I Women are from AUS; which block this door belongs to is unconfirmed. AUS says I Women has a lift to the first floor.",
+      "provenance": "osm"
+    },
+    {
+      "id": "womens-hall-2",
+      "name": "Women's residential hall (AB Women or I Women, confirm)",
+      "category": "dorm",
+      "entrances": [
+        {
+          "lat": 25.30711,
+          "lon": 55.49422,
+          "stepFreeEntrance": "reported",
+          "stepFreeSource": "AUS Residential Halls page (university claim, not audited)"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/11726924600; https://www.aus.edu/node/92056 (AUS Residential Halls page: 'each hall has a ramp at its entrance')",
+      "note": "See womens-hall-1.",
+      "provenance": "osm"
+    },
+    {
+      "id": "mens-halls",
+      "name": "Men's residential halls (MN Men / PQ Men, location to confirm)",
+      "category": "dorm",
+      "entrances": [
+        {
+          "lat": 25.3136,
+          "lon": 55.4894,
+          "stepFreeEntrance": "reported",
+          "stepFreeSource": "AUS Residential Halls page (university claim, not audited)"
+        }
+      ],
+      "coordConfidence": "unverified_100m",
+      "source": "Hall names from https://www.aus.edu/node/92056 (AUS Residential Halls page: 'each hall has a ramp at its entrance'). Location guessed: cluster of five identical blocks NW of ESB, OSM https://www.openstreetmap.org/way/1261821120 and neighbours",
+      "note": "UNVERIFIED location. Aayan: confirm where MN/PQ Men are and replace this coordinate before demoing.",
+      "provenance": "osm"
+    },
+    {
+      "id": "main-gate",
+      "name": "Main Gate",
+      "category": "gate",
+      "entrances": [
+        {
+          "lat": 25.30657,
+          "lon": 55.4886,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node",
+      "source": "OSM gate https://www.openstreetmap.org/node/1602471624 (barrier=gate) on the southwest approach; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows Main Gate at the southwest end of the central axis",
+      "note": "Vehicle gate. Pedestrians from the gate likely use the drop-off area; use the Main Gate bus stop for walking trips.",
+      "provenance": "osm"
+    },
+    {
+      "id": "airport-gate",
+      "name": "Airport Gate (back gate)",
+      "category": "gate",
+      "entrances": [
+        {
+          "lat": 25.31552,
+          "lon": 55.49519,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node",
+      "source": "OSM gate https://www.openstreetmap.org/node/1602471642; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows Airport Gate at the northeast end of the axis",
+      "note": "Vehicle gate.",
+      "provenance": "osm"
+    },
+    {
+      "id": "bus-main-gate",
+      "name": "Bus stop: Main Gate drop-off",
+      "category": "bus_stop",
+      "entrances": [
+        {
+          "lat": 25.30758,
+          "lon": 55.49038,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node",
+      "source": "https://www.openstreetmap.org/node/7242732039 (highway=bus_stop, unnamed)",
+      "note": "Name is descriptive (OSM has no name). Likely campus shuttle stop near the drop-off area.",
+      "provenance": "osm"
+    },
+    {
+      "id": "bus-library",
+      "name": "Bus stop: Library / back of Main Building",
+      "category": "bus_stop",
+      "entrances": [
+        {
+          "lat": 25.31174,
+          "lon": 55.49237,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node",
+      "source": "https://www.openstreetmap.org/node/7242078069 (highway=bus_stop, unnamed)",
+      "note": "Descriptive name.",
+      "provenance": "osm"
+    },
+    {
+      "id": "bus-student-center",
+      "name": "Bus stop: Student Center west",
+      "category": "bus_stop",
+      "entrances": [
+        {
+          "lat": 25.31048,
+          "lon": 55.48879,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node",
+      "source": "https://www.openstreetmap.org/node/7242883896 (highway=bus_stop, unnamed)",
+      "note": "Descriptive name.",
+      "provenance": "osm"
+    },
+    {
+      "id": "bus-east",
+      "name": "Bus stop: East side (towards women's halls)",
+      "category": "bus_stop",
+      "entrances": [
+        {
+          "lat": 25.30823,
+          "lon": 55.49253,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node",
+      "source": "https://www.openstreetmap.org/node/7242883897 (highway=bus_stop, unnamed)",
+      "note": "Descriptive name.",
+      "provenance": "osm"
+    }
+  ],
+  "trips": [
+    {
+      "id": "womens-hall-1__esb",
+      "from": "womens-hall-1",
+      "to": "esb",
+      "weight": 1
+    },
+    {
+      "id": "womens-hall-1__main-building",
+      "from": "womens-hall-1",
+      "to": "main-building",
+      "weight": 1
+    },
+    {
+      "id": "womens-hall-2__sba",
+      "from": "womens-hall-2",
+      "to": "sba",
+      "weight": 1
+    },
+    {
+      "id": "womens-hall-2__caad",
+      "from": "womens-hall-2",
+      "to": "caad",
+      "weight": 1
+    },
+    {
+      "id": "womens-hall-1__as-east-1",
+      "from": "womens-hall-1",
+      "to": "as-east-1",
+      "weight": 1
+    },
+    {
+      "id": "mens-halls__esb",
+      "from": "mens-halls",
+      "to": "esb",
+      "weight": 1
+    },
+    {
+      "id": "mens-halls__main-building",
+      "from": "mens-halls",
+      "to": "main-building",
+      "weight": 1
+    },
+    {
+      "id": "mens-halls__lan",
+      "from": "mens-halls",
+      "to": "lan",
+      "weight": 1
+    },
+    {
+      "id": "bus-main-gate__main-building",
+      "from": "bus-main-gate",
+      "to": "main-building",
+      "weight": 1
+    },
+    {
+      "id": "bus-main-gate__caad",
+      "from": "bus-main-gate",
+      "to": "caad",
+      "weight": 1
+    },
+    {
+      "id": "bus-main-gate__as-east-3",
+      "from": "bus-main-gate",
+      "to": "as-east-3",
+      "weight": 1
+    },
+    {
+      "id": "bus-library__library",
+      "from": "bus-library",
+      "to": "library",
+      "weight": 1
+    },
+    {
+      "id": "bus-student-center__sports-complex",
+      "from": "bus-student-center",
+      "to": "sports-complex",
+      "weight": 1
+    },
+    {
+      "id": "bus-east__womens-welcome-center",
+      "from": "bus-east",
+      "to": "womens-welcome-center",
+      "weight": 1
+    },
+    {
+      "id": "main-gate__student-center",
+      "from": "main-gate",
+      "to": "student-center",
+      "weight": 1
+    },
+    {
+      "id": "airport-gate__library",
+      "from": "airport-gate",
+      "to": "library",
+      "weight": 1
+    },
+    {
+      "id": "womens-hall-1__health-center",
+      "from": "womens-hall-1",
+      "to": "health-center",
+      "weight": 1
+    },
+    {
+      "id": "mens-halls__health-center",
+      "from": "mens-halls",
+      "to": "health-center",
+      "weight": 1
+    },
+    {
+      "id": "womens-hall-2__library",
+      "from": "womens-hall-2",
+      "to": "library",
+      "weight": 1
+    },
+    {
+      "id": "mens-halls__library",
+      "from": "mens-halls",
+      "to": "library",
+      "weight": 1
+    },
+    {
+      "id": "womens-hall-1__student-center",
+      "from": "womens-hall-1",
+      "to": "student-center",
+      "weight": 1
+    },
+    {
+      "id": "mens-halls__sports-complex",
+      "from": "mens-halls",
+      "to": "sports-complex",
+      "weight": 1
+    },
+    {
+      "id": "esb__student-center",
+      "from": "esb",
+      "to": "student-center",
+      "weight": 1
+    },
+    {
+      "id": "main-building__mosque",
+      "from": "main-building",
+      "to": "mosque",
+      "weight": 1
+    },
+    {
+      "id": "lan__library",
+      "from": "lan",
+      "to": "library",
+      "weight": 1
+    }
+  ],
+  "tripSets": [
+    {
+      "id": "residence-to-class",
+      "name": "Residence to class (morning)",
+      "tripIds": [
+        "womens-hall-1__esb",
+        "womens-hall-1__main-building",
+        "womens-hall-2__sba",
+        "womens-hall-2__caad",
+        "womens-hall-1__as-east-1",
+        "mens-halls__esb",
+        "mens-halls__main-building",
+        "mens-halls__lan"
+      ]
+    },
+    {
+      "id": "gate-bus-to-buildings",
+      "name": "Gate and bus stop to buildings",
+      "tripIds": [
+        "bus-main-gate__main-building",
+        "bus-main-gate__caad",
+        "bus-main-gate__as-east-3",
+        "bus-library__library",
+        "bus-student-center__sports-complex",
+        "bus-east__womens-welcome-center",
+        "main-gate__student-center",
+        "airport-gate__library"
+      ]
+    },
+    {
+      "id": "daily-services",
+      "name": "Daily services (library, clinic, food, prayer, sport)",
+      "tripIds": [
+        "womens-hall-1__health-center",
+        "mens-halls__health-center",
+        "womens-hall-2__library",
+        "mens-halls__library",
+        "womens-hall-1__student-center",
+        "mens-halls__sports-complex",
+        "esb__student-center",
+        "main-building__mosque",
+        "lan__library"
+      ]
+    }
+  ]
+}

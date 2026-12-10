@@ -7,6 +7,13 @@ import { PLAN_CSV_COLUMNS } from '../../src/core/dashboard';
 // The owner dashboard on the bundled simulated sample (its figures are pinned in
 // tests/core/sample-site.test.ts and tests/core/dashboard.test.ts).
 
+// AUS is the default site; these tests choose the sample, unless a test switches it.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('butterflynav:site')) localStorage.setItem('butterflynav:site', 'sample');
+  });
+});
+
 async function open(page: Page) {
   await page.goto('./#/owner');
   await expect(page.getByRole('heading', { name: 'Headline figures' })).toBeVisible();
@@ -70,7 +77,7 @@ test('exports the plan as CSV and every figure as JSON, both marked simulated', 
 test('switching to the pilot removes the banner; a pack file can be opened and a bad one is refused', async ({ page }) => {
   await open(page);
   await page.getByLabel('Site pack', { exact: true }).selectOption('aus');
-  await expect(page.getByText('This site pack has no trips yet.')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { name: 'Places' })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('note', { name: 'Simulated data warning' })).toHaveCount(0);
   await expect(page.getByText(/Path data © OpenStreetMap contributors/)).toBeVisible();
 

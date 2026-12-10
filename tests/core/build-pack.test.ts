@@ -40,8 +40,8 @@ const places = (o: Record<string, unknown> = {}) =>
     kind: 'butterflynav-places',
     siteId: 'fixture',
     places: [
-      { id: 'A', name: 'A', category: 'dorm', entrances: [{ nodeId: 'osm:n1', accessibleEntrance: true }], provenance: 'audit' },
-      { id: 'B', name: 'B', category: 'classroom', entrances: [{ lat: 0.0001, lon: 0.0021, name: 'Main', accessibleEntrance: null }], provenance: 'audit' },
+      { id: 'A', name: 'A', category: 'dorm', entrances: [{ nodeId: 'osm:n1', stepFreeEntrance: 'verified' }], provenance: 'audit' },
+      { id: 'B', name: 'B', category: 'classroom', entrances: [{ lat: 0.0001, lon: 0.0021, name: 'Main', stepFreeEntrance: 'reported', stepFreeSource: 'the university says so' }], provenance: 'audit' },
     ],
     trips: [{ id: 'A-B', from: 'A', to: 'B', weight: 1 }],
     tripSets: [{ id: 'all', name: 'All', tripIds: ['A-B'] }],
@@ -69,9 +69,16 @@ describe('buildPack', () => {
       'osm:slope_steep:osm:w110:n10-n15',
     ]);
     expect(pack?.checks).toEqual([]);
-    // B's entrance is √(0.1² + 0.1²) u ≈ 15.7 m from node 3, nearer than any other node.
-    expect(pack?.places[1]!.entrances).toEqual([{ nodeId: 'osm:n3', name: 'Main', accessibleEntrance: null }]);
-    expect(report.entranceSnaps).toEqual([{ place: 'B', distanceM: Math.round(Math.SQRT2 * 0.1 * U * 10) / 10 }]);
+    // B's entrance is 0.1 u ≈ 11.1 m from the path 3-4 (and from the steps 3-5), and
+    // √(0.1² + 0.1²) u ≈ 15.7 m from node 3, the nearest junction, where it is joined.
+    // "reported" counts as not known in the figures (accessibleEntrance null), but is kept for display.
+    expect(pack?.places[1]!.entrances).toEqual([
+      { nodeId: 'osm:n3', name: 'Main', accessibleEntrance: null, stepFreeEntrance: 'reported', stepFreeSource: 'the university says so' },
+    ]);
+    expect(pack?.places[0]!.entrances).toEqual([{ nodeId: 'osm:n1', accessibleEntrance: true, stepFreeEntrance: 'verified' }]);
+    expect(report.entranceSnaps).toEqual([
+      { place: 'B', entrance: 'Main', pathM: Math.round(0.1 * U * 10) / 10, nodeM: Math.round(Math.SQRT2 * 0.1 * U * 10) / 10 },
+    ]);
     expect(pack?.meta).toMatchObject({ siteId: 'fixture', auditDates: [], builtAt: '2026-12-11T12:00:00Z' });
   });
 
@@ -166,12 +173,33 @@ describe('buildPack', () => {
     expect(allowed.pack?.barriers.some((b) => b.provenance === 'simulated')).toBe(true);
   });
 
-  it('refuses an entrance more than 25 m from every path node', () => {
+  it('refuses an entrance more than 25 m from every path', () => {
+    // (-0.001, 0.0045): the nearest path point is node 18's end of path 4-18, √(1² + 0.5²) u ≈ 124 m away.
     const p = places();
-    p.places[1]!.entrances = [{ lat: 0.0005, lon: 0.0045, accessibleEntrance: true }];
+    p.places[1]!.entrances = [{ lat: -0.001, lon: 0.0045, stepFreeEntrance: 'verified' }];
     const { pack, report } = buildPack(input({ places: p }));
     expect(pack).toBeUndefined();
-    expect(report.errors).toEqual([expect.stringMatching(/^place "B": an entrance is \d+ m from the nearest path node/)]);
+    expect(report.errors).toEqual([`place "B": an entrance is ${Math.round(Math.hypot(1, 0.5) * U)} m from the nearest path; check its coordinates`]);
+  });
+
+  it('accepts an entrance near a path but far from any junction, and joins it at the nearest junction', () => {
+    // (0.0002, 0.0034): 0.2 u ≈ 22.2 m from path 4-18 (within 25 m), but node 4 is √(0.2² + 0.4²) u ≈ 49.7 m away.
+    const p = places();
+    p.places[1]!.entrances = [{ lat: 0.0002, lon: 0.0034, name: 'Side', stepFreeEntrance: 'unknown' }];
+    const { pack, report } = buildPack(input({ places: p }));
+    expect(report.errors).toEqual([]);
+    expect(pack?.places[1]!.entrances).toEqual([{ nodeId: 'osm:n4', name: 'Side', accessibleEntrance: null, stepFreeEntrance: 'unknown' }]);
+    expect(report.entranceSnaps).toEqual([
+      { place: 'B', entrance: 'Side', pathM: Math.round(0.2 * U * 10) / 10, nodeM: Math.round(Math.hypot(0.2, 0.4) * U * 10) / 10 },
+    ]);
+  });
+
+  it('keeps where a place location came from', () => {
+    const p = places();
+    Object.assign(p.places[1]!, { aka: ['B1'], coordConfidence: 'approx_30m', source: 'campus map', note: 'confirm the door' });
+    const { pack } = buildPack(input({ places: p }));
+    expect(pack?.places[1]).toMatchObject({ aka: ['B1'], coordConfidence: 'approx_30m', source: 'campus map', note: 'confirm the door' });
+    expect(pack?.places[0]).not.toHaveProperty('coordConfidence');
   });
 
   it('refuses a trip that names a place that does not exist', () => {

@@ -5,9 +5,11 @@ import { outcomeText, PROFILE_SHORT } from './format';
 function Cell({ row, p, when }: { row: TripRow; p: ProfileId; when: 'today' | 'withPlan' }) {
   const r = row.byProfile[p][when];
   const unlocked = when === 'withPlan' && r.optimistic.passable && !row.byProfile[p].today.optimistic.passable;
+  const noStepFree = p === 'wheelchair' && when === 'today' && row.noStepFreeRoute;
   return (
     <td>
-      {unlocked ? <strong>Unlocked: passable</strong> : outcomeText(r.optimistic)}
+      {noStepFree && <strong>No step-free route found.</strong>}
+      {unlocked ? <strong>Unlocked: passable</strong> : noStepFree ? <span className="range">{outcomeText(r.optimistic)}</span> : outcomeText(r.optimistic)}
       {r.pessimistic.outcome !== r.optimistic.outcome && <span className="range">if unknown paths are blocked: {outcomeText(r.pessimistic).toLowerCase()}</span>}
       {p === 'wheelchair' && r.optimistic.entranceUnknown && <span className="range">uses an entrance not yet checked</span>}
     </td>
@@ -51,6 +53,17 @@ export function TripTable({ d, onShow }: { d: Dashboard; onShow(tripId: string):
                 <th scope="row">
                   {t.from} to {t.to}
                   {t.weight !== 1 && <span className="range">weight {t.weight}</span>}
+                  {t.locationsToConfirm.map((l) =>
+                    l.guess ? (
+                      <span key={l.placeId} className="range flag-guess">
+                        Location is a guess: {l.name}
+                      </span>
+                    ) : (
+                      <span key={l.placeId} className="range flag-confirm">
+                        Location to confirm: {l.name}
+                      </span>
+                    ),
+                  )}
                 </th>
                 <Cell row={t} p="wheelchair" when="today" />
                 <Cell row={t} p="wheelchair" when="withPlan" />

@@ -138,7 +138,10 @@ export function samplePlaces(): PlacesFile {
     id,
     name,
     category,
-    entrances: entrances.map(([n, accessibleEntrance]) => ({ nodeId: nodeId(n), accessibleEntrance })),
+    entrances: entrances.map(([n, ok]) => ({
+      nodeId: nodeId(n),
+      stepFreeEntrance: ok === true ? 'verified' : ok === false ? 'not_step_free' : 'unknown',
+    })),
     provenance: 'simulated',
   });
   const trip = (from: string, to: string) => ({ id: `${from}-to-${to}`, from, to, weight: 1 });

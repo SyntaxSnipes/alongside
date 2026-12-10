@@ -86,6 +86,38 @@ describe('tripRoutes', () => {
   });
 });
 
+describe('places and trip flags', () => {
+  it('"no step-free route found" is exactly the headline wheelchair blocked count', () => {
+    const d = buildDashboard(ctx, { budgetAED: 0, weights: ones });
+    expect(d.trips.filter((t) => t.noStepFreeRoute)).toHaveLength(d.headline.blocked.wheelchair.optimistic);
+    for (const t of d.trips) expect(t.noStepFreeRoute).toBe(!t.byProfile.wheelchair.today.optimistic.passable);
+  });
+
+  it('flags trips whose ends still need their location confirmed, loudly for a guess', () => {
+    const places = pack.places.map((p) =>
+      p.id === 'library' ? { ...p, coordConfidence: 'approx_30m' as const } : p.id === 'dorm-a' ? { ...p, coordConfidence: 'unverified_100m' as const } : p,
+    );
+    const c = buildMetricsContext({ ...pack, places, config: pack.profiles });
+    const d = buildDashboard(c, { budgetAED: 0, weights: ones });
+    expect(d.trips.find((t) => t.tripId === 'dorm-a-to-library')!.locationsToConfirm).toEqual([
+      { placeId: 'dorm-a', name: 'Dorm A', guess: true },
+      { placeId: 'library', name: 'Library', guess: false },
+    ]);
+    expect(d.trips.find((t) => t.tripId === 'bus-to-clinic')!.locationsToConfirm).toEqual([]);
+    const dormA = d.places.find((p) => p.id === 'dorm-a')!;
+    expect(dormA).toMatchObject({ toConfirm: true, guess: true, coordConfidence: 'unverified_100m' });
+    expect(dormA.trips).toBe(pack.trips.filter((t) => t.from === 'dorm-a' || t.to === 'dorm-a').length);
+  });
+
+  it('a "reported" entrance is listed as reported, never as verified', () => {
+    const places = pack.places.map((p) =>
+      p.id === 'clinic' ? { ...p, entrances: p.entrances.map((e) => ({ ...e, stepFreeEntrance: 'reported' as const, stepFreeSource: 'the university says so' })) } : p,
+    );
+    const d = buildDashboard(buildMetricsContext({ ...pack, places, config: pack.profiles }), { budgetAED: 0, weights: ones });
+    expect(d.places.find((p) => p.id === 'clinic')!.entrances).toEqual([{ name: null, stepFree: 'reported', stepFreeSource: 'the university says so' }]);
+  });
+});
+
 describe('map geometry', () => {
   const m = mapModel(pack);
 

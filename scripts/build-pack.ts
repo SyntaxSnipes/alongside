@@ -16,6 +16,7 @@ import { AUDIT_DEFAULTS } from '../src/core/audit-config';
 import { buildPack } from '../src/core/build-pack';
 import { loadProfiles } from '../src/core/profiles';
 import { AuditFile, GraphFile, PlacesFile, formatZodError } from '../src/core/schema';
+import { locationIsGuess, locationToConfirm } from '../src/core/places';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -73,8 +74,17 @@ function main(): void {
   }
   console.log(`  Checked stretches: ${report.checksResolved} → ${report.segmentChecks} checked path segment(s)`);
   if (report.entranceSnaps.length > 0) {
-    const far = Math.max(...report.entranceSnaps.map((e) => e.distanceM));
-    console.log(`  Entrances snapped to the nearest path node: ${report.entranceSnaps.length} (furthest ${far.toFixed(1)} m)`);
+    const conf = new Map(places.places.map((p) => [p.id, p.coordConfidence]));
+    const guess = new Map(places.places.map((p) => [p.id, p]));
+    console.log(`  Entrances given as coordinates: ${report.entranceSnaps.length} (limit ${AUDIT_DEFAULTS.maxSnapM.value} m to the nearest path)`);
+    console.log(`    ${'place'.padEnd(24)} ${'entrance'.padEnd(26)} ${'to path'.padStart(8)} ${'to join'.padStart(8)}  confidence`);
+    for (const e of report.entranceSnaps) {
+      const p = guess.get(e.place)!;
+      const flag = locationIsGuess(p) ? '  GUESS: CHECK ON CAMPUS' : locationToConfirm(p) ? '  location to confirm' : '';
+      console.log(
+        `    ${e.place.padEnd(24)} ${(e.entrance ?? '').slice(0, 26).padEnd(26)} ${`${e.pathM.toFixed(1)} m`.padStart(8)} ${`${e.nodeM.toFixed(1)} m`.padStart(8)}  ${conf.get(e.place) ?? '-'}${flag}`,
+      );
+    }
   }
   for (const s of report.skipped) console.log(`  skipped ${s.reason}`);
   for (const w of report.warnings) console.log(`  warning ${w}`);

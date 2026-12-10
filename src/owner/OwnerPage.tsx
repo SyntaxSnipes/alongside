@@ -12,6 +12,7 @@ import { FixList } from './FixList';
 import { aed, shortDate } from './format';
 import { Headline } from './Headline';
 import { SiteMap } from './SiteMap';
+import { PlaceTable } from './PlaceTable';
 import { TripTable } from './TripTable';
 
 /** The default budget: an example amount, changed with the slider (docs/DECISIONS.md). */
@@ -124,6 +125,7 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
       )}
       <FixList d={d} barriers={pack.barriers} />
       <TripTable d={d} onShow={showTrip} />
+      <PlaceTable d={d} />
       <section aria-labelledby="export-h" className="no-print">
         <h2 id="export-h">Export and print</h2>
         <div className="actions">
@@ -145,6 +147,12 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
           <li>Costs marked "placeholder" and every threshold are unsourced starting values, not real prices or standards.</li>
           <li>Barrier effects for each group are the team's judgement and have not been reviewed by disabled people.</li>
           <li>A path is "verified" only where a teammate walked it and checked everything that group cares about.</li>
+          {d.places.some((p) => p.toConfirm) && (
+            <li>
+              {d.places.filter((p) => p.toConfirm).length} place locations are still to be confirmed on campus (see Places)
+              {d.places.some((p) => p.guess) && ', and at least one is a guess'}: trips to and from them may be routed from the wrong door.
+            </li>
+          )}
         </ul>
       </section>
     </>

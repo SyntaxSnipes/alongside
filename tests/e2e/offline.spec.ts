@@ -29,10 +29,11 @@ test('after the first load, the app reloads and navigates with no network', asyn
 
   // ButterflyNAV routes on the device too.
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Find a route' }).click();
-  await page.getByLabel('Start', { exact: true }).selectOption({ label: 'Dorm A (dorm)' });
-  await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'Library (library)' });
+  // On the AUS pilot, the default site.
+  await page.getByLabel('Start', { exact: true }).selectOption({ label: 'Bus stop: Library / back of Main Building (bus stop)' });
+  await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'AUS Library (library)' });
   await page.getByRole('button', { name: 'Find route' }).click();
-  await expect(page.locator('.step-list > li').first()).toContainText('Start at Dorm A.');
+  await expect(page.locator('.step-list > li').first()).toContainText('Start at Bus stop: Library / back of Main Building.');
 
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible"'))).toBe(true);

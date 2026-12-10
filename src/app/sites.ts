@@ -26,8 +26,8 @@ export const SITES: readonly SiteInfo[] = [
   { id: 'sample', name: 'Sample campus (SIMULATED)', packUrl: samplePackUrl, simulated: true },
 ];
 
-/** The site the dashboard and ButterflyNAV open first. The sample until the pilot pack has places and trips. */
-export const DEFAULT_SITE_ID = 'sample';
+/** The site the dashboard and ButterflyNAV open first: the AUS pilot (it has places and trips since 2026-12-10). */
+export const DEFAULT_SITE_ID = 'aus';
 
 export interface LoadedPack {
   pack: SitePack;

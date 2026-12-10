@@ -9,7 +9,7 @@
    "entrances": [
     {
      "nodeId": "sim:A0",
-     "accessibleEntrance": true
+     "stepFreeEntrance": "verified"
     }
    ],
    "provenance": "simulated"
@@ -21,7 +21,7 @@
    "entrances": [
     {
      "nodeId": "sim:C0",
-     "accessibleEntrance": true
+     "stepFreeEntrance": "verified"
     }
    ],
    "provenance": "simulated"
@@ -33,7 +33,7 @@
    "entrances": [
     {
      "nodeId": "sim:C2",
-     "accessibleEntrance": true
+     "stepFreeEntrance": "verified"
     }
    ],
    "provenance": "simulated"
@@ -45,11 +45,11 @@
    "entrances": [
     {
      "nodeId": "sim:D1",
-     "accessibleEntrance": true
+     "stepFreeEntrance": "verified"
     },
     {
      "nodeId": "sim:D2",
-     "accessibleEntrance": false
+     "stepFreeEntrance": "not_step_free"
     }
    ],
    "provenance": "simulated"
@@ -61,7 +61,7 @@
    "entrances": [
     {
      "nodeId": "sim:C3",
-     "accessibleEntrance": null
+     "stepFreeEntrance": "unknown"
     }
    ],
    "provenance": "simulated"
@@ -73,7 +73,7 @@
    "entrances": [
     {
      "nodeId": "sim:A2",
-     "accessibleEntrance": true
+     "stepFreeEntrance": "verified"
     }
    ],
    "provenance": "simulated"
@@ -85,7 +85,7 @@
    "entrances": [
     {
      "nodeId": "sim:A3",
-     "accessibleEntrance": true
+     "stepFreeEntrance": "verified"
     }
    ],
    "provenance": "simulated"

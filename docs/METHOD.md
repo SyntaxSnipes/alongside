@@ -25,6 +25,18 @@ slows a group is decided afterwards from the profiles config, so a corrected thr
   - Imagery may be years old: a barrier may since have been fixed, or a new one built.
 - The method and code are the same for an on-foot audit: those records are `verified`, and only they make a path
   verified.
+- **Places and trips:** 23 places and 25 key trips in 3 sets, from the team's researched file
+  `docs/aus-places-trips.json` (entrances from OSM nodes, names and building layout from aus.edu documents). Each
+  place keeps how sure we are of its entrance location (`coordConfidence`), its sources and a note.
+  - 15 of the 23 locations were assigned or estimated at a desk and are marked **"Location to confirm"**. The men's
+    residential halls location is a **guess** (could be 100 m out), shown loudly: its 6 trips may start in the wrong
+    place.
+  - An entrance must be within 25 m (placeholder) of a mapped path. Many OSM entrance points sit on building
+    outlines that no mapped path reaches, so each is joined to the nearest path junction (up to 38 m away for the
+    men's halls guess).
+  - A "no step-free route found" trip is one not passable for wheelchair users in the headline (unknown paths
+    passable). On 2026-12-10, with OSM tags only, that is 5 of 25 trips, all from the gates and the Main Gate
+    drop-off.
 
 ## Barrier effects
 
@@ -80,7 +92,9 @@ the answer depends on paths nobody has checked.
 - **Trips blocked:** per group, for all trips and per trip set, as a count and weighted by trip weight; also trips
   blocked for at least one group and for both.
 - **Entrances:** wheelchair users only use entrances not marked inaccessible. A trip through an entrance whose
-  accessibility is unknown is flagged. A place with no usable entrance blocks the trip.
+  accessibility is unknown is flagged. A place with no usable entrance blocks the trip. **Only the team's own check
+  makes an entrance step-free in the figures:** an entrance the university reports as having a ramp ("reported")
+  counts as not known, the same as "unknown", and is never shown as verified.
 - **Trips unlocked per dirham:** for one fix or a plan, the weighted trips that go from blocked to passable (trip
   weight × group weight, summed over both groups) divided by the cost in AED, also shown per 10,000 AED. A fix is one
   barrier; barriers with no known cost are not ranked.

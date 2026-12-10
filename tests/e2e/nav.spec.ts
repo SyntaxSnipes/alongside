@@ -5,6 +5,13 @@ import { readFileSync } from 'node:fs';
 // ButterflyNAV on the bundled simulated sample. The directions themselves are pinned in
 // tests/core/directions.test.ts; these tests check the page around them.
 
+// AUS is the default site; these tests choose the sample, unless a test switches it.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('butterflynav:site')) localStorage.setItem('butterflynav:site', 'sample');
+  });
+});
+
 async function open(page: Page) {
   await page.goto('./#/nav');
   await expect(page.getByRole('heading', { name: 'Plan a route' })).toBeVisible();

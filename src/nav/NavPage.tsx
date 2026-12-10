@@ -8,6 +8,7 @@ import { AUDIT_DEFAULTS } from '../core/audit-config';
 import { auditToCsv } from '../core/audit-csv';
 import { barrierTypeInfo } from '../core/barrier-types';
 import { barrierNumbers, mapModel, packIsSimulated } from '../core/dashboard';
+import { locationIsGuess, locationToConfirm } from '../core/places';
 import { endNearSnap, navigate, NAV_DEFAULTS, type NavEnd, type NavOptions, type NavResult } from '../core/directions';
 import { buildMetricsContext } from '../core/metrics';
 import {
@@ -283,6 +284,17 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
             Route from {nav.from} to {nav.to}, for {PROFILE_LABEL[nav.profile].toLowerCase()}
           </h2>
 
+          {shown &&
+            [...new Set([shown.req.from, shown.req.to])]
+              .map((id) => pack.places.find((p) => p.id === id))
+              .filter((p) => p !== undefined && locationToConfirm(p))
+              .map((p) => (
+                <p key={p!.id} className={locationIsGuess(p!) ? 'notice problem' : 'notice'}>
+                  {locationIsGuess(p!)
+                    ? `The location of ${p!.name} is a guess and could be about 100 m out: this route may start or end in the wrong place.`
+                    : `The entrance location of ${p!.name} has not yet been confirmed on campus: the route may start or end at a different door.`}
+                </p>
+              ))}
           {shown?.reroute && (
             <p className="notice" role="status">
               Step {shown.reroute.stepNumber} ("{shown.reroute.stepText}") is now marked blocked for you on this device. This new route starts where

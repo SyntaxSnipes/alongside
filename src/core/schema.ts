@@ -321,20 +321,52 @@ export type SegmentCheck = z.infer<typeof SegmentCheck>;
 
 // ---------------------------------------------------------------- places and trips
 
+/**
+ * How sure the team is of a place's entrance coordinate (docs/aus-places-trips.json):
+ * osm_node / osm_indoor come straight from OSM; the rest were assigned or estimated at a desk.
+ */
+export const CoordConfidence = z.enum([
+  'osm_node', 'osm_indoor', 'osm_node_assigned', 'approx_20m', 'approx_30m', 'approx_40m', 'unverified_100m',
+]);
+export type CoordConfidence = z.infer<typeof CoordConfidence>;
+
+/**
+ * Whether an entrance is step-free, and how we know: reported = the university says so and the
+ * team has not checked; verified = the team checked it has no step; not_step_free = it has one.
+ */
+export const StepFreeEntrance = z.enum(['unknown', 'reported', 'verified', 'not_step_free']);
+export type StepFreeEntrance = z.infer<typeof StepFreeEntrance>;
+
+export const PlaceCategory = z.enum([
+  'dorm', 'classroom', 'library', 'gate', 'bus_stop', 'parking', 'clinic', 'services', 'sports', 'prayer', 'other',
+]);
+export type PlaceCategory = z.infer<typeof PlaceCategory>;
+
+/** Where a place's location came from: kept so the team can find and fix it later. */
+const PlaceLocationInfo = {
+  aka: z.array(z.string().min(1)).optional(),
+  coordConfidence: CoordConfidence.optional(),
+  source: z.string().min(1).optional(),
+  note: z.string().min(1).optional(),
+};
+
 export const Place = z.object({
   id: Id,
   name: z.string().min(1),
-  category: z.enum(['dorm', 'classroom', 'library', 'gate', 'bus_stop', 'parking', 'clinic', 'other']),
+  category: PlaceCategory,
   entrances: z
     .array(
       z.object({
         nodeId: Id,
         name: z.string().optional(),
-        /** null = not known. */
+        /** What the figures use: null = not known (unknown and reported both count as not known). */
         accessibleEntrance: z.boolean().nullable(),
+        stepFreeEntrance: StepFreeEntrance.optional(),
+        stepFreeSource: z.string().min(1).optional(),
       }),
     )
     .min(1),
+  ...PlaceLocationInfo,
   provenance: Provenance,
 });
 export type Place = z.infer<typeof Place>;
@@ -365,19 +397,22 @@ export type TripSet = z.infer<typeof TripSet>;
 export const PlacesFile = z.object({
   kind: z.literal('butterflynav-places'),
   siteId: z.string().regex(/^[a-z0-9-]+$/),
+  /** Where the list came from, e.g. the team's researched file. */
+  compiledFrom: z.object({ file: z.string().min(1), compiled: IsoDate, dataLicence: z.string().min(1) }).optional(),
   places: z.array(
     z.object({
       id: Id,
       name: z.string().min(1),
-      category: Place.shape.category,
+      category: PlaceCategory,
       entrances: z
         .array(
           z.union([
-            LatLon.extend({ name: z.string().optional(), accessibleEntrance: z.boolean().nullable() }),
-            z.object({ nodeId: Id, name: z.string().optional(), accessibleEntrance: z.boolean().nullable() }),
+            LatLon.extend({ name: z.string().optional(), stepFreeEntrance: StepFreeEntrance, stepFreeSource: z.string().min(1).optional() }),
+            z.object({ nodeId: Id, name: z.string().optional(), stepFreeEntrance: StepFreeEntrance, stepFreeSource: z.string().min(1).optional() }),
           ]),
         )
         .min(1),
+      ...PlaceLocationInfo,
       provenance: Provenance,
     }),
   ),

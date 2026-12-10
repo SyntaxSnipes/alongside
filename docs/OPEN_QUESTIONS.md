@@ -87,3 +87,16 @@ Each entry says what is unknown, why it matters, and how to close it.
 - **False or stale reports:** anyone using the app can save one. They stay out of the figures until the team reviews
   and imports them, but there is no way yet to tell how many reports are wrong.
 
+## AUS places (from docs/aus-places-trips.json, 2026-12-10)
+
+- **Men's residential halls location is a guess** (±100 m, `unverified_100m`). The team said the main door's
+  coordinates would be supplied; until then the guess stays, flagged in the dashboard, the route page and
+  build-pack. It is 24.6 m from the nearest path (a road), joined to a junction 37.6 m away. 6 of the 25 trips use it.
+- **15 of 23 entrance locations to confirm**: assigned to a building from the schematic campus map, or estimated
+  (±20–40 m). See the Places table in /owner.
+- **"Reported" ramps** at the residential halls come from the AUS Residential Halls page (a university claim). They
+  count as not known until the team checks them.
+- **ESB's three doors**: none is known to be step-free; ESB has a service lift mapped indoors but no passenger lift.
+- **Health Center** is on the LAN lower floor and shares LAN's door: whether a lift or ramp reaches it is unknown.
+- **Unnamed OSM features left out** at the team's request: two gates (OSM nodes 11740798468, 6426444273) and an
+  unnamed building east of the Women's Welcome Center.

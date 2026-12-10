@@ -18,7 +18,8 @@ import {
 } from './metrics';
 import { rankFixes, unlockCurve, type PlanStep, type RankResult } from './rank';
 import { buildCostModel, routeTrip, type TripResult } from './route';
-import { ProfileId, type Barrier, type SitePack } from './schema';
+import { locationIsGuess, locationToConfirm, stepFreeOf } from './places';
+import { ProfileId, type Barrier, type CoordConfidence, type PlaceCategory, type SitePack, type StepFreeEntrance } from './schema';
 
 // Everything the owner dashboard shows, computed from one pack. Pure, so the page, the
 // metrics command and the tests all get the same numbers.
@@ -36,6 +37,25 @@ export interface TripRow {
   to: string;
   weight: number;
   byProfile: Record<ProfileId, { today: Range<TripEval>; withPlan: Range<TripEval> }>;
+  /** Not passable for wheelchair users today, as in the headline (unknown paths passable). */
+  noStepFreeRoute: boolean;
+  /** Ends of the trip whose location the team still has to confirm on campus. */
+  locationsToConfirm: { placeId: string; name: string; guess: boolean }[];
+}
+
+/** One place, with what is known about where it is and whether its entrances are step-free. */
+export interface PlaceRow {
+  id: string;
+  name: string;
+  category: PlaceCategory;
+  coordConfidence: CoordConfidence | null;
+  toConfirm: boolean;
+  guess: boolean;
+  entrances: { name: string | null; stepFree: StepFreeEntrance; stepFreeSource: string | null }[];
+  note: string | null;
+  source: string | null;
+  /** Key trips that start or end here. */
+  trips: number;
 }
 
 export interface Headline {
@@ -66,6 +86,7 @@ export interface Dashboard {
   routes: RouteCoverage;
   rank: RankResult;
   trips: TripRow[];
+  places: PlaceRow[];
 }
 
 /** The same context with different group weights (only the ranking objective uses them). */
@@ -124,6 +145,11 @@ export function buildDashboard(base: MetricsContext, opts: DashboardOptions): Da
       from: placeName(t.from),
       to: placeName(t.to),
       weight: t.weight,
+      noStepFreeRoute: !today.optimistic.get(t.id)!.wheelchair.passable,
+      locationsToConfirm: [...new Set([t.from, t.to])].flatMap((id) => {
+        const p = ctx.places.get(id)!;
+        return locationToConfirm(p) ? [{ placeId: id, name: p.name, guess: locationIsGuess(p) }] : [];
+      }),
       byProfile: Object.fromEntries(
         ProfileId.options.map((p) => [
           p,
@@ -133,6 +159,18 @@ export function buildDashboard(base: MetricsContext, opts: DashboardOptions): Da
           },
         ]),
       ) as TripRow['byProfile'],
+    })),
+    places: [...ctx.places.values()].map((p) => ({
+      id: p.id,
+      name: p.name,
+      category: p.category,
+      coordConfidence: p.coordConfidence ?? null,
+      toConfirm: locationToConfirm(p),
+      guess: locationIsGuess(p),
+      entrances: p.entrances.map((e) => ({ name: e.name ?? null, stepFree: stepFreeOf(e), stepFreeSource: e.stepFreeSource ?? null })),
+      note: p.note ?? null,
+      source: p.source ?? null,
+      trips: ctx.trips.filter((t) => t.from === p.id || t.to === p.id).length,
     })),
   };
 }

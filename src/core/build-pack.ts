@@ -1,6 +1,7 @@
 import { haversineM } from './geo';
 import { deriveOsmBarriers, observationToBarrier, supersedeOsm, type Superseded } from './interpret';
 import { buildMetricsContext } from './metrics';
+import { accessibleFromStepFree } from './places';
 import type { Profiles } from './profiles';
 import { buildRoutingGraph, resolveStretch } from './route';
 import {
@@ -44,7 +45,12 @@ export interface BuildPackReport {
   skipped: { id: string; reason: string }[];
   checksResolved: number;
   segmentChecks: number;
-  entranceSnaps: { place: string; distanceM: number }[];
+  /**
+   * Entrances given as coordinates: distance to the nearest path (checked against maxSnapM) and
+   * to the junction the place is joined at (OSM entrance points often sit on building outlines,
+   * which no mapped path reaches).
+   */
+  entranceSnaps: { place: string; entrance?: string; pathM: number; nodeM: number }[];
 }
 
 export function buildPack(input: BuildPackInput): { pack?: SitePack; report: BuildPackReport } {
@@ -144,14 +150,26 @@ export function buildPack(input: BuildPackInput): { pack?: SitePack; report: Bui
   }
   report.segmentChecks = checks.length;
 
-  // Places: entrances given as coordinates snap to the nearest graph node.
+  // Places: an entrance given as coordinates must be within maxSnapM of a path; it is then joined
+  // to the nearest junction (routes run between junctions).
+  const r1 = (x: number) => Math.round(x * 10) / 10;
   const packPlaces: Place[] = places.places.map((p) => ({
     id: p.id,
     name: p.name,
     category: p.category,
+    ...(p.aka !== undefined && { aka: p.aka }),
+    ...(p.coordConfidence !== undefined && { coordConfidence: p.coordConfidence }),
+    ...(p.source !== undefined && { source: p.source }),
+    ...(p.note !== undefined && { note: p.note }),
     provenance: p.provenance,
     entrances: p.entrances.map((e) => {
-      if ('nodeId' in e) return { nodeId: e.nodeId, ...(e.name !== undefined && { name: e.name }), accessibleEntrance: e.accessibleEntrance };
+      const flags = {
+        ...(e.name !== undefined && { name: e.name }),
+        accessibleEntrance: accessibleFromStepFree(e.stepFreeEntrance),
+        stepFreeEntrance: e.stepFreeEntrance,
+        ...(e.stepFreeSource !== undefined && { stepFreeSource: e.stepFreeSource }),
+      };
+      if ('nodeId' in e) return { nodeId: e.nodeId, ...flags };
       let best = graph.nodes[0]!;
       let bestD = Infinity;
       for (const n of graph.nodes) {
@@ -161,9 +179,13 @@ export function buildPack(input: BuildPackInput): { pack?: SitePack; report: Bui
           best = n;
         }
       }
-      report.entranceSnaps.push({ place: p.id, distanceM: Math.round(bestD * 10) / 10 });
-      if (bestD > input.maxSnapM) report.errors.push(`place "${p.id}": an entrance is ${Math.round(bestD)} m from the nearest path node; check its coordinates`);
-      return { nodeId: best.id, ...(e.name !== undefined && { name: e.name }), accessibleEntrance: e.accessibleEntrance };
+      const pathM = snap.nearest(e, Infinity)?.distanceM ?? Infinity;
+      report.entranceSnaps.push({ place: p.id, ...(e.name !== undefined && { entrance: e.name }), pathM: r1(pathM), nodeM: r1(bestD) });
+      if (pathM > input.maxSnapM) {
+        const which = e.name !== undefined ? `entrance "${e.name}"` : 'an entrance';
+        report.errors.push(`place "${p.id}": ${which} is ${Math.round(pathM)} m from the nearest path; check its coordinates`);
+      }
+      return { nodeId: best.id, ...flags };
     }),
   }));
 

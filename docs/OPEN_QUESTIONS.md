@@ -185,3 +185,11 @@ The team cannot visit campus, so every check below is a desk audit, logged as es
   with users.
 - **On a phone the open list can run below the screen edge**; the page scrolls to show it. Check this with the
   on-screen keyboard open.
+
+## Interactive map (MapLibre), added 2026-12-11
+- **Not tried on real phones:** pinch, twist and drag were tested only with a desktop mouse in Chromium.
+  Check on the team's iPhone and Android phones, including how the map scrolls with the page.
+- **WebGL on older or low-end phones:** those without it get the SVG map; how many of the team's
+  target users that affects is unknown.
+- **Screen readers with the map area:** the map is a focusable region with a name and description. It has
+  not been tried with VoiceOver, TalkBack or NVDA, which may read it differently.

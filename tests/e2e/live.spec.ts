@@ -47,8 +47,8 @@ test('a simulated walk moves the steps on by itself, labelled SIMULATED, and arr
   await expect(b.locator('.turn-eyebrow')).toHaveText('Step 1 of 4 · 400 m to go');
   // The first step runs 200 m east; the next turn is announced with its distance.
   await expect(b.locator('.live-distance')).toHaveText('In 200 m');
-  await expect(page.getByRole('img', { name: /Live map of the route to Library, following the simulated position/ })).toBeVisible();
-  await expect(page.locator('.live-map .me')).toHaveCount(1);
+  await expect(page.getByRole('region', { name: /^Live map of the route to Library, following the simulated position/ })).toBeVisible();
+  await expect(page.locator('.live-map .gm-me')).toHaveCount(1);
 
   // 1 m/s: after 100 s it is halfway along step 1; after 195 s it is within 8 m of step 2.
   await page.clock.runFor(100_000);
@@ -70,7 +70,7 @@ test('a simulated walk moves the steps on by itself, labelled SIMULATED, and arr
   await b.getByRole('button', { name: 'Done' }).click();
   await expect(banner(page)).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Start navigation' })).toBeFocused();
-  await expect(page.getByRole('img', { name: 'Map of the route from Dorm A to Library' })).toBeVisible();
+  await expect(page.getByRole('region', { name: /^Map of the route from Dorm A to Library/ })).toBeVisible();
 });
 
 test('"Simulate a wrong turn" leaves the route and a new route is found from there', async ({ page }) => {
@@ -135,7 +135,7 @@ test.describe('with GPS', () => {
 
     await fix(page, start.lat, start.lon);
     await expect(banner(page).locator('.turn-eyebrow')).toHaveText('Step 1 of 4 · 400 m to go');
-    await expect(page.getByRole('img', { name: /following your position/ })).toBeVisible();
+    await expect(page.getByRole('region', { name: /following your position/ })).toBeVisible();
 
     // Two weak fixes (60 m accuracy) far off the route: shown as weak, no reroute.
     await fix(page, off.lat, off.lon, 60);
@@ -154,6 +154,44 @@ test.describe('with GPS', () => {
   });
 });
 
+test.describe('follow mode on the live map', () => {
+  test.use({ geolocation: { latitude: 0.00001, longitude: 0.00001 }, permissions: ['geolocation'] });
+  test('dragging the map stops following; "Recenter and follow" starts again', async ({ page }) => {
+    await page.clock.install();
+    await route(page);
+    await page.getByRole('button', { name: 'Start navigation' }).click();
+    await page.getByLabel('Simulate walk (SIMULATED)').check();
+    await page.getByRole('button', { name: 'Begin simulated walk' }).click();
+    const recenter = page.getByRole('button', { name: 'Recenter and follow' });
+    await expect(recenter).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.follow-state')).toHaveText('Following the simulated position. Drag the map to look around.');
+    await expect(page.locator('.live-map')).toHaveAttribute('data-ready', 'true');
+
+    await page.locator('.live-map canvas').scrollIntoViewIfNeeded();
+  const box = (await page.locator('.live-map canvas').boundingBox())!;
+    await page.mouse.move(box.x + box.width / 3, box.y + box.height / 2);
+    await page.mouse.down();
+    for (let i = 1; i <= 6; i++) {
+      await page.mouse.move(box.x + box.width / 3 - i * 15, box.y + box.height / 2 + i * 10);
+      await page.clock.runFor(20);
+    }
+    await page.mouse.up();
+    await expect(page.locator('.follow-state')).toHaveText('Moved by hand. Recenter to follow again.');
+    await expect(recenter).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByRole('region', { name: /^Live map of the route to Library, moved by hand/ })).toBeVisible();
+
+    // The walk goes on; the map stays where it was put until Recenter.
+    await page.clock.runFor(10_000);
+    await expect(page.locator('.follow-state')).toHaveText('Moved by hand. Recenter to follow again.');
+    await recenter.click();
+    await expect(recenter).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('region', { name: /^Live map of the route to Library, following the simulated position/ })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Show whole route' }).click();
+    await expect(page.locator('.follow-state')).toHaveText('Showing the whole route. Recenter to follow again.');
+  });
+});
+
 test.describe('satellite imagery', () => {
   test('is off by default; when on, tiles load behind the route with the Esri credit', async ({ page }) => {
     const tiles: string[] = [];
@@ -162,21 +200,20 @@ test.describe('satellite imagery', () => {
       return r.fulfill({ contentType: 'image/png', body: PNG });
     });
     await route(page);
-    await expect(page.locator('.route-map image')).toHaveCount(0);
+    const geo = page.locator('.geo-map.route-map');
+    await expect(geo).toHaveAttribute('data-ready', 'true');
+    await expect(geo).not.toHaveAttribute('data-layers', /imagery/);
     expect(tiles).toEqual([]);
 
     await page.getByLabel('Satellite imagery').check();
-    await expect(page.locator('.route-map .imagery image').first()).toBeAttached();
-    await expect(page.locator('.route-map')).toHaveClass(/on-imagery/);
-    await expect(page.locator('.route-map .nav-route-halo')).toBeVisible();
+    await expect(geo).toHaveClass(/on-imagery/);
+    // Imagery at the bottom; the dark halo, light casing and the three route patterns on top.
+    await expect(geo).toHaveAttribute('data-layers', 'imagery net step-selected route-halo route-casing route-verified route-estimated route-unknown');
     await expect(page.locator('.imagery-credit')).toHaveText('Imagery: Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community');
     await expect(page.locator('.offline-line')).toContainText('map tiles for the area shown are downloaded from Esri');
     await expect.poll(() => tiles.length).toBeGreaterThan(0);
     // The build's key (a stand-in set in playwright.config.ts) goes with every tile request.
     expect(tiles.every((u) => u.endsWith('?token=e2e-test-key'))).toBe(true);
-    // The route lines keep their verified / estimated / unknown patterns on top of the imagery.
-    await expect(page.locator('.route-map .nav-route-verified')).toHaveCount(1);
-    await expect(page.locator('.route-map .nav-route-unknown')).toHaveCount(1);
   });
 
   test('offline: falls back to the plain map and says why, with no errors', async ({ page, context }) => {
@@ -188,9 +225,9 @@ test.describe('satellite imagery', () => {
     await context.setOffline(true);
     await page.getByLabel('Satellite imagery').check();
     await expect(page.getByText('Satellite imagery needs an internet connection. Showing the map without it.')).toBeVisible();
-    await expect(page.locator('.route-map image')).toHaveCount(0);
+    await expect(page.locator('.geo-map')).not.toHaveAttribute('data-layers', /imagery/);
     await expect(page.locator('.imagery-credit')).toHaveCount(0);
-    await expect(page.locator('.route-map .nav-route-verified')).toHaveCount(1);
+    await expect(page.locator('.geo-map')).toHaveAttribute('data-sources', 'net route');
     expect(tiles).toEqual([]);
     expect(errors).toEqual([]);
   });
@@ -202,7 +239,7 @@ test.describe('satellite imagery', () => {
     await route(page);
     await page.getByLabel('Satellite imagery').check();
     await expect(page.getByText('Satellite imagery could not be loaded. Showing the map without it.')).toBeVisible();
-    await expect(page.locator('.route-map image')).toHaveCount(0);
+    await expect(page.locator('.geo-map')).not.toHaveAttribute('data-layers', /imagery/);
     expect(errors).toEqual([]);
   });
 });
@@ -284,7 +321,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.getByRole('button', { name: 'Begin simulated walk' }).click();
     await page.getByLabel('Satellite imagery').check();
     await page.clock.runFor(30_000);
-    await expect(page.locator('.live-map .imagery image').first()).toBeAttached();
+    await expect(page.locator('.live-map')).toHaveAttribute('data-layers', /^imagery /);
     results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);

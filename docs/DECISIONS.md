@@ -825,3 +825,30 @@ estimated).
   first and a barrier second in pink, each named in words. The design's "What others will see" becomes "What
   an export contains", because records are shared only by export. Initials and date stay first: every record
   needs them. Nothing is "sent when you reconnect": there is no server.
+
+## 2026-12-11: interactive map with MapLibre GL JS (team request)
+- **What:** the route page, live navigation and the owner dashboard draw their maps with MapLibre GL JS
+  6.22.0 (BSD-3-Clause), bundled by Vite and loaded only when a map is shown. Its web worker is emitted
+  as its own file and precached with the rest of the app, so the map works fully offline (tested).
+- **No tiles, glyphs or sprites:** the style is a plain background plus the pack's paths, routes and
+  barriers as GeoJSON layers (built by the pure, unit-tested `src/core/map-features.ts`). Numbers and
+  labels are small HTML markers, because text layers would need glyph files from a server. Markers are
+  hidden from screen readers; the text steps, trip summaries and tables stay the main answer.
+- **Same meanings as before:** route solid / dashed / dotted for verified / estimated / unknown, on a
+  light casing, with a dark halo over imagery; owner paths by confidence; route today wide and dashed,
+  with the plan solid. Colours still come from the design tokens, so the contrast check covers them.
+- **Controls:** Zoom in, a "Zoom level" slider, Zoom out, turn left/right 15°, and a compass button that
+  turns north back up. On touch screens the slider and turn buttons are left out (pinch and twist do the
+  same); on small maps the slider is left out. The map area itself is focusable and named: arrows pan,
+  + and − zoom, Shift with left or right arrow turns it (MapLibre's own keyboard handler). Tilting is off.
+- **Live navigation:** following moves the map without animation as the position updates (less battery,
+  no motion). Dragging or panning with the arrow keys stops following; "Recenter and follow" starts it again,
+  and a line under the buttons says which mode is on.
+- **Esri imagery** is a raster layer under the paths, added only with a key and a connection, as before.
+- **Fallback:** a browser without WebGL gets the previous SVG map, with a line saying why. Rejected:
+  dropping the SVG maps (a projector laptop or old phone without WebGL would show no map at all).
+- **Tests:** the canvas cannot be inspected, so the map element states what it was asked to draw
+  (`data-sources`, `data-layers`), and one test decodes a screenshot of the canvas to check the route
+  colour is really drawn (online and offline).
+- **Cost:** about 1.1 MB of JavaScript plus a 0.5 MB worker (about 0.3 MB + 0.15 MB compressed), loaded
+  only with a map; the offline cache grows from about 1.8 MB to 3.5 MB.

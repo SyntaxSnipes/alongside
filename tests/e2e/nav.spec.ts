@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { pixelsNear } from './map-pixels';
 import { choosePlace } from './places';
 import { useScheme } from './theme';
 
@@ -44,15 +45,68 @@ test('finds a route and gives it as text steps, a summary and a map', async ({ p
   await expect(steps.nth(1)).toContainText('Unknown: nobody has checked this part.');
   await expect(steps.nth(2)).toContainText('Caution: steps with no ramp (barrier #2');
 
-  await expect(page.getByRole('img', { name: 'Map of the route from Dorm A to Library' })).toBeVisible();
-  await expect(page.locator('.route-map .nav-route-verified')).toHaveCount(1);
-  await expect(page.locator('.route-map .nav-route-unknown')).toHaveCount(1);
-  await expect(page.locator('.route-map .step-dot')).toHaveCount(3);
+  // The interactive map (MapLibre): a focusable, named map area described by the route's text.
+  const map = page.getByRole('region', { name: /^Map of the route from Dorm A to Library\. Arrow keys move the map/ });
+  await expect(map).toBeVisible();
+  await expect(map).toHaveAccessibleDescription(/50% verified \(solid line\), 25% estimated \(dashed\) and 25% unknown \(dotted\)/);
+  const geo = page.locator('.geo-map.route-map');
+  await expect(geo).toHaveAttribute('data-ready', 'true');
+  await expect(geo).toHaveAttribute('data-sources', 'net route');
+  await expect(geo).toHaveAttribute('data-layers', 'net step-selected route-casing route-verified route-estimated route-unknown');
+  await expect(geo.locator('.gm-step')).toHaveCount(3);
+  await expect(geo.locator('.gm-barrier')).toHaveCount(1);
+  await expect(geo.locator('.gm-end-pill')).toHaveText(['Start: Dorm A', 'End: Library']);
 
   const highlight = page.getByRole('button', { name: 'Highlight step 2 on the map' });
   await highlight.click();
   await expect(highlight).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.route-map .nav-route-selected')).toHaveCount(1);
+  await expect(geo).toHaveAttribute('data-sources', 'net route sel');
+  await expect(geo.locator('.gm-step.selected')).toHaveText('2');
+});
+
+test('the map really draws the route (WebGL), with controls a keyboard can use', async ({ page }) => {
+  await open(page);
+  await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
+  const geo = page.locator('.geo-map.route-map');
+  await expect(geo).toHaveAttribute('data-ready', 'true');
+  const route = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary-route').trim());
+  await expect.poll(() => pixelsNear(page, route)).toBeGreaterThan(300);
+
+  const controls = page.getByRole('group', { name: 'Map controls' });
+  const slider = controls.getByRole('slider', { name: 'Zoom level' });
+  const before = Number(await slider.inputValue());
+  await controls.getByRole('button', { name: 'Zoom in' }).click();
+  await expect.poll(async () => Number(await slider.inputValue())).toBeGreaterThan(before);
+  await controls.getByRole('button', { name: 'Zoom out' }).click();
+  await expect.poll(async () => Number(await slider.inputValue())).toBeLessThanOrEqual(before + 0.5);
+
+  // Keyboard on the map itself: + zooms, Shift + Right turns it; the compass turns north back up.
+  const map = page.getByRole('region', { name: /^Map of the route/ });
+  await map.focus();
+  const z0 = Number(await slider.inputValue());
+  await page.keyboard.press('Equal');
+  await expect.poll(async () => Number(await slider.inputValue())).toBeGreaterThan(z0);
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect(controls.getByRole('button', { name: /^Turn north back up \(the map is turned \d+°\)$/ })).toBeVisible();
+  await controls.getByRole('button', { name: 'Turn the map left 15°' }).click();
+  await controls.getByRole('button', { name: /^Turn north back up/ }).click();
+  await expect(controls.getByRole('button', { name: 'North is up' })).toBeVisible();
+  await controls.getByRole('button', { name: 'Turn the map right 15°' }).click();
+  await expect(controls.getByRole('button', { name: 'Turn north back up (the map is turned 15°)' })).toBeVisible();
+});
+
+test('without WebGL the route page falls back to the simpler map and says so', async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return type.startsWith('webgl') ? null : (get as (...a: unknown[]) => unknown).call(this, type, ...rest);
+    } as typeof get;
+  });
+  await open(page);
+  await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
+  await expect(page.getByText('This browser cannot draw the interactive map (no WebGL), so a simpler map is shown.')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Map of the route from Dorm A to Library' })).toBeVisible();
+  await expect(page.locator('svg.route-map .nav-route-verified')).toHaveCount(1);
 });
 
 test('"Start step by step" shows one step at a time in the turn banner, moved on by hand', async ({ page }) => {
@@ -66,7 +120,7 @@ test('"Start step by step" shows one step at a time in the turn banner, moved on
   await expect(banner.locator('.turn-text')).toBeFocused();
   await expect(banner).toContainText('it does not track where you are');
   // The step shown is the one highlighted on the map and in the list.
-  await expect(page.locator('.route-map .nav-route-selected')).toHaveCount(1);
+  await expect(page.locator('.geo-map.route-map')).toHaveAttribute('data-sources', 'net route sel');
   await expect(page.locator('.step-list > li').first()).toHaveClass(/selected/);
 
   await banner.getByRole('button', { name: 'Next step' }).click();

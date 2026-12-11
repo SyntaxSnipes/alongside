@@ -690,3 +690,216 @@ main {
     margin: 12px 20px 0;
   }
 }
+
+/* ================================================================ interactive map (MapLibre) */
+/* Shared by the route page, live navigation and the owner dashboard. Controls are real buttons
+   and a slider, 44 px targets; on touch screens the slider and turn buttons are left out, because
+   pinching and twisting do the same and the space is small. */
+.geo-map {
+  position: relative;
+  container-type: size;
+  height: min(60vh, 34rem);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--map-land);
+}
+/* More specific than MapLibre's own .maplibregl-map { position: relative }, which loads later. */
+.geo-map > .geo-map-canvas {
+  position: absolute;
+  inset: 0;
+}
+.geo-map .maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.map-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  box-shadow: 0 2px 8px rgba(29, 25, 50, 0.16);
+}
+.map-controls button {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+}
+.mc-slider {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 28px;
+  height: 110px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+.mc-compass {
+  position: relative;
+}
+.mc-compass svg {
+  transition: transform 0.2s;
+}
+.mc-compass .needle-n {
+  fill: var(--danger);
+}
+.mc-compass .needle-s {
+  fill: var(--ink-muted);
+}
+.mc-n {
+  position: absolute;
+  top: 1px;
+  font-size: 10px;
+  line-height: 10px;
+  color: var(--ink);
+}
+@media (pointer: coarse) {
+  .mc-slider,
+  .mc-rotate {
+    display: none;
+  }
+}
+/* Small maps (phones): no slider, so the buttons fit; + and − do the same. */
+@container (max-height: 400px) {
+  .mc-slider {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-compass svg {
+    transition: none;
+  }
+}
+
+/* Markers drawn over the map: hidden from assistive technology (the text says the same). */
+.geo-marker {
+  pointer-events: none;
+}
+.gm-step {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.gm-step.selected {
+  background: var(--primary);
+  border-color: var(--surface);
+  color: var(--on-primary);
+}
+.gm-barrier {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d1932;
+}
+.gm-barrier svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.gm-barrier path {
+  fill: var(--yel);
+  stroke: var(--marker-stroke);
+  stroke-width: 1.5;
+}
+.gm-barrier.in-plan path {
+  stroke: var(--map-verified);
+  stroke-width: 4;
+}
+.gm-barrier span {
+  position: relative;
+  padding-top: 2px;
+}
+.gm-end-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--map-path);
+}
+.gm-end-pill {
+  width: max-content;
+  max-width: 220px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gm-place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gm-place i {
+  width: 12px;
+  height: 12px;
+  background: var(--primary);
+  border: 2px solid var(--map-path);
+}
+.gm-place span {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 0 3px var(--map-land), 0 0 3px var(--map-land), 0 0 3px var(--map-land);
+  white-space: nowrap;
+}
+.gm-me svg {
+  overflow: visible;
+}
+.gm-me .me-dot {
+  fill: var(--primary-route);
+}
+.gm-me .me-halo {
+  fill: var(--map-path);
+  stroke: var(--map-halo);
+  stroke-width: 2;
+}
+.gm-me .me-heading {
+  fill: var(--primary-route);
+  stroke: var(--map-path);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.map-hint {
+  margin: 8px 0 0;
+}
+.follow-state {
+  margin: 4px 0 8px;
+}
+@media print {
+  .map-controls,
+  .map-hint {
+    display: none;
+  }
+}

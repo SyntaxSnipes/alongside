@@ -7,7 +7,8 @@ import { choosePlace } from './places';
 test('without an imagery key there is no satellite checkbox and no tile request', async ({ page }) => {
   const external: string[] = [];
   page.on('request', (r) => {
-    if (!r.url().startsWith('http://localhost')) external.push(r.url());
+    // blob: is the map's own web worker, made on this page.
+    if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url())) external.push(r.url());
   });
   await page.addInitScript(() => localStorage.setItem('butterflynav:site', 'sample'));
   await page.goto('./#/nav');
@@ -15,7 +16,9 @@ test('without an imagery key there is no satellite checkbox and no tile request'
   await choosePlace(page, 'Destination', 'Library (library)');
   await page.getByRole('button', { name: 'Find route' }).click();
 
-  await expect(page.getByRole('img', { name: 'Map of the route from Dorm A to Library' })).toBeVisible();
+  await expect(page.getByRole('region', { name: /^Map of the route from Dorm A to Library/ })).toBeVisible();
+  await expect(page.locator('.geo-map')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('.geo-map')).not.toHaveAttribute('data-layers', /imagery/);
   await expect(page.getByLabel('Satellite imagery')).toHaveCount(0);
   await expect(page.getByText('Esri World Imagery')).toHaveCount(0);
   await expect(page.locator('.offline-line')).toContainText('Nothing about your trip is sent anywhere.');

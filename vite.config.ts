@@ -29,7 +29,8 @@ export default defineConfig({
       },
       workbox: {
         // Precache everything the app needs, including bundled site packs in public/packs.
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png,json,webmanifest}'],
+        // mjs: MapLibre's web worker, emitted as its own file.
+        globPatterns: ['**/*.{js,mjs,css,html,woff2,svg,png,json,webmanifest}'],
         // A real campus pack can exceed Workbox's 2 MiB default; keep it precached.
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
       },

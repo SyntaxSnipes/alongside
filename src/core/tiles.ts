@@ -8,6 +8,9 @@ export const ESRI_IMAGERY = {
    */
   url: (z: number, x: number, y: number, key: string) =>
     `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}?token=${encodeURIComponent(key)}`,
+  /** The same URL as a MapLibre tile template ({z}/{y}/{x} filled in by the map). */
+  template: (key: string) =>
+    `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(key)}`,
   /** The service's own copyright text (its MapServer description, read 2026-12-11). */
   attribution: 'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community',
   minZoom: 15,

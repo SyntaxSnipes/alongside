@@ -30,8 +30,7 @@ import { ReportForm } from './ReportForm';
 import { ESRI_KEY } from '../app/imagery-key';
 import { useOnline } from './ImageryLayer';
 import { LiveBanner, LiveSetup } from './LiveBanner';
-import { LiveMap } from './LiveMap';
-import { RouteMap } from './RouteMap';
+import { LiveMapView, RouteMapView } from './MapGL';
 import { canSpeak, speak, stopSpeaking } from './speech';
 import { StepIcon } from './StepIcon';
 import { StepList } from './StepList';
@@ -582,7 +581,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                           {imageryNotes}
                           <div className="map-wrap">
                             {live.line && (
-                              <LiveMap
+                              <LiveMapView
                                 pack={pack}
                                 ctx={ctx}
                                 model={model}
@@ -684,7 +683,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                           {nav.profile === 'wheelchair' ? 'Step-free route, checked on foot' : 'Every part checked on foot'}
                         </p>
                       )}
-                      <RouteMap pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={tilesKey} onImageryFail={() => setImageryFailed(true)} />
+                      <RouteMapView pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={tilesKey} onImageryFail={() => setImageryFailed(true)} />
                     </div>
                   </div>
                   )}

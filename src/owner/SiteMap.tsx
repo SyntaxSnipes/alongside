@@ -16,6 +16,8 @@ import type { MetricsContext } from '../core/metrics';
 import type { TripResult } from '../core/route';
 import type { Barrier, ProfileId, SitePack } from '../core/schema';
 import { pathD, shapePath } from '../app/map-draw';
+import { webglAvailable } from '../app/GeoMap';
+import { SiteGeoMap } from './SiteGeoMap';
 import { CONFIDENCE_LABEL, PROFILE_LABEL, km, outcomeText } from './format';
 
 interface Props {
@@ -53,6 +55,7 @@ function routeLines(model: MapModel, r: TripResult | null): XY[][] {
 
 export function SiteMap({ pack, ctx, model, planIds, tripId, onTripChange, profile, onProfileChange }: Props) {
   const [zoom, setZoom] = useState(true);
+  const [gl, setGl] = useState(webglAvailable);
   const numbers = useMemo(() => barrierNumbers(pack.barriers), [pack]);
   const byId = useMemo(() => new Map(pack.barriers.map((b) => [b.id, b])), [pack]);
 
@@ -126,51 +129,82 @@ export function SiteMap({ pack, ctx, model, planIds, tripId, onTripChange, profi
       )}
 
       <figure className="map-figure">
-        <svg
-          className="site-map"
-          viewBox={`${view.minX} ${view.minY} ${w} ${h}`}
-          role="img"
-          aria-labelledby="map-title map-desc"
-          preserveAspectRatio="xMidYMid meet"
-        >
-          <title id="map-title">Map of {pack.meta.areaName}</title>
-          <desc id="map-desc">
-            Paths styled by how well they are known for {PROFILE_LABEL[profile].toLowerCase()}, {pack.barriers.length} numbered barriers
-            {trip ? `, and the selected trip today and with the plan, as described above the map` : ''}. The fix list and trip table below give the same
-            information as text.
-          </desc>
-          <path className="net net-unknown" d={network.unknown} />
-          <path className="net net-estimated" d={network.estimated} />
-          <path className="net net-verified" d={network.verified} />
-          {today.length > 0 && <path className="route route-today" d={pathD(today)} />}
-          {after.length > 0 && <path className="route route-plan" d={pathD(after)} />}
-          {ends.map((e, i) => (
-            <g key={i} className="place-end">
-              <rect x={e.xy[0] - r * 0.6} y={e.xy[1] - r * 0.6} width={r * 1.2} height={r * 1.2} />
-              {/* Labels on the right half run leftwards, so they stay inside the map. */}
-              <text
-                x={e.xy[0] > view.minX + w / 2 ? e.xy[0] - r : e.xy[0] + r}
-                y={e.xy[1] - r}
-                fontSize={r * 1.3}
-                textAnchor={e.xy[0] > view.minX + w / 2 ? 'end' : 'start'}
-              >
-                {e.name}
-              </text>
-            </g>
-          ))}
-          {pack.barriers.map((b) => {
-            const xy = barrierXY(model, b);
-            if (!xy) return null;
-            return (
-              <g key={b.id} className={planIds.has(b.id) ? 'marker in-plan' : 'marker'}>
-                <path d={shapePath(markerShape(b.type), xy, r)} />
-                <text x={xy[0]} y={xy[1] + r * 0.38} fontSize={r * 1.05} textAnchor="middle">
-                  {numbers.get(b.id)}
+        {gl ? (
+          <SiteGeoMap
+            pack={pack}
+            ctx={ctx}
+            model={model}
+            profile={profile}
+            planIds={planIds}
+            today={routes?.today ?? null}
+            withPlan={routes?.withPlan ?? null}
+            ends={trip ? [trip.from, trip.to].flatMap((pid) => ctx.places.get(pid)!.entrances.map((e) => ({ name: placeName(pid), nodeId: e.nodeId }))) : []}
+            zoomToTrip={zoom}
+            describedBy="map-desc"
+            label={`Map of ${pack.meta.areaName}`}
+            onFailure={() => setGl(false)}
+          />
+        ) : (
+          <svg
+            className="site-map"
+            viewBox={`${view.minX} ${view.minY} ${w} ${h}`}
+            role="img"
+            aria-labelledby="map-title map-desc"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <title id="map-title">Map of {pack.meta.areaName}</title>
+            <desc id="map-desc">
+              Paths styled by how well they are known for {PROFILE_LABEL[profile].toLowerCase()}, {pack.barriers.length} numbered barriers
+              {trip ? `, and the selected trip today and with the plan, as described above the map` : ''}. The fix list and trip table below give the same
+              information as text.
+            </desc>
+            <path className="net net-unknown" d={network.unknown} />
+            <path className="net net-estimated" d={network.estimated} />
+            <path className="net net-verified" d={network.verified} />
+            {today.length > 0 && <path className="route route-today" d={pathD(today)} />}
+            {after.length > 0 && <path className="route route-plan" d={pathD(after)} />}
+            {ends.map((e, i) => (
+              <g key={i} className="place-end">
+                <rect x={e.xy[0] - r * 0.6} y={e.xy[1] - r * 0.6} width={r * 1.2} height={r * 1.2} />
+                {/* Labels on the right half run leftwards, so they stay inside the map. */}
+                <text
+                  x={e.xy[0] > view.minX + w / 2 ? e.xy[0] - r : e.xy[0] + r}
+                  y={e.xy[1] - r}
+                  fontSize={r * 1.3}
+                  textAnchor={e.xy[0] > view.minX + w / 2 ? 'end' : 'start'}
+                >
+                  {e.name}
                 </text>
               </g>
-            );
-          })}
-        </svg>
+            ))}
+            {pack.barriers.map((b) => {
+              const xy = barrierXY(model, b);
+              if (!xy) return null;
+              return (
+                <g key={b.id} className={planIds.has(b.id) ? 'marker in-plan' : 'marker'}>
+                  <path d={shapePath(markerShape(b.type), xy, r)} />
+                  <text x={xy[0]} y={xy[1] + r * 0.38} fontSize={r * 1.05} textAnchor="middle">
+                    {numbers.get(b.id)}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        )}
+        {gl && (
+          <p id="map-desc" className="visually-hidden">
+            Paths styled by how well they are known for {PROFILE_LABEL[profile].toLowerCase()}, {pack.barriers.length} numbered barriers
+            {trip ? `, and the selected trip today and with the plan, as described above the map` : ''}. The fix list and trip table below give the same information as
+            text.
+          </p>
+        )}
+        {gl && (
+          <p className="hint map-hint">
+            Drag to move the map, pinch to zoom, twist with two fingers to turn it; the N button turns north back up. With a keyboard, Tab to the map: arrows move it, + and
+            − zoom, Shift with left or right arrow turns it.
+          </p>
+        )}
+        {!gl && <p className="hint">This browser cannot draw the interactive map (no WebGL), so a simpler map is shown.</p>}
         <figcaption>
           <ul className="legend">
             {(['verified', 'estimated', 'unknown'] as const).map((c) => (

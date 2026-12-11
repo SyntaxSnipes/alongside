@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pixelsNear, routeColour } from './map-pixels';
 import { choosePlace } from './places';
 
 // The core offline promise: after one visit with a connection, the app loads, navigates
@@ -35,6 +36,10 @@ test('after the first load, the app reloads and navigates with no network', asyn
   await choosePlace(page, 'Destination', 'Library (library)');
   await page.getByRole('button', { name: 'Find route' }).click();
   await expect(page.locator('.step-list > li').first()).toContainText('Start at Bus stop: Library / back of Main Building.');
+  // The interactive map (MapLibre and its web worker) also comes from the cache, and draws the route.
+  await expect(page.locator('.geo-map.route-map')).toHaveAttribute('data-ready', 'true');
+  const colour = await routeColour(page);
+  await expect.poll(() => pixelsNear(page, colour)).toBeGreaterThan(100);
 
   // The Offline page reads this device's own cache: both site packs and the app are saved.
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Offline use' }).click();

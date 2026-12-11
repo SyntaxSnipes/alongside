@@ -43,6 +43,8 @@ built JavaScript, so restrict it to the app's address in the Esri dashboard.
 - Path data © OpenStreetMap contributors, ODbL (`data/OSM-ATTRIBUTION.md`).
 - The bundled sample campus is invented and labelled SIMULATED wherever it appears.
 - Every threshold and cost has a source or is labelled "placeholder: unsourced" in `data/sources.md`.
+- The interactive map uses MapLibre GL JS (© MapLibre contributors, BSD-3-Clause), bundled with the app.
+  It loads no map tiles: the paths come from the site pack. Satellite imagery is the one optional online extra.
 
 ## Documents
 

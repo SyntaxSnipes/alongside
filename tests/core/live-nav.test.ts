@@ -189,6 +189,8 @@ describe('satellite tiles', () => {
 
   it('builds Esri URLs as tile/z/y/x with the key as token, and keeps its attribution', () => {
     expect(ESRI_IMAGERY.url(18, 170, 110, 'k&1')).toBe('https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/110/170?token=k%261');
+    // The map's tile template gives the same URL once MapLibre fills in z, y and x.
+    expect(ESRI_IMAGERY.template('k&1').replace('{z}', '18').replace('{y}', '110').replace('{x}', '170')).toBe(ESRI_IMAGERY.url(18, 170, 110, 'k&1'));
     expect(ESRI_IMAGERY.attribution).toBe('Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community');
   });
 

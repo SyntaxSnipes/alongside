@@ -782,3 +782,17 @@ estimated).
   `index.html` already says "Alongside needs JavaScript to run". A select inside the React page would only ever
   appear when JavaScript runs, so it could not be a no-JavaScript fallback. Rejected: pre-rendering a plain form,
   because routing itself runs in JavaScript on the device, so a form without it could not give a route.
+
+## 2026-12-11: the Figma screens in docs/design are the visual source of truth
+- **Colours:** every text colour in the screens was sampled pixel by pixel and matches an existing token; all
+  pass 4.5:1 (lowest 7.1:1, the pink "High" pill and alert banner). Two non-text cues fall short and are not
+  copied as the only cue: the active tab's tint is 1.1:1 against white (the current tab is also bold and has a
+  bar under its label), and unselected chips keep our darker control border so they read as controls.
+- **Light is the default whatever the device says;** dark is a choice under "Colour theme" (Light, Dark, Match
+  this device), stored on the device. Before, dark followed the device setting.
+- **Phones get the design's bottom tab bar** with Route, Offline and Report (the route page, a new Offline page and
+  Field audit). The owner dashboard and the theme are behind a Menu button. The tab bar hides during live
+  navigation, which has its own buttons. Fixed bars leave room for focused fields (WCAG 2.4.11).
+- **Offline page:** in the style of "03 · Offline maps", but it reports only what this device's cache holds
+  (read through the Cache API), not a download flow we do not have.
+- Not copied: the "Waymark" name, invented figures, log-in, accounts, welcome screens, Explore.

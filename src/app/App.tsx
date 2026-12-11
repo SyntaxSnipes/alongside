@@ -3,6 +3,7 @@ import { NavPage } from '../nav/NavPage';
 import { OwnerPage } from '../owner/OwnerPage';
 import { HomePage } from './HomePage';
 import { NotFoundPage } from './NotFoundPage';
+import { OfflinePage } from './OfflinePage';
 import { useHashRoute, type RouteId } from './routes';
 import { Shell } from './Shell';
 import { SiteProvider, useSite } from './site-context';
@@ -12,6 +13,7 @@ const PAGES: Record<RouteId, () => React.JSX.Element> = {
   owner: OwnerPage,
   nav: NavPage,
   audit: AuditPage,
+  offline: OfflinePage,
   not_found: NotFoundPage,
 };
 

@@ -1,6 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react';
-import { Chart, Chevron, Clipboard, LogoMark, Route, type IconProps } from './icons';
-import { NAV_ORDER, ROUTES, hrefFor, type RouteId } from './routes';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { Chart, Chevron, Clipboard, Download, LogoMark, Menu, Report, Route, type IconProps } from './icons';
+import { NAV_ORDER, ROUTES, TAB_ORDER, hrefFor, type RouteId } from './routes';
+import { THEME_LABEL, useTheme, type ThemeChoice } from './theme';
 import { SimulatedBanner } from './SimulatedBanner';
 import { useSite } from './site-context';
 import { UpdateNotice } from './UpdateNotice';
@@ -12,7 +13,28 @@ interface ShellProps {
   children: ReactNode;
 }
 
-const NAV_ICON: Record<(typeof NAV_ORDER)[number], (p: IconProps) => React.JSX.Element> = { owner: Chart, nav: Route, audit: Clipboard };
+const NAV_ICON: Record<(typeof NAV_ORDER)[number], (p: IconProps) => React.JSX.Element> = { owner: Chart, nav: Route, audit: Clipboard, offline: Download };
+const TAB_ICON: Record<(typeof TAB_ORDER)[number]['id'], (p: IconProps) => React.JSX.Element> = { nav: Route, offline: Download, audit: Report };
+
+/** Light by default; dark or the device's setting on request (src/app/theme.ts). */
+function ThemePicker() {
+  const id = useId();
+  const [choice, setChoice] = useTheme();
+  return (
+    <div className="theme-picker">
+      <label htmlFor={id} className="nav-label">
+        Colour theme
+      </label>
+      <select id={id} value={choice} onChange={(e) => setChoice(e.target.value as ThemeChoice)}>
+        {(Object.keys(THEME_LABEL) as ThemeChoice[]).map((c) => (
+          <option key={c} value={c}>
+            {THEME_LABEL[c]}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
 
 /** The site the pages show, for the sidebar card and the eyebrow. */
 function useSiteLabel(): { short: string; name: string } {
@@ -25,6 +47,9 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
   const firstRender = useRef(true);
   const info = ROUTES[route];
   const site = useSiteLabel();
+  const [menuOpen, setMenuOpen] = useState(false);
+  // A new page closes the phone menu.
+  useEffect(() => setMenuOpen(false), [route]);
 
   // On a single-page app, changing the hash does not tell a screen reader that a new page
   // arrived. Update the title and move focus to the new page's <h1> so it is announced.
@@ -57,13 +82,19 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
         Skip to main content
       </a>
       <div className="app">
-        <header className="sidebar">
+        <header className={`sidebar${menuOpen ? ' menu-open' : ''}`}>
           <a className="brand" href={hrefFor('home')} aria-current={route === 'home' ? 'page' : undefined}>
             <span className="logo-tile">
               <LogoMark size={22} />
             </span>
             <span className="wordmark">Alongside</span>
           </a>
+          {/* Phones: the pages and the theme sit behind this button; the tab bar below has the three main ones. */}
+          <button type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="side-menu" onClick={() => setMenuOpen((o) => !o)}>
+            <Menu />
+            Menu
+          </button>
+          <div className="side-menu" id="side-menu">
           <nav aria-label="Main" className="side-nav">
             <p className="nav-label" aria-hidden="true">
               Pages
@@ -82,10 +113,12 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
               })}
             </ul>
           </nav>
+          <ThemePicker />
           <div className="workspace-card">
             <p className="nav-label">Site</p>
             <p className="workspace-name">{site.name}</p>
             <p className="workspace-meta">Works offline after the first visit</p>
+          </div>
           </div>
         </header>
         <div className="content">
@@ -131,6 +164,22 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
           </footer>
         </div>
       </div>
+      {/* Phones only (CSS): the design's bottom tab bar. Hidden during live navigation, which has its own buttons there. */}
+      <nav aria-label="Tab bar" className="tab-bar">
+        <ul>
+          {TAB_ORDER.map((t) => {
+            const Icon = TAB_ICON[t.id];
+            return (
+              <li key={t.id}>
+                <a href={hrefFor(t.id)} aria-current={route === t.id ? 'page' : undefined}>
+                  <Icon size={22} />
+                  <span>{t.label}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </>
   );
 }

@@ -7,6 +7,7 @@ import { mapProjection, project, routeLine } from '../../src/core/live-nav';
 import { buildMetricsContext } from '../../src/core/metrics';
 import type { SitePack } from '../../src/core/schema';
 import { choosePlace } from './places';
+import { useScheme } from './theme';
 
 // Live navigation on the bundled simulated sample. Step advance and off-route detection
 // themselves are pinned in tests/core/live-nav.test.ts; these tests check the page around them:
@@ -269,7 +270,7 @@ for (const scheme of ['light', 'dark'] as const) {
   test(`no serious or critical axe violations during live navigation over imagery (${scheme})`, async ({ page }) => {
     await page.route(TILE, (r) => r.fulfill({ contentType: 'image/png', body: PNG }));
     await page.clock.install();
-    await page.emulateMedia({ colorScheme: scheme });
+    await useScheme(page, scheme);
     await route(page);
     await page.getByRole('button', { name: 'Start navigation' }).click();
     let results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();

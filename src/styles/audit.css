@@ -192,7 +192,7 @@ button.choice-tile:hover {
 @media (max-width: 899px) {
   .sticky-actions {
     position: sticky;
-    bottom: 0;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)); /* above the tab bar */
     z-index: 2;
     margin: 16px -16px -16px;
     padding: 4px 16px 12px;
@@ -204,6 +204,6 @@ button.choice-tile:hover {
   }
   /* Keep a focused field from scrolling under the save bar (WCAG 2.4.11). */
   html:has(.sticky-actions) {
-    scroll-padding-bottom: 150px;
+    scroll-padding-bottom: 230px;
   }
 }

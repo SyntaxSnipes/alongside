@@ -12,6 +12,10 @@ import './styles/owner.css';
 import './styles/nav.css';
 import './styles/audit.css';
 import { App } from './app/App';
+import { applyTheme, loadTheme } from './app/theme';
+
+// Before the first paint, so a reader who chose dark never sees a flash of light.
+applyTheme(loadTheme());
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element in index.html');

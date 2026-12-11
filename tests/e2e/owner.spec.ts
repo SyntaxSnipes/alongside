@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PLAN_CSV_COLUMNS } from '../../src/core/dashboard';
+import { useScheme } from './theme';
 
 // The owner dashboard on the bundled simulated sample (its figures are pinned in
 // tests/core/sample-site.test.ts and tests/core/dashboard.test.ts).
@@ -92,7 +93,7 @@ test('switching to the pilot removes the banner; a pack file can be opened and a
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`no serious or critical axe violations on the loaded dashboard (${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme });
+    await useScheme(page, scheme);
     await open(page);
     await page.getByLabel('Trip to show').selectOption({ label: 'Dorm A to Library' });
     await page.getByText('Next if the budget grows').count();

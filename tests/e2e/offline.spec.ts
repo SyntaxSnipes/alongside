@@ -36,6 +36,15 @@ test('after the first load, the app reloads and navigates with no network', asyn
   await page.getByRole('button', { name: 'Find route' }).click();
   await expect(page.locator('.step-list > li').first()).toContainText('Start at Bus stop: Library / back of Main Building.');
 
+  // The Offline page reads this device's own cache: both site packs and the app are saved.
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Offline use' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'You are offline now' })).toBeVisible();
+  const saved = page.getByRole('region', { name: 'Saved on this device' });
+  for (const name of ['American University of Sharjah (pilot)', 'Sample campus (SIMULATED)', 'The app itself']) {
+    await expect(saved.getByRole('listitem').filter({ hasText: name })).toContainText('Saved');
+  }
+  await expect(saved.getByRole('listitem').filter({ hasText: 'American University of Sharjah' })).toContainText(/\d\.\d MB · saved on this device/);
+
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible"'))).toBe(true);
 });

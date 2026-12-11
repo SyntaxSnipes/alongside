@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { choosePlace } from './places';
+import { useScheme } from './theme';
 
 // The route page on the bundled simulated sample. The directions themselves are pinned in
 // tests/core/directions.test.ts; these tests check the page around them.
@@ -218,7 +219,7 @@ test.describe('place comboboxes', () => {
 
   for (const scheme of ['light', 'dark'] as const) {
     test(`no serious or critical axe violations with the list open (${scheme})`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: scheme });
+      await useScheme(page, scheme);
       await open(page);
       await box(page, 'Start').fill('d');
       await page.keyboard.press('ArrowDown');
@@ -309,7 +310,7 @@ test('"Not now" closes the report offer but keeps the block', async ({ page }) =
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`no serious or critical axe violations with a route shown (${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme });
+    await useScheme(page, scheme);
     await open(page);
     await page.getByText('Route options').click();
     await find(page, 'Dorm A (dorm)', 'Library (library)', 'Wheelchair users');

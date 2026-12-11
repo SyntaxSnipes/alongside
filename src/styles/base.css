@@ -178,20 +178,219 @@ main {
     height: 100vh;
   }
 }
+/* Desktop: the menu's contents fill the sidebar and the site card sits at the bottom. */
+.side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+.menu-button {
+  display: none;
+}
 @media (max-width: 899px) {
+  /* Phones: brand and a Menu button; the pages and the theme open below it. The bottom tab bar
+     has the three pages people use on the move. */
   .sidebar {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
-    padding: 10px 20px;
+    padding: 8px 20px;
   }
-  .sidebar .nav-label,
+  .menu-button {
+    display: inline-flex;
+    color: var(--on-nav);
+    background: transparent;
+    border-color: var(--nav-label);
+  }
+  .side-menu {
+    display: none;
+    flex-basis: 100%;
+    gap: 16px;
+    padding: 4px 0 12px;
+  }
+  .sidebar.menu-open .side-menu {
+    display: flex;
+  }
+  .sidebar .side-nav .nav-label,
   .workspace-card {
     display: none;
   }
 }
+
+.theme-picker select {
+  min-height: 44px;
+  width: 100%;
+}
+.theme-picker .nav-label {
+  display: block;
+}
+
+/* ---------------------------------------------------------------- phone tab bar (design 02, B2, 03) */
+
+.tab-bar {
+  display: none;
+}
+@media (max-width: 899px) {
+  .app {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  .tab-bar {
+    display: block;
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .tab-bar ul {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 480px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .tab-bar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    border-radius: 14px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 16px;
+  }
+  /* Current tab: tint, bold text and a bar under the label. The tint alone is 1.1:1 against the
+     bar's white, so it is never the only cue. */
+  .tab-bar a[aria-current='page'] {
+    background: var(--primary-tint);
+    color: var(--primary);
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 var(--primary);
+  }
+  /* Keep a focused control from scrolling under the tab bar (WCAG 2.4.11). */
+  html {
+    scroll-padding-bottom: 96px;
+  }
+  /* Live navigation has its own buttons at the bottom. */
+  body.live-nav .tab-bar {
+    display: none;
+  }
+  body.live-nav .app {
+    padding-bottom: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- shared page parts (design 03) */
+
+.feature-card {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 0 0 16px;
+}
+.feature-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--on-primary);
+  margin: 0 0 6px;
+}
+.feature-card p {
+  margin: 0;
+}
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  color: var(--ink-muted);
+}
+.status-line.offline {
+  color: var(--ink);
+  font-weight: 700;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.section-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.row-cards {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-width: 720px;
+}
+.row-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.row-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.row-title {
+  font-weight: 700;
+  color: var(--ink);
+}
+.row-sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-muted);
+}
+.icon-tile.lime-sm {
+  background: var(--accent-lime);
+  color: var(--on-lime);
+}
+.plain-list {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  max-width: 70ch;
+}
+.plain-list li + li {
+  margin-top: 6px;
+}
+
+.info-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--primary-tint);
+  color: var(--primary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+
 
 .brand {
   display: inline-flex;

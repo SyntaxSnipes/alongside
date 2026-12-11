@@ -90,14 +90,6 @@ export function themes(css: string): Record<'light' | 'dark', Record<string, str
   return { light, dark: { ...light, ...tokensIn(css, ":root[data-theme='dark'] {") } };
 }
 
-/** The dark block is written twice (system setting and [data-theme]); they must be the same. */
-export function darkBlocksDiffer(css: string): string[] {
-  const media = tokensIn(css, ":root:not([data-theme='light']) {");
-  const attr = tokensIn(css, ":root[data-theme='dark'] {");
-  const names = new Set([...Object.keys(media), ...Object.keys(attr)]);
-  return [...names].filter((n) => media[n] !== attr[n]).map((n) => `--${n}: ${media[n] ?? '(missing)'} vs ${attr[n] ?? '(missing)'}`);
-}
-
 function resolve(t: Record<string, string>, name: string, seen = 0): string {
   if (name.startsWith('#')) return name;
   const v = t[name];
@@ -165,9 +157,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       );
     }
   }
-  const differ = darkBlocksDiffer(readFileSync(join(import.meta.dirname, '../src/styles/tokens.css'), 'utf8'));
-  if (differ.length > 0) console.log(`\nThe two dark blocks differ:\n  ${differ.join('\n  ')}`);
   const failed = rows.filter((r) => !r.pass);
   console.log(`\n${rows.length - failed.length} of ${rows.length} pairs pass.`);
-  if (failed.length > 0 || differ.length > 0) process.exit(1);
+  if (failed.length > 0) process.exit(1);
 }

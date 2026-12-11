@@ -188,3 +188,43 @@ export const Device = ({ size }: P) => (
     <path d="M11 18h2" />
   </Svg>
 );
+export const Menu = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Svg>
+);
+/** A speech bubble with a mark: "Report", as in the design's tab bar. */
+export const Report = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4V5a1 1 0 0 1 1-1z" />
+    <path d="M12 7.5v3.5M12 13.5v.01" />
+  </Svg>
+);
+export const Wifi = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0" />
+    <path d="M12 19.5v.01" />
+  </Svg>
+);
+export const Speaker = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M4 10h3l5-4v12l-5-4H4z" />
+    <path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10" />
+  </Svg>
+);
+export const Close = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </Svg>
+);
+export const Search = ({ size }: P) => (
+  <Svg size={size}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16l4 4" />
+  </Svg>
+);
+export const Back = ({ size = 18 }: P) => (
+  <Svg size={size}>
+    <path d="M15 6l-6 6 6 6" />
+  </Svg>
+);

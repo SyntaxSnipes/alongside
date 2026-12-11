@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { checkContrast, darkBlocksDiffer, ratio } from '../../scripts/contrast';
+import { checkContrast, ratio } from '../../scripts/contrast';
 
 const css = readFileSync(join(import.meta.dirname, '../../src/styles/tokens.css'), 'utf8');
 
@@ -17,7 +17,8 @@ describe('colour contrast of the design tokens', () => {
     expect(failed.map((r) => `${r.theme}: ${r.fg} on ${r.bg} ${r.ratio.toFixed(2)}`)).toEqual([]);
   });
 
-  it('the two dark blocks (system setting and [data-theme]) are identical', () => {
-    expect(darkBlocksDiffer(css)).toEqual([]);
+  it('light is the default: dark applies only with data-theme="dark", never from the device setting alone', () => {
+    expect(css).not.toContain('prefers-color-scheme');
+    expect(css).toContain(":root[data-theme='dark'] {");
   });
 });

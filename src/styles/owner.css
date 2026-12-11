@@ -179,19 +179,6 @@ p.hint {
   background: var(--chart-4);
 }
 
-.info-note {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin: 12px 0 0;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--primary-tint);
-  color: var(--primary);
-  font-size: 13px;
-  line-height: 18px;
-}
-
 /* ---------------------------------------------------------------- what needs attention */
 
 .attn-list {

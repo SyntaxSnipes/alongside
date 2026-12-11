@@ -136,6 +136,11 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   useEffect(() => {
     if (liveOn) setSelected(live.state.step);
   }, [liveOn, live.state.step]);
+  // Phones: live navigation replaces the tab bar with its own buttons (base.css).
+  useEffect(() => {
+    document.body.classList.toggle('live-nav', liveOn);
+    return () => document.body.classList.remove('live-nav');
+  }, [liveOn]);
   const closeLive = () => {
     live.stop();
     setLiveOpen(false);

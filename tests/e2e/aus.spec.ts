@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { choosePlace } from './places';
+import { useScheme } from './theme';
 
 // The AUS pilot is the default site. Its places come from docs/aus-places-trips.json (halls matched from a screenshot's labels); the
 // figures below are those printed by `npm run metrics -- --site aus` (OSM tags only, no audit yet).
@@ -55,7 +56,7 @@ test('a route from a hall whose door is not mapped says the location needs confi
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`no serious or critical axe violations on the AUS dashboard (${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme });
+    await useScheme(page, scheme);
     await page.goto('./#/owner');
     await expect(page.getByRole('heading', { name: 'Places' })).toBeVisible();
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();

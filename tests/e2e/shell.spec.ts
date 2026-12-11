@@ -17,6 +17,7 @@ for (const [label, heading, hash] of [
   ['Owner dashboard', 'Owner dashboard', '#/owner'],
   ['Find a route', 'Find a route', '#/nav'],
   ['Field audit', 'Field audit', '#/audit'],
+  ['Offline use', 'Offline use', '#/offline'],
 ] as const) {
   test(`nav link "${label}" opens ${hash}, marks it current and focuses the heading`, async ({ page }) => {
     await page.goto('./');
@@ -66,4 +67,60 @@ test('font is self-hosted and no request leaves localhost', async ({ page }) => 
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible"'))).toBe(true);
   expect(external).toEqual([]);
+});
+
+test.describe('colour theme', () => {
+  const theme = (page: import('@playwright/test').Page) => page.locator('html');
+  test('light is the default even when the device asks for dark; dark is a choice that is remembered', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('./#/nav');
+    await expect(theme(page)).toHaveAttribute('data-theme', 'light');
+    const picker = page.getByLabel('Colour theme');
+    await expect(picker).toHaveValue('light');
+    await picker.selectOption({ label: 'Dark' });
+    await expect(theme(page)).toHaveAttribute('data-theme', 'dark');
+    await page.reload();
+    await expect(theme(page)).toHaveAttribute('data-theme', 'dark');
+    await expect(page.getByLabel('Colour theme')).toHaveValue('dark');
+  });
+  test('"Match this device" follows the device setting as it changes', async ({ page }) => {
+    await page.goto('./');
+    await page.getByLabel('Colour theme').selectOption({ label: 'Match this device' });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(theme(page)).toHaveAttribute('data-theme', 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(theme(page)).toHaveAttribute('data-theme', 'light');
+  });
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test('a bottom tab bar has Route, Offline and Report, and marks the current one', async ({ page }) => {
+    await page.goto('./#/nav');
+    const tabs = page.getByRole('navigation', { name: 'Tab bar' });
+    await expect(tabs.getByRole('link')).toHaveText(['Route', 'Offline', 'Report']);
+    await expect(tabs.getByRole('link', { name: 'Route' })).toHaveAttribute('aria-current', 'page');
+    await tabs.getByRole('link', { name: 'Report' }).click();
+    await expect(h1(page)).toHaveText('Field audit');
+    await expect(tabs.getByRole('link', { name: 'Report' })).toHaveAttribute('aria-current', 'page');
+    await tabs.getByRole('link', { name: 'Offline' }).click();
+    await expect(h1(page)).toHaveText('Offline use');
+  });
+  test('the other pages and the theme are behind the Menu button', async ({ page }) => {
+    await page.goto('./#/nav');
+    const menu = page.getByRole('button', { name: 'Menu' });
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
+    await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Owner dashboard' }).click();
+    await expect(h1(page)).toHaveText('Owner dashboard');
+    await expect(menu).toHaveAttribute('aria-expanded', 'false'); // a new page closes it
+  });
+});
+
+test('on a wide screen there is no tab bar and no Menu button', async ({ page }) => {
+  await page.goto('./#/nav');
+  await expect(page.getByRole('navigation', { name: 'Tab bar' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
 });

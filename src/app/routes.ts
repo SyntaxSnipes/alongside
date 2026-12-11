@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 // Hash routes (#/owner, #/nav, #/audit): no server rewrites needed, so the build works offline
 // and from any folder or static host. See docs/DECISIONS.md.
 
-export type RouteId = 'home' | 'owner' | 'nav' | 'audit' | 'not_found';
+export type RouteId = 'home' | 'owner' | 'nav' | 'audit' | 'offline' | 'not_found';
 
 export interface RouteInfo {
   id: RouteId;
@@ -40,13 +40,27 @@ export const ROUTES: Record<RouteId, RouteInfo> = {
     eyebrow: 'Alongside / Field audit',
     description: 'Record barriers and stretches checked clear, on site or from a desk audit. Records stay on this phone until you export them.',
   },
+  offline: {
+    id: 'offline',
+    title: 'Offline use',
+    navLabel: 'Offline use',
+    eyebrow: 'Alongside / Offline',
+    description: 'What works with no connection, and which sites are saved on this device.',
+  },
   not_found: { id: 'not_found', title: 'Page not found' },
 };
 
 /** Order of links in the main navigation. */
-export const NAV_ORDER = ['owner', 'nav', 'audit'] as const satisfies readonly RouteId[];
+export const NAV_ORDER = ['owner', 'nav', 'audit', 'offline'] as const satisfies readonly RouteId[];
 
-const PATHS: Record<string, RouteId> = { '': 'home', '/': 'home', '/owner': 'owner', '/nav': 'nav', '/audit': 'audit' };
+/** The phone tab bar (under 900 px): the three things people do on the move, with short labels. */
+export const TAB_ORDER = [
+  { id: 'nav', label: 'Route' },
+  { id: 'offline', label: 'Offline' },
+  { id: 'audit', label: 'Report' },
+] as const satisfies readonly { id: RouteId; label: string }[];
+
+const PATHS: Record<string, RouteId> = { '': 'home', '/': 'home', '/owner': 'owner', '/nav': 'nav', '/audit': 'audit', '/offline': 'offline' };
 
 /** "#/owner" → "owner". Ignores a trailing slash and anything after "?". Unknown → "not_found". */
 export function parseHash(hash: string): RouteId {

@@ -175,3 +175,13 @@ The team cannot visit campus, so every check below is a desk audit, logged as es
   another name.
 - **Not added as a place:** the Chemical Store.
 
+
+## Place comboboxes on the route page (2026-12-11)
+- **Not tried with a real screen reader** (VoiceOver on iPhone or Mac, TalkBack, NVDA, JAWS). Tested only with
+  automated checks (axe, roles and states in Playwright) in desktop Chromium. Support for `aria-activedescendant`
+  and for group labels inside a listbox differs between screen readers and browsers; check that the highlighted
+  option and the result count are read out on the team's phones.
+- **The category synonyms** (residence, hall, mosque, health, food…) are our guess at what people type. Check them
+  with users.
+- **On a phone the open list can run below the screen edge**; the page scrolls to show it. Check this with the
+  on-screen keyboard open.

@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { choosePlace } from './places';
 
 // The AUS pilot is the default site. Its places come from docs/aus-places-trips.json (halls matched from a screenshot's labels); the
 // figures below are those printed by `npm run metrics -- --site aus` (OSM tags only, no audit yet).
@@ -46,8 +47,8 @@ test('places list the unconfirmed locations and every hall separately, with step
 
 test('a route from a hall whose door is not mapped says the location needs confirming', async ({ page }) => {
   await page.goto('./#/nav');
-  await page.getByLabel('Start', { exact: true }).selectOption({ label: 'Dorm MN (dorm)' });
-  await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'Engineering Sciences Building (teaching)' });
+  await choosePlace(page, 'Start', 'Dorm MN (dorm)');
+  await choosePlace(page, 'Destination', 'Engineering Sciences Building (teaching)');
   await page.getByRole('button', { name: 'Find route' }).click();
   await expect(page.getByText('The entrance location of Dorm MN has not yet been confirmed on campus')).toBeVisible();
 });

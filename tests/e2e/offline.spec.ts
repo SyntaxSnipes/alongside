@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { choosePlace } from './places';
 
 // The core offline promise: after one visit with a connection, the app loads, navigates
 // and renders its font with the network switched off.
@@ -30,8 +31,8 @@ test('after the first load, the app reloads and navigates with no network', asyn
   // The route page routes on the device too.
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Find a route' }).click();
   // On the AUS pilot, the default site.
-  await page.getByLabel('Start', { exact: true }).selectOption({ label: 'Bus stop: Library / back of Main Building (bus stop)' });
-  await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'Library (library)' });
+  await choosePlace(page, 'Start', 'Bus stop: Library / back of Main Building (bus stop)');
+  await choosePlace(page, 'Destination', 'Library (library)');
   await page.getByRole('button', { name: 'Find route' }).click();
   await expect(page.locator('.step-list > li').first()).toContainText('Start at Bus stop: Library / back of Main Building.');
 

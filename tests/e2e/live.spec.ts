@@ -6,6 +6,7 @@ import { navigate } from '../../src/core/directions';
 import { mapProjection, project, routeLine } from '../../src/core/live-nav';
 import { buildMetricsContext } from '../../src/core/metrics';
 import type { SitePack } from '../../src/core/schema';
+import { choosePlace } from './places';
 
 // Live navigation on the bundled simulated sample. Step advance and off-route detection
 // themselves are pinned in tests/core/live-nav.test.ts; these tests check the page around them:
@@ -23,8 +24,8 @@ test.beforeEach(async ({ page }) => {
 
 async function route(page: Page, who: 'Wheelchair users' | 'Blind or low-vision people' = 'Blind or low-vision people') {
   await page.goto('./#/nav');
-  await page.getByLabel('Start', { exact: true }).selectOption({ label: 'Dorm A (dorm)' });
-  await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'Library (library)' });
+  await choosePlace(page, 'Start', 'Dorm A (dorm)');
+  await choosePlace(page, 'Destination', 'Library (library)');
   await page.getByRole('radio', { name: who }).check();
   await page.getByRole('button', { name: 'Find route' }).click();
 }

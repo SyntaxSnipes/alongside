@@ -760,3 +760,25 @@ estimated).
 - **Building 1 keeps the name "Main Building"** (team decision), with the map's "Main Building Auditorium" as another
   name, because the place is the building, not only its auditorium.
 
+
+## 2026-12-11: one combobox each for start and destination
+- **Decision:** the route page's search box plus native select is replaced by one combobox per end, following the
+  WAI-ARIA Authoring Practices combobox pattern, "list autocomplete without automatic selection". Typing filters a
+  listbox under the input; Up and Down move (wrapping), Enter picks, Escape closes the list and a second Escape clears
+  the field, Tab leaves without picking. The input keeps focus and names the highlighted option with
+  `aria-activedescendant`. This reverses the M4 choice of native controls, at the team's request.
+- **Matching:** every typed word must begin a word of the place's name, one of its other names, or its category label
+  or synonyms ("lib" finds Library, "bus" finds bus stops and also Business Administration). Matching the start of
+  words, not any substring, stops one letter from matching nearly everything. The synonym list (residence, hall,
+  mosque, health and so on) is ours. Within a category, names starting with the query come first, then other-name
+  matches; categories are always in the same order so screen reader users meet them predictably. The logic is pure
+  and unit tested (`src/core/place-search.ts`).
+- **Announcing results:** a polite status says how many places match once typing pauses for 0.4 s, so a screen
+  reader is not interrupted on every key.
+- **"Use my location"** is always the first option in the start list, whatever is typed. It replaces the separate
+  button.
+- **A full name typed and left** ("library", "ESB") is taken as the choice, so typing without using the list works.
+- **No native select fallback.** The app is rendered by JavaScript: without it nothing on the page renders, and
+  `index.html` already says "Alongside needs JavaScript to run". A select inside the React page would only ever
+  appear when JavaScript runs, so it could not be a no-JavaScript fallback. Rejected: pre-rendering a plain form,
+  because routing itself runs in JavaScript on the device, so a form without it could not give a route.

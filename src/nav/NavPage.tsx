@@ -25,7 +25,7 @@ import type { UnknownMode } from '../core/route';
 import type { BarrierType, ProfileId } from '../core/schema';
 import { km, PROFILE_LABEL } from '../owner/format';
 import { loadBlocks, saveBlocks } from './blocks-store';
-import { PlacePicker } from './PlacePicker';
+import { PlaceCombobox } from './PlaceCombobox';
 import { ReportForm } from './ReportForm';
 import { ESRI_KEY } from '../app/imagery-key';
 import { useOnline } from './ImageryLayer';
@@ -263,21 +263,22 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
         )}
         <div className="row">
           <div>
-            <PlacePicker
+            <PlaceCombobox
               label="Start"
               places={places}
               value={from}
               onChange={setFrom}
-              extra={loc.status === 'found' ? [{ value: HERE, label: `Your location (about ${Math.round(loc.end!.offsetM)} m from the nearest junction)` }] : []}
+              location={{
+                value: HERE,
+                chosenText: loc.status === 'found' ? `Your location (about ${Math.round(loc.end!.offsetM)} m from the nearest junction)` : null,
+                onPick: findLocation,
+              }}
             />
-            <button type="button" onClick={findLocation} disabled={loc.status === 'finding'}>
-              Use my location as the start
-            </button>
             <p className="hint" role="status">
               {loc.status === 'finding' ? 'Finding your location…' : loc.status === 'found' ? 'Location found: "Your location" is now the start.' : (loc.message ?? '')}
             </p>
           </div>
-          <PlacePicker label="Destination" places={places} value={to} onChange={setTo} />
+          <PlaceCombobox label="Destination" places={places} value={to} onChange={setTo} />
         </div>
 
         <fieldset>

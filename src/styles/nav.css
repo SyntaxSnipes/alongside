@@ -583,3 +583,108 @@ button.wide {
   stroke-dasharray: 4 3;
   vector-effect: non-scaling-stroke;
 }
+
+/* ---------------------------------------------------------------- place combobox (APG list autocomplete) */
+/* The highlighted option has a bar on its left edge as well as a tint, so it is not shown by colour
+   alone; the chosen place has a check mark. Options are at least 44 px tall. */
+
+.combo-box {
+  position: relative;
+  max-width: 32rem;
+}
+.combo-box input[role='combobox'] {
+  padding-right: 48px;
+}
+.combo-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+}
+/* The chevron icon points right: turned to point down when closed, up when open. */
+.combo-toggle svg {
+  transform: rotate(90deg);
+}
+.combo-toggle[aria-expanded='true'] svg {
+  transform: rotate(-90deg);
+}
+.combo-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: min(50vh, 22rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(29, 25, 50, 0.18);
+  padding: 4px 0;
+}
+.combo-list[hidden] {
+  display: none;
+}
+.combo-group {
+  padding: 10px 12px 4px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.combo-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px 6px 8px;
+  cursor: pointer;
+  color: var(--ink);
+  border-left: 4px solid transparent;
+}
+.combo-option.active {
+  background: var(--primary-tint);
+  border-left-color: var(--primary);
+}
+.combo-option.location {
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+.combo-icon {
+  flex: none;
+  width: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+}
+.combo-text {
+  display: flex;
+  flex-direction: column;
+}
+.combo-aka {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.combo-empty {
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+@media (forced-colors: active) {
+  .combo-option.active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

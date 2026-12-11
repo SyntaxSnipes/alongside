@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { choosePlace } from './places';
 
 // The route page on the bundled simulated sample. The directions themselves are pinned in
 // tests/core/directions.test.ts; these tests check the page around them.
@@ -17,8 +18,8 @@ async function open(page: Page) {
   await expect(page.getByRole('heading', { name: 'Plan a route' })).toBeVisible();
 }
 async function find(page: Page, from: string, to: string, who: 'Wheelchair users' | 'Blind or low-vision people') {
-  await page.getByLabel('Start', { exact: true }).selectOption({ label: from });
-  await page.getByLabel('Destination', { exact: true }).selectOption({ label: to });
+  await choosePlace(page, 'Start', from);
+  await choosePlace(page, 'Destination', to);
   await page.getByRole('radio', { name: who }).check();
   await page.getByRole('button', { name: 'Find route' }).click();
 }
@@ -106,20 +107,128 @@ test('a blocked route says why and links to the fix on the owner dashboard', asy
   await expect(page.locator('[data-barrier-ids~="audit:SIM-001"]')).toBeFocused();
 });
 
-test('asks for missing choices, filters places and marks a route out of date', async ({ page }) => {
+test('asks for missing choices and marks a route out of date', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Find route' }).click();
   await expect(page.getByRole('alert')).toHaveText('Choose where you start.');
   await expect(page.getByRole('alert')).toBeFocused();
 
-  await page.getByLabel('Search: start').fill('dorm');
-  await expect(page.getByText('2 of 7 places match.')).toBeVisible();
-  await expect(page.getByLabel('Start', { exact: true }).locator('option')).toHaveCount(3);
 
   await find(page, 'Dorm A (dorm)', 'Library (library)', 'Wheelchair users');
   await expect(page.getByText('The choices changed since this route was found')).toHaveCount(0);
   await page.getByRole('radio', { name: 'Blind or low-vision people' }).check();
   await expect(page.getByText('The choices changed since this route was found')).toBeVisible();
+});
+
+test.describe('place comboboxes', () => {
+  const box = (page: Page, name: 'Start' | 'Destination') => page.getByRole('combobox', { name, exact: true });
+  const list = (page: Page, name: 'Start' | 'Destination') => page.getByRole('listbox', { name, exact: true });
+  const activeName = (page: Page, name: 'Start' | 'Destination') =>
+    box(page, name).evaluate((el) => document.getElementById(el.getAttribute('aria-activedescendant') ?? '')?.textContent?.trim() ?? '');
+
+  test('follows the combobox pattern: typing filters, arrows move, Enter picks, Escape closes then clears', async ({ page }) => {
+    await open(page);
+    const start = box(page, 'Start');
+    await expect(start).toHaveAttribute('aria-autocomplete', 'list');
+    await expect(start).toHaveAttribute('aria-expanded', 'false');
+    await expect(list(page, 'Start')).toBeHidden();
+
+    await start.focus();
+    await page.keyboard.type('dorm');
+    await expect(start).toHaveAttribute('aria-expanded', 'true');
+    await expect(list(page, 'Start').getByRole('option')).toHaveText(['Use my location', 'Dorm A (dorm)', 'Dorm B (dorm)']);
+    await expect(list(page, 'Start').getByRole('group', { name: 'Dorms' })).toBeVisible();
+    // The count is announced politely once typing pauses.
+    await expect(page.getByRole('status').filter({ hasText: 'places match' })).toHaveText('2 places match.');
+
+    await page.keyboard.press('ArrowDown');
+    expect(await activeName(page, 'Start')).toBe('Use my location');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    expect(await activeName(page, 'Start')).toBe('Dorm B (dorm)');
+    await expect(list(page, 'Start').getByRole('option', { name: 'Dorm B (dorm)' })).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('ArrowDown'); // wraps to the top
+    expect(await activeName(page, 'Start')).toBe('Use my location');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Enter');
+    await expect(start).toHaveValue('Dorm B');
+    await expect(start).toHaveAttribute('aria-expanded', 'false');
+    await expect(start).toBeFocused();
+
+    // Escape closes an open list and keeps the choice; a second Escape clears it.
+    await page.keyboard.press('ArrowDown');
+    await expect(start).toHaveAttribute('aria-expanded', 'true');
+    await expect(list(page, 'Start').getByRole('option')).toHaveCount(8); // all 7 places and "Use my location"
+    await page.keyboard.press('Escape');
+    await expect(start).toHaveAttribute('aria-expanded', 'false');
+    await expect(start).toHaveValue('Dorm B');
+    await page.keyboard.press('Escape');
+    await expect(start).toHaveValue('');
+    await page.getByRole('button', { name: 'Find route' }).click();
+    await expect(page.getByRole('alert')).toHaveText('Choose where you start.');
+  });
+
+  test('Tab leaves without picking; an exact name typed in full is taken', async ({ page }) => {
+    await open(page);
+    const to = box(page, 'Destination');
+    await to.fill('Lib');
+    await page.keyboard.press('Tab');
+    await expect(to).toHaveAttribute('aria-expanded', 'false');
+    await expect(to).toHaveValue('Lib');
+    await to.fill('library');
+    await page.keyboard.press('Tab');
+    await expect(to).toHaveValue('Library');
+    await choosePlace(page, 'Start', 'Dorm A (dorm)');
+    await page.getByRole('button', { name: 'Find route' }).click();
+    await expect(page.getByRole('heading', { name: /^Route from Dorm A to Library/ })).toBeVisible();
+  });
+
+  test('says when nothing matches, and the swap button swaps the text', async ({ page }) => {
+    await open(page);
+    const to = box(page, 'Destination');
+    await to.fill('zzz');
+    await expect(page.getByText('No places match “zzz”.')).toBeVisible();
+    await expect(to).toHaveAttribute('aria-expanded', 'false'); // the destination list has no options to show
+    await expect(page.getByRole('status').filter({ hasText: 'No places match.' })).toHaveCount(1);
+    await choosePlace(page, 'Start', 'Dorm A (dorm)');
+    await choosePlace(page, 'Destination', 'Library (library)');
+    await page.getByRole('button', { name: 'Swap start and destination' }).click();
+    await expect(box(page, 'Start')).toHaveValue('Library');
+    await expect(to).toHaveValue('Dorm A');
+  });
+
+  test('on AUS, matches other names and kinds of place, grouped by category', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('butterflynav:site', 'aus'));
+    await open(page);
+    const to = box(page, 'Destination');
+    await to.fill('esb');
+    await expect(list(page, 'Destination').getByRole('option')).toHaveText(['Engineering Sciences Building (teaching) Also called ESB']);
+    await to.fill('bus');
+    // "bus" also begins "Business Administration Building": every word typed must begin a word.
+    await expect(list(page, 'Destination').getByRole('group')).toHaveText([/^Teaching buildings/, /^Bus stops/]);
+    await expect(list(page, 'Destination').getByRole('group', { name: 'Bus stops' }).getByRole('option')).toHaveCount(4);
+    await to.fill('gate');
+    await expect(list(page, 'Destination').getByRole('group')).toHaveText([/^Gates/, /^Bus stops/]);
+    await to.fill('men dorm');
+    await expect(list(page, 'Destination').getByRole('option')).toHaveText([/^GH Men Dorm \(dorm\)/, /^KL Men's Dorms \(dorm\)/, /^Dorm MN \(dorm\)/, /^Dorms PQ \(dorm\)/]); // whole-name matches first; MN and PQ match on their other names
+    await to.fill('auditorium');
+    await list(page, 'Destination').getByRole('option', { name: /^Main Building \(teaching\)/ }).click();
+    await expect(to).toHaveValue('Main Building');
+  });
+
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`no serious or critical axe violations with the list open (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await open(page);
+      await box(page, 'Start').fill('d');
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowDown');
+      await expect(box(page, 'Start')).toHaveAttribute('aria-activedescendant', /.+/);
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
+    });
+  }
 });
 
 test('route options change the route: "checked paths only" can find no usable route', async ({ page }) => {
@@ -135,9 +244,14 @@ test.describe('with a location', () => {
   test.use({ geolocation: { latitude: 0.000905, longitude: 0.00001 }, permissions: ['geolocation'] });
   test('"use my location" starts the route at the nearest junction', async ({ page }) => {
     await open(page);
-    await page.getByRole('button', { name: 'Use my location as the start' }).click();
+    const start = page.getByRole('combobox', { name: 'Start', exact: true });
+    await start.click();
+    // "Use my location" is the first option of the start list.
+    await expect(page.getByRole('listbox', { name: 'Start' }).getByRole('option').first()).toHaveAccessibleName('Use my location');
+    await page.getByRole('option', { name: 'Use my location' }).click();
     await expect(page.getByText('Location found: "Your location" is now the start.')).toBeVisible();
-    await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'Dorm A (dorm)' });
+    await expect(start).toHaveValue(/^Your location \(about \d+ m from the nearest junction\)$/);
+    await choosePlace(page, 'Destination', 'Dorm A (dorm)');
     await page.getByRole('button', { name: 'Find route' }).click();
     await expect(page.locator('.step-list > li').first()).toContainText('Start at your location. Head south along the footpath for 100 m.');
   });

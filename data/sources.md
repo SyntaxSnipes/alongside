@@ -11,6 +11,12 @@ docs/OPEN_QUESTIONS.md.
 | Paths, crossings, steps and their tags | OpenStreetMap via the Overpass API, © OpenStreetMap contributors, ODbL-1.0. Extract timestamp in `data/sites/<site>/graph.json` | 2026-12-10 |
 | Tag meanings (kerb, tactile_paving, crossing, crossing:signals, traffic_signals:sound, incline, smoothness, wheelchair, highway=steps, width, surface, sidewalk) | OpenStreetMap wiki pages for each key | 2026-12-10 |
 
+## Place names (AUS)
+
+| Data | Source | Read |
+|---|---|---|
+| Official building names and numbers (1 Main Building Auditorium to 12 Engineering Sciences Building; Library, Food Court, Health Center, Student Center, Mosque, Sport Complex, gates) | Official AUS campus map, `aus_aerial_shot_r4.pdf` (an oblique aerial drawing with a numbered legend), supplied by the team on 2026-12-11. Used **for names only**; it is not to scale and is not kept in the repository. Every coordinate still comes from OpenStreetMap: each numbered building was matched to its OSM outline by the map's layout (see `compiledFrom.names` and each place's `source` in `data/sites/aus/places.json`) | 2026-12-11 |
+
 ## Satellite imagery (optional, online only)
 
 | Data | Source | Read |

@@ -10,3 +10,4 @@ dist-no-key/
 .env
 .env.*
 !.env.example
+docs/aus_aerial_shot_r4.pdf

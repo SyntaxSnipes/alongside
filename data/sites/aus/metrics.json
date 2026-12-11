@@ -2,7 +2,7 @@
  "simulated": false,
  "site": "aus",
  "areaName": "American University of Sharjah",
- "packBuiltAt": "2026-12-11T10:53:43.744Z",
+ "packBuiltAt": "2026-12-11T12:01:19.352Z",
  "auditDates": [],
  "osm": {
   "extractTimestamp": "2026-12-10T13:56:51Z",
@@ -23,33 +23,33 @@
    "blv": 20
   },
   "barriersAffectingBoth": 20,
-  "trips": 27,
+  "trips": 42,
   "blocked": {
    "wheelchair": {
-    "optimistic": 8,
-    "pessimistic": 27
+    "optimistic": 10,
+    "pessimistic": 42
    },
    "blv": {
-    "optimistic": 6,
-    "pessimistic": 27
+    "optimistic": 8,
+    "pessimistic": 42
    }
   },
   "unlocked": {
    "wheelchair": {
-    "optimistic": 8,
+    "optimistic": 10,
     "pessimistic": 0
    },
    "blv": {
-    "optimistic": 6,
+    "optimistic": 8,
     "pessimistic": 0
    }
   },
   "unlockedWeighted": {
-   "optimistic": 14,
+   "optimistic": 18,
    "pessimistic": 0
   },
   "planCostAED": 165000,
-  "aedPerTripUnlocked": 11785.714285714286,
+  "aedPerTripUnlocked": 9166.666666666666,
   "planSteps": 5,
   "stepsHelpingBoth": 3
  },
@@ -83,99 +83,115 @@
     "simulated": false,
     "setId": null,
     "name": "All trips",
-    "trips": 27,
+    "trips": 42,
     "byProfile": {
      "wheelchair": {
-      "count": 8,
-      "weighted": 8,
+      "count": 10,
+      "weighted": 10,
       "tripIds": [
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3",
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics",
        "main-gate__student-center",
        "airport-gate__library",
        "pq-men__library",
        "mn-men__sba",
-       "mn-men__student-center"
+       "mn-men__student-center",
+       "mn-men__chemistry",
+       "pq-men__coe-1"
       ]
      },
      "blv": {
-      "count": 6,
-      "weighted": 6,
+      "count": 8,
+      "weighted": 8,
       "tripIds": [
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3",
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics",
        "main-gate__student-center",
        "mn-men__sba",
-       "mn-men__student-center"
+       "mn-men__student-center",
+       "pq-men__coe-1",
+       "mn-men__coe-2"
       ]
      }
     },
     "anyGroup": {
-     "count": 8,
-     "weighted": 8,
+     "count": 11,
+     "weighted": 11,
      "tripIds": [
       "bus-main-gate__main-building",
-      "bus-main-gate__caad",
-      "bus-main-gate__as-east-3",
+      "bus-main-gate__aad-1",
+      "bus-main-gate__physics",
       "main-gate__student-center",
       "airport-gate__library",
       "pq-men__library",
       "mn-men__sba",
-      "mn-men__student-center"
+      "mn-men__student-center",
+      "mn-men__chemistry",
+      "pq-men__coe-1",
+      "mn-men__coe-2"
      ]
     },
     "bothGroups": {
-     "count": 6,
-     "weighted": 6,
+     "count": 7,
+     "weighted": 7,
      "tripIds": [
       "bus-main-gate__main-building",
-      "bus-main-gate__caad",
-      "bus-main-gate__as-east-3",
+      "bus-main-gate__aad-1",
+      "bus-main-gate__physics",
       "main-gate__student-center",
       "mn-men__sba",
-      "mn-men__student-center"
+      "mn-men__student-center",
+      "pq-men__coe-1"
      ]
     },
-    "objective": 14
+    "objective": 18
    },
    {
     "simulated": false,
     "setId": "residence-to-class",
     "name": "Residence to class (morning)",
-    "trips": 9,
+    "trips": 22,
     "byProfile": {
      "wheelchair": {
-      "count": 1,
-      "weighted": 1,
+      "count": 3,
+      "weighted": 3,
       "tripIds": [
-       "mn-men__sba"
+       "mn-men__sba",
+       "mn-men__chemistry",
+       "pq-men__coe-1"
       ]
      },
      "blv": {
-      "count": 1,
-      "weighted": 1,
+      "count": 3,
+      "weighted": 3,
       "tripIds": [
-       "mn-men__sba"
+       "mn-men__sba",
+       "pq-men__coe-1",
+       "mn-men__coe-2"
       ]
      }
     },
     "anyGroup": {
-     "count": 1,
-     "weighted": 1,
+     "count": 4,
+     "weighted": 4,
      "tripIds": [
-      "mn-men__sba"
+      "mn-men__sba",
+      "mn-men__chemistry",
+      "pq-men__coe-1",
+      "mn-men__coe-2"
      ]
     },
     "bothGroups": {
-     "count": 1,
-     "weighted": 1,
+     "count": 2,
+     "weighted": 2,
      "tripIds": [
-      "mn-men__sba"
+      "mn-men__sba",
+      "pq-men__coe-1"
      ]
     },
-    "objective": 2
+    "objective": 6
    },
    {
     "simulated": false,
@@ -188,8 +204,8 @@
       "weighted": 5,
       "tripIds": [
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3",
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics",
        "main-gate__student-center",
        "airport-gate__library"
       ]
@@ -199,8 +215,8 @@
       "weighted": 4,
       "tripIds": [
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3",
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics",
        "main-gate__student-center"
       ]
      }
@@ -210,8 +226,8 @@
      "weighted": 5,
      "tripIds": [
       "bus-main-gate__main-building",
-      "bus-main-gate__caad",
-      "bus-main-gate__as-east-3",
+      "bus-main-gate__aad-1",
+      "bus-main-gate__physics",
       "main-gate__student-center",
       "airport-gate__library"
      ]
@@ -221,8 +237,8 @@
      "weighted": 4,
      "tripIds": [
       "bus-main-gate__main-building",
-      "bus-main-gate__caad",
-      "bus-main-gate__as-east-3",
+      "bus-main-gate__aad-1",
+      "bus-main-gate__physics",
       "main-gate__student-center"
      ]
     },
@@ -232,7 +248,7 @@
     "simulated": false,
     "setId": "daily-services",
     "name": "Daily services (library, clinic, food, prayer, sport)",
-    "trips": 10,
+    "trips": 12,
     "byProfile": {
      "wheelchair": {
       "count": 2,
@@ -273,23 +289,23 @@
     "simulated": false,
     "setId": null,
     "name": "All trips",
-    "trips": 27,
+    "trips": 42,
     "byProfile": {
      "wheelchair": {
-      "count": 27,
-      "weighted": 27,
+      "count": 42,
+      "weighted": 42,
       "tripIds": [
        "ab-women__esb",
        "cd-women__main-building",
        "gh-women__sba",
-       "gh-women__caad",
-       "ij-women__as-east-1",
+       "gh-women__aad-1",
+       "ij-women__arts-building",
        "gh-men__esb",
        "kl-men__main-building",
        "pq-men__lan",
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3",
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics",
        "bus-library__library",
        "bus-student-center__sports-complex",
        "bus-east__womens-welcome-center",
@@ -305,24 +321,39 @@
        "main-building__mosque",
        "lan__library",
        "mn-men__sba",
-       "mn-men__student-center"
+       "mn-men__student-center",
+       "kl-men__physics",
+       "ab-women__physics",
+       "cd-women__chemistry",
+       "mn-men__chemistry",
+       "ij-women__lan",
+       "gh-men__aad-1",
+       "ab-women__aad-2",
+       "pq-men__aad-2",
+       "ij-women__new-academic",
+       "kl-men__food-court",
+       "gh-women__food-court",
+       "pq-men__coe-1",
+       "cd-women__coe-1",
+       "mn-men__coe-2",
+       "gh-women__coe-2"
       ]
      },
      "blv": {
-      "count": 27,
-      "weighted": 27,
+      "count": 42,
+      "weighted": 42,
       "tripIds": [
        "ab-women__esb",
        "cd-women__main-building",
        "gh-women__sba",
-       "gh-women__caad",
-       "ij-women__as-east-1",
+       "gh-women__aad-1",
+       "ij-women__arts-building",
        "gh-men__esb",
        "kl-men__main-building",
        "pq-men__lan",
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3",
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics",
        "bus-library__library",
        "bus-student-center__sports-complex",
        "bus-east__womens-welcome-center",
@@ -338,25 +369,40 @@
        "main-building__mosque",
        "lan__library",
        "mn-men__sba",
-       "mn-men__student-center"
+       "mn-men__student-center",
+       "kl-men__physics",
+       "ab-women__physics",
+       "cd-women__chemistry",
+       "mn-men__chemistry",
+       "ij-women__lan",
+       "gh-men__aad-1",
+       "ab-women__aad-2",
+       "pq-men__aad-2",
+       "ij-women__new-academic",
+       "kl-men__food-court",
+       "gh-women__food-court",
+       "pq-men__coe-1",
+       "cd-women__coe-1",
+       "mn-men__coe-2",
+       "gh-women__coe-2"
       ]
      }
     },
     "anyGroup": {
-     "count": 27,
-     "weighted": 27,
+     "count": 42,
+     "weighted": 42,
      "tripIds": [
       "ab-women__esb",
       "cd-women__main-building",
       "gh-women__sba",
-      "gh-women__caad",
-      "ij-women__as-east-1",
+      "gh-women__aad-1",
+      "ij-women__arts-building",
       "gh-men__esb",
       "kl-men__main-building",
       "pq-men__lan",
       "bus-main-gate__main-building",
-      "bus-main-gate__caad",
-      "bus-main-gate__as-east-3",
+      "bus-main-gate__aad-1",
+      "bus-main-gate__physics",
       "bus-library__library",
       "bus-student-center__sports-complex",
       "bus-east__womens-welcome-center",
@@ -372,24 +418,39 @@
       "main-building__mosque",
       "lan__library",
       "mn-men__sba",
-      "mn-men__student-center"
+      "mn-men__student-center",
+      "kl-men__physics",
+      "ab-women__physics",
+      "cd-women__chemistry",
+      "mn-men__chemistry",
+      "ij-women__lan",
+      "gh-men__aad-1",
+      "ab-women__aad-2",
+      "pq-men__aad-2",
+      "ij-women__new-academic",
+      "kl-men__food-court",
+      "gh-women__food-court",
+      "pq-men__coe-1",
+      "cd-women__coe-1",
+      "mn-men__coe-2",
+      "gh-women__coe-2"
      ]
     },
     "bothGroups": {
-     "count": 27,
-     "weighted": 27,
+     "count": 42,
+     "weighted": 42,
      "tripIds": [
       "ab-women__esb",
       "cd-women__main-building",
       "gh-women__sba",
-      "gh-women__caad",
-      "ij-women__as-east-1",
+      "gh-women__aad-1",
+      "ij-women__arts-building",
       "gh-men__esb",
       "kl-men__main-building",
       "pq-men__lan",
       "bus-main-gate__main-building",
-      "bus-main-gate__caad",
-      "bus-main-gate__as-east-3",
+      "bus-main-gate__aad-1",
+      "bus-main-gate__physics",
       "bus-library__library",
       "bus-student-center__sports-complex",
       "bus-east__womens-welcome-center",
@@ -405,79 +466,146 @@
       "main-building__mosque",
       "lan__library",
       "mn-men__sba",
-      "mn-men__student-center"
+      "mn-men__student-center",
+      "kl-men__physics",
+      "ab-women__physics",
+      "cd-women__chemistry",
+      "mn-men__chemistry",
+      "ij-women__lan",
+      "gh-men__aad-1",
+      "ab-women__aad-2",
+      "pq-men__aad-2",
+      "ij-women__new-academic",
+      "kl-men__food-court",
+      "gh-women__food-court",
+      "pq-men__coe-1",
+      "cd-women__coe-1",
+      "mn-men__coe-2",
+      "gh-women__coe-2"
      ]
     },
-    "objective": 54
+    "objective": 84
    },
    {
     "simulated": false,
     "setId": "residence-to-class",
     "name": "Residence to class (morning)",
-    "trips": 9,
+    "trips": 22,
     "byProfile": {
      "wheelchair": {
-      "count": 9,
-      "weighted": 9,
+      "count": 22,
+      "weighted": 22,
       "tripIds": [
        "ab-women__esb",
        "cd-women__main-building",
        "gh-women__sba",
-       "gh-women__caad",
-       "ij-women__as-east-1",
+       "gh-women__aad-1",
+       "ij-women__arts-building",
        "gh-men__esb",
        "kl-men__main-building",
        "pq-men__lan",
-       "mn-men__sba"
+       "mn-men__sba",
+       "kl-men__physics",
+       "ab-women__physics",
+       "cd-women__chemistry",
+       "mn-men__chemistry",
+       "ij-women__lan",
+       "gh-men__aad-1",
+       "ab-women__aad-2",
+       "pq-men__aad-2",
+       "ij-women__new-academic",
+       "pq-men__coe-1",
+       "cd-women__coe-1",
+       "mn-men__coe-2",
+       "gh-women__coe-2"
       ]
      },
      "blv": {
-      "count": 9,
-      "weighted": 9,
+      "count": 22,
+      "weighted": 22,
       "tripIds": [
        "ab-women__esb",
        "cd-women__main-building",
        "gh-women__sba",
-       "gh-women__caad",
-       "ij-women__as-east-1",
+       "gh-women__aad-1",
+       "ij-women__arts-building",
        "gh-men__esb",
        "kl-men__main-building",
        "pq-men__lan",
-       "mn-men__sba"
+       "mn-men__sba",
+       "kl-men__physics",
+       "ab-women__physics",
+       "cd-women__chemistry",
+       "mn-men__chemistry",
+       "ij-women__lan",
+       "gh-men__aad-1",
+       "ab-women__aad-2",
+       "pq-men__aad-2",
+       "ij-women__new-academic",
+       "pq-men__coe-1",
+       "cd-women__coe-1",
+       "mn-men__coe-2",
+       "gh-women__coe-2"
       ]
      }
     },
     "anyGroup": {
-     "count": 9,
-     "weighted": 9,
+     "count": 22,
+     "weighted": 22,
      "tripIds": [
       "ab-women__esb",
       "cd-women__main-building",
       "gh-women__sba",
-      "gh-women__caad",
-      "ij-women__as-east-1",
+      "gh-women__aad-1",
+      "ij-women__arts-building",
       "gh-men__esb",
       "kl-men__main-building",
       "pq-men__lan",
-      "mn-men__sba"
+      "mn-men__sba",
+      "kl-men__physics",
+      "ab-women__physics",
+      "cd-women__chemistry",
+      "mn-men__chemistry",
+      "ij-women__lan",
+      "gh-men__aad-1",
+      "ab-women__aad-2",
+      "pq-men__aad-2",
+      "ij-women__new-academic",
+      "pq-men__coe-1",
+      "cd-women__coe-1",
+      "mn-men__coe-2",
+      "gh-women__coe-2"
      ]
     },
     "bothGroups": {
-     "count": 9,
-     "weighted": 9,
+     "count": 22,
+     "weighted": 22,
      "tripIds": [
       "ab-women__esb",
       "cd-women__main-building",
       "gh-women__sba",
-      "gh-women__caad",
-      "ij-women__as-east-1",
+      "gh-women__aad-1",
+      "ij-women__arts-building",
       "gh-men__esb",
       "kl-men__main-building",
       "pq-men__lan",
-      "mn-men__sba"
+      "mn-men__sba",
+      "kl-men__physics",
+      "ab-women__physics",
+      "cd-women__chemistry",
+      "mn-men__chemistry",
+      "ij-women__lan",
+      "gh-men__aad-1",
+      "ab-women__aad-2",
+      "pq-men__aad-2",
+      "ij-women__new-academic",
+      "pq-men__coe-1",
+      "cd-women__coe-1",
+      "mn-men__coe-2",
+      "gh-women__coe-2"
      ]
     },
-    "objective": 18
+    "objective": 44
    },
    {
     "simulated": false,
@@ -490,8 +618,8 @@
       "weighted": 8,
       "tripIds": [
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3",
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics",
        "bus-library__library",
        "bus-student-center__sports-complex",
        "bus-east__womens-welcome-center",
@@ -504,8 +632,8 @@
       "weighted": 8,
       "tripIds": [
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3",
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics",
        "bus-library__library",
        "bus-student-center__sports-complex",
        "bus-east__womens-welcome-center",
@@ -519,8 +647,8 @@
      "weighted": 8,
      "tripIds": [
       "bus-main-gate__main-building",
-      "bus-main-gate__caad",
-      "bus-main-gate__as-east-3",
+      "bus-main-gate__aad-1",
+      "bus-main-gate__physics",
       "bus-library__library",
       "bus-student-center__sports-complex",
       "bus-east__womens-welcome-center",
@@ -533,8 +661,8 @@
      "weighted": 8,
      "tripIds": [
       "bus-main-gate__main-building",
-      "bus-main-gate__caad",
-      "bus-main-gate__as-east-3",
+      "bus-main-gate__aad-1",
+      "bus-main-gate__physics",
       "bus-library__library",
       "bus-student-center__sports-complex",
       "bus-east__womens-welcome-center",
@@ -548,11 +676,11 @@
     "simulated": false,
     "setId": "daily-services",
     "name": "Daily services (library, clinic, food, prayer, sport)",
-    "trips": 10,
+    "trips": 12,
     "byProfile": {
      "wheelchair": {
-      "count": 10,
-      "weighted": 10,
+      "count": 12,
+      "weighted": 12,
       "tripIds": [
        "ab-women__health-center",
        "gh-men__health-center",
@@ -563,12 +691,14 @@
        "esb__student-center",
        "main-building__mosque",
        "lan__library",
-       "mn-men__student-center"
+       "mn-men__student-center",
+       "kl-men__food-court",
+       "gh-women__food-court"
       ]
      },
      "blv": {
-      "count": 10,
-      "weighted": 10,
+      "count": 12,
+      "weighted": 12,
       "tripIds": [
        "ab-women__health-center",
        "gh-men__health-center",
@@ -579,13 +709,15 @@
        "esb__student-center",
        "main-building__mosque",
        "lan__library",
-       "mn-men__student-center"
+       "mn-men__student-center",
+       "kl-men__food-court",
+       "gh-women__food-court"
       ]
      }
     },
     "anyGroup": {
-     "count": 10,
-     "weighted": 10,
+     "count": 12,
+     "weighted": 12,
      "tripIds": [
       "ab-women__health-center",
       "gh-men__health-center",
@@ -596,12 +728,14 @@
       "esb__student-center",
       "main-building__mosque",
       "lan__library",
-      "mn-men__student-center"
+      "mn-men__student-center",
+      "kl-men__food-court",
+      "gh-women__food-court"
      ]
     },
     "bothGroups": {
-     "count": 10,
-     "weighted": 10,
+     "count": 12,
+     "weighted": 12,
      "tripIds": [
       "ab-women__health-center",
       "gh-men__health-center",
@@ -612,10 +746,12 @@
       "esb__student-center",
       "main-building__mosque",
       "lan__library",
-      "mn-men__student-center"
+      "mn-men__student-center",
+      "kl-men__food-court",
+      "gh-women__food-court"
      ]
     },
-    "objective": 20
+    "objective": 24
    }
   ]
  },
@@ -657,23 +793,23 @@
     "name": "All trips",
     "byProfile": {
      "wheelchair": {
-      "lengthM": 18041.638999999996,
+      "lengthM": 30915.56099999999,
       "share": {
        "verified": 0,
-       "estimated": 0.0522376043551254,
-       "unknown": 0.9477623956448745
+       "estimated": 0.04506833953296207,
+       "unknown": 0.954931660467038
       },
-      "routed": 27,
+      "routed": 42,
       "noRoute": []
      },
      "blv": {
-      "lengthM": 16051.981000000002,
+      "lengthM": 27735.872999999996,
       "share": {
        "verified": 0,
-       "estimated": 0.0451669485529543,
-       "unknown": 0.9548330514470457
+       "estimated": 0.04757124464768065,
+       "unknown": 0.9524287553523193
       },
-      "routed": 27,
+      "routed": 42,
       "noRoute": []
      }
     }
@@ -683,23 +819,23 @@
     "name": "Residence to class (morning)",
     "byProfile": {
      "wheelchair": {
-      "lengthM": 7413.422000000001,
+      "lengthM": 18318.792999999998,
       "share": {
        "verified": 0,
-       "estimated": 0.01788823029364846,
-       "unknown": 0.9821117697063515
+       "estimated": 0.03185111595507412,
+       "unknown": 0.9681488840449259
       },
-      "routed": 9,
+      "routed": 22,
       "noRoute": []
      },
      "blv": {
-      "lengthM": 7021.397999999999,
+      "lengthM": 16736.739,
       "share": {
        "verified": 0,
-       "estimated": 0.030936431747637723,
-       "unknown": 0.9690635682523623
+       "estimated": 0.04849379559542632,
+       "unknown": 0.9515062044045737
       },
-      "routed": 9,
+      "routed": 22,
       "noRoute": []
      }
     }
@@ -735,23 +871,23 @@
     "name": "Daily services (library, clinic, food, prayer, sport)",
     "byProfile": {
      "wheelchair": {
-      "lengthM": 6971.532,
+      "lengthM": 8940.082999999999,
       "share": {
        "verified": 0,
-       "estimated": 0.025512756736969722,
-       "unknown": 0.9744872432630303
+       "estimated": 0.019895005449054558,
+       "unknown": 0.9801049945509455
       },
-      "routed": 10,
+      "routed": 12,
       "noRoute": []
      },
      "blv": {
-      "lengthM": 6395.284000000001,
+      "lengthM": 8363.835,
       "share": {
        "verified": 0,
-       "estimated": 0.02847457595315548,
-       "unknown": 0.9715254240468445
+       "estimated": 0.02177266768175126,
+       "unknown": 0.9782273323182489
       },
-      "routed": 10,
+      "routed": 12,
       "noRoute": []
      }
     }
@@ -759,27 +895,9 @@
   ],
   "toWalk": [
    {
-    "edgeId": "osm:w205717656:n11741236826-n11741236827",
-    "lengthM": 16.254,
-    "routes": 14,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11741236827-n2156894038",
-    "lengthM": 12.116,
-    "routes": 14,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w179631153:n1900403187-n11741299442",
     "lengthM": 30.588,
-    "routes": 12,
+    "routes": 24,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -788,7 +906,7 @@
    {
     "edgeId": "osm:w173663130:n1844326387-n1900402906",
     "lengthM": 27.938,
-    "routes": 12,
+    "routes": 24,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -797,7 +915,7 @@
    {
     "edgeId": "osm:w179631153:n11741299442-n11749905606",
     "lengthM": 25.442,
-    "routes": 12,
+    "routes": 24,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -806,7 +924,7 @@
    {
     "edgeId": "osm:w179631153:n1900402906-n1900402944",
     "lengthM": 21.547,
-    "routes": 12,
+    "routes": 24,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -815,7 +933,7 @@
    {
     "edgeId": "osm:w179631153:n1900402944-n1900403187",
     "lengthM": 8.044,
-    "routes": 12,
+    "routes": 24,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -824,52 +942,25 @@
    {
     "edgeId": "osm:w179631153:n11749905606-n1900403074",
     "lengthM": 1.201,
-    "routes": 12,
+    "routes": 24,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
     ]
    },
    {
-    "edgeId": "osm:w685530084:n6424407055-n6424407053",
-    "lengthM": 46.353,
-    "routes": 10,
+    "edgeId": "osm:w205717656:n11741236826-n11741236827",
+    "lengthM": 16.254,
+    "routes": 18,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
     ]
    },
    {
-    "edgeId": "osm:w205717656:n2156894038-n2156894273",
-    "lengthM": 27.689,
-    "routes": 10,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11741236782-n11741236797",
-    "lengthM": 13.355,
-    "routes": 10,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n6441665561-n11741236826",
-    "lengthM": 8.329,
-    "routes": 10,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11741236797-n6441665561",
-    "lengthM": 7.897,
-    "routes": 10,
+    "edgeId": "osm:w205717656:n11741236827-n2156894038",
+    "lengthM": 12.116,
+    "routes": 18,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -878,160 +969,7 @@
    {
     "edgeId": "osm:w205041385:n2150172487-n10089699714",
     "lengthM": 49.175,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w754325937:n7047189916-n7047189915",
-    "lengthM": 23.159,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264741842:n11749892535-n7047189916",
-    "lengthM": 22.367,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685531433:n2156893988-n11744940678",
-    "lengthM": 20.602,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264081140:n11744940679-n11744940678",
-    "lengthM": 19.613,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264081141:n11744940671-n11744940682",
-    "lengthM": 18.19,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264081141:n11744940683-n11744940674",
-    "lengthM": 18.161,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264081141:n11744940680-n11744940677",
-    "lengthM": 17.845,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264081141:n11744940674-n11744940671",
-    "lengthM": 17.098,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264081141:n11744940677-n11744940683",
-    "lengthM": 16.955,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264081140:n11744940680-n11744940679",
-    "lengthM": 16.181,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685531433:n11744940682-n6424420925",
-    "lengthM": 7.543,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264741843:n11738851157-n11749892535",
-    "lengthM": 7.403,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205041364:n7047189915-n2150172487",
-    "lengthM": 7.184,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685528705:n6424420925-n6424390026",
-    "lengthM": 4.054,
-    "routes": 9,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11741260738-n11741236793",
-    "lengthM": 48.456,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685530080:n6424407055-n1844326387",
-    "lengthM": 45.944,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685530084:n6424407053-n6424405676",
-    "lengthM": 44.936,
-    "routes": 8,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1040,7 +978,7 @@
    {
     "edgeId": "osm:w179631164:n1900403074-n1900403020",
     "lengthM": 36.516,
-    "routes": 8,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1049,43 +987,25 @@
    {
     "edgeId": "osm:w179631157:n1900403043-n1900403165",
     "lengthM": 36.405,
-    "routes": 8,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
     ]
    },
    {
-    "edgeId": "osm:w205717656:n11745042356-n11741260738",
-    "lengthM": 28.857,
-    "routes": 8,
+    "edgeId": "osm:w754325937:n7047189916-n7047189915",
+    "lengthM": 23.159,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
     ]
    },
    {
-    "edgeId": "osm:w205717656:n2156894279-n11738851168",
-    "lengthM": 28.728,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264060747:n11744935457-n6424390026",
-    "lengthM": 27.046,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263466646:n11738851141-n11738851146",
-    "lengthM": 24.31,
-    "routes": 8,
+    "edgeId": "osm:w1264741842:n11749892535-n7047189916",
+    "lengthM": 22.367,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1094,7 +1014,7 @@
    {
     "edgeId": "osm:w179632143:n11730264477-n1900415042",
     "lengthM": 19.46,
-    "routes": 8,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1103,7 +1023,7 @@
    {
     "edgeId": "osm:w179631160:n1900403020-n1900403102",
     "lengthM": 19.393,
-    "routes": 8,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1112,61 +1032,7 @@
    {
     "edgeId": "osm:w179632136:n1900403102-n11726924625",
     "lengthM": 18.487,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685530084:n6424407052-n11744935457",
-    "lengthM": 17.022,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11738851168-n2156893988",
-    "lengthM": 15.908,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11745042359-n11745042356",
-    "lengthM": 15.652,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263466650:n11738851158-n11738851157",
-    "lengthM": 15.515,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11745042361-n11745042359",
-    "lengthM": 14.97,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11741236793-n11741236782",
-    "lengthM": 13.506,
-    "routes": 8,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1175,7 +1041,7 @@
    {
     "edgeId": "osm:w179631160:n1900415042-n1900403093",
     "lengthM": 12.553,
-    "routes": 8,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1184,7 +1050,25 @@
    {
     "edgeId": "osm:w205717656:n11749905578-n11745042361",
     "lengthM": 9.326,
-    "routes": 8,
+    "routes": 16,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264741843:n11738851157-n11749892535",
+    "lengthM": 7.403,
+    "routes": 16,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205041364:n7047189915-n2150172487",
+    "lengthM": 7.184,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1193,16 +1077,7 @@
    {
     "edgeId": "osm:w179631160:n1900403093-n1900403043",
     "lengthM": 6.277,
-    "routes": 8,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685530084:n6424405676-n6424407052",
-    "lengthM": 4.52,
-    "routes": 8,
+    "routes": 16,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1211,7 +1086,34 @@
    {
     "edgeId": "osm:w179631153:n1900403074-n1900403165",
     "lengthM": 2.789,
-    "routes": 8,
+    "routes": 16,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w745499221:n6424420899-n11622802369",
+    "lengthM": 16.591,
+    "routes": 15,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685530084:n6424407055-n6424407053",
+    "lengthM": 46.353,
+    "routes": 14,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n2156894038-n2156894273",
+    "lengthM": 27.689,
+    "routes": 14,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -1220,6 +1122,1203 @@
    {
     "edgeId": "osm:w204094041:n1844326180-n11738473238",
     "lengthM": 21.798,
+    "routes": 14,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11745042359-n11745042356",
+    "lengthM": 15.652,
+    "routes": 14,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11745042361-n11745042359",
+    "lengthM": 14.97,
+    "routes": 14,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11741236782-n11741236797",
+    "lengthM": 13.355,
+    "routes": 14,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n6441665561-n11741236826",
+    "lengthM": 8.329,
+    "routes": 14,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11741236797-n6441665561",
+    "lengthM": 7.897,
+    "routes": 14,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094041:n11738473238-n2150172110",
+    "lengthM": 92.242,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w173663130:n10086964802-n1844326387",
+    "lengthM": 64.916,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11741260738-n11741236793",
+    "lengthM": 48.456,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685530080:n6424407055-n1844326387",
+    "lengthM": 45.944,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719402:n2150171889-n10086964802",
+    "lengthM": 36.82,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11745042356-n11741260738",
+    "lengthM": 28.857,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685531433:n2156893988-n11744940678",
+    "lengthM": 20.602,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719402:n2150172661-n2150172600",
+    "lengthM": 20.121,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719402:n2145854337-n2150172661",
+    "lengthM": 19.646,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264081140:n11744940679-n11744940678",
+    "lengthM": 19.613,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264081141:n11744940671-n11744940682",
+    "lengthM": 18.19,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264081141:n11744940683-n11744940674",
+    "lengthM": 18.161,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264081141:n11744940680-n11744940677",
+    "lengthM": 17.845,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264081141:n11744940674-n11744940671",
+    "lengthM": 17.098,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264081141:n11744940677-n11744940683",
+    "lengthM": 16.955,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264081140:n11744940680-n11744940679",
+    "lengthM": 16.181,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11741236793-n11741236782",
+    "lengthM": 13.506,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719402:n2150172600-n11750278481",
+    "lengthM": 9.205,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685531433:n11744940682-n6424420925",
+    "lengthM": 7.543,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719402:n11750278481-n2150171889",
+    "lengthM": 7.297,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204590155:n11738625785-n2145854337",
+    "lengthM": 6.372,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685528705:n6424420925-n6424390026",
+    "lengthM": 4.054,
+    "routes": 12,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n2156894279-n11738851168",
+    "lengthM": 28.728,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205041351:n2150172404-n11749996141",
+    "lengthM": 25.445,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11738851168-n2156893988",
+    "lengthM": 15.908,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263466650:n11738851158-n11738851157",
+    "lengthM": 15.515,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264739014:n11744789535-n10089699714",
+    "lengthM": 15.489,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264436431:n11749905580-n11747489608",
+    "lengthM": 15.155,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263438357:n11738625785-n11738625782",
+    "lengthM": 15.01,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264436432:n11747489611-n2150172404",
+    "lengthM": 14.625,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264436432:n11747489610-n11747489611",
+    "lengthM": 14.562,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264739014:n11749905594-n11744789535",
+    "lengthM": 12.986,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264739009:n11749905578-n11749905579",
+    "lengthM": 8.225,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11745042364-n11749905578",
+    "lengthM": 5.594,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263438357:n11738625782-n2150171855",
+    "lengthM": 5.231,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264739008:n11749905579-n11749905580",
+    "lengthM": 4.83,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264436430:n11747489608-n11747489610",
+    "lengthM": 4.809,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094042:n2150171855-n11749905594",
+    "lengthM": 1.886,
+    "routes": 11,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204174976:n11748006224-n11748000213",
+    "lengthM": 60.883,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685530084:n6424407053-n6424405676",
+    "lengthM": 44.936,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264060747:n11744935457-n6424390026",
+    "lengthM": 27.046,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263466646:n11738851141-n11738851146",
+    "lengthM": 24.31,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204174976:n1844326180-n11748006224",
+    "lengthM": 21.409,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685530084:n6424407052-n11744935457",
+    "lengthM": 17.022,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717701:n2156894452-n11745045516",
+    "lengthM": 16.397,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717701:n2156894450-n2156894452",
+    "lengthM": 10.676,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264504481:n6424420933-n11748006170",
+    "lengthM": 8.22,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685530084:n6424405676-n6424407052",
+    "lengthM": 4.52,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717701:n11745045516-n11745045479",
+    "lengthM": 2.891,
+    "routes": 10,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n2156894273-n11738856080",
+    "lengthM": 26.507,
+    "routes": 9,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204174976:n11748000213-n6424420899",
+    "lengthM": 19.286,
+    "routes": 9,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11738856080-n2156894279",
+    "lengthM": 16.534,
+    "routes": 9,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205041351:n11747489614-n2150172110",
+    "lengthM": 14.702,
+    "routes": 9,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205041351:n11747489636-n10171711257",
+    "lengthM": 9.788,
+    "routes": 9,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205041351:n10171711257-n11747489614",
+    "lengthM": 7.946,
+    "routes": 9,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205718923:n2141918796-n2141918802",
+    "lengthM": 90.142,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205485738:n11622802069-n11747739617",
+    "lengthM": 78.327,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631165:n1900403081-n1900403014",
+    "lengthM": 72.015,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205485738:n11747739622-n2154489634",
+    "lengthM": 66.329,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685530069:n10086964792-n11738625729",
+    "lengthM": 53.99,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179632136:n11726924625-n1900403042",
+    "lengthM": 48.993,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179632138:n1900403086-n11726924612",
+    "lengthM": 47.563,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179632141:n11730264478-n1900403034",
+    "lengthM": 47.085,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685530069:n10086964794-n10086964792",
+    "lengthM": 46.733,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179632143:n1900415036-n11730264477",
+    "lengthM": 46.394,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102338450:n2156894279-n11738851163",
+    "lengthM": 40.626,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w173663130:n6424407036-n1900403134",
+    "lengthM": 36.482,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102318027:n10086791004-n10086791001",
+    "lengthM": 32.712,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631165:n2145854362-n10086632135",
+    "lengthM": 30.161,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685530069:n11738625728-n10086964794",
+    "lengthM": 29.56,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263466650:n11738851159-n11738851158",
+    "lengthM": 29.283,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631153:n11741299445-n1900403185",
+    "lengthM": 28.829,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264739017:n11738625728-n11749905596",
+    "lengthM": 28.109,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w745499221:n11622802369-n6978354026",
+    "lengthM": 25.275,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263466650:n11738851141-n11738851142",
+    "lengthM": 24.879,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631153:n11749905605-n11741299445",
+    "lengthM": 24.285,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094042:n2150172004-n11749905595",
+    "lengthM": 23.143,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719360:n2156913270-n2154490178",
+    "lengthM": 23.115,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631161:n10086632167-n1900403257",
+    "lengthM": 22.32,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102300533:n6426535178-n11726924638",
+    "lengthM": 21.076,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631153:n1900403159-n1900403134",
+    "lengthM": 19.605,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631165:n10086632145-n1900403075",
+    "lengthM": 18.446,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685715561:n2145854362-n10086632197",
+    "lengthM": 18.024,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631161:n11724566930-n1900403086",
+    "lengthM": 17.802,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205485738:n11747739618-n11747739620",
+    "lengthM": 17.601,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263466650:n11738851142-n11738851159",
+    "lengthM": 17.57,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631156:n1900403034-n11724566932",
+    "lengthM": 16.886,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102318028:n10086791006-n11744940731",
+    "lengthM": 16.786,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102318027:n10086790985-n10086790997",
+    "lengthM": 16.645,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102318028:n11744940731-n2150172004",
+    "lengthM": 15.99,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205041351:n11749996141-n11747489636",
+    "lengthM": 15.016,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102318027:n11745109342-n10086790985",
+    "lengthM": 14.88,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1187784310:n11745109339-n11029576164",
+    "lengthM": 14.807,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1100818163:n2141918802-n2156913270",
+    "lengthM": 13.337,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205485738:n11747739617-n11747739618",
+    "lengthM": 12.623,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631154:n1900403257-n1900403075",
+    "lengthM": 12.431,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205714968:n2156874457-n11724566930",
+    "lengthM": 11.621,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205714969:n2156874322-n2156874318",
+    "lengthM": 11.215,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631161:n10086632176-n10086632167",
+    "lengthM": 11.17,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205714996:n11726924604-n11724566932",
+    "lengthM": 11.006,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205485731:n2154489634-n2154490178",
+    "lengthM": 10.617,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631156:n1900402914-n1900415036",
+    "lengthM": 10.425,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205485738:n11747739620-n11747739622",
+    "lengthM": 10.296,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631153:n1900403185-n1900403159",
+    "lengthM": 9.976,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631165:n10086632135-n1900403081",
+    "lengthM": 9.971,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631165:n1900403014-n10086632145",
+    "lengthM": 9.4,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685531435:n2156894450-n11748006170",
+    "lengthM": 8.773,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1187784310:n11029576164-n11029576163",
+    "lengthM": 8.084,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631156:n2156874318-n1900402914",
+    "lengthM": 7.102,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1262117670:n11726924638-n11726924637",
+    "lengthM": 6.412,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685715562:n10086632197-n6426535178",
+    "lengthM": 6.055,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263466659:n2156894038-n11741236839",
+    "lengthM": 5.678,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w685530069:n11738625729-n6424407036",
+    "lengthM": 5.216,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264739016:n11749905596-n11749905595",
+    "lengthM": 5.212,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631161:n1900403042-n10086632176",
+    "lengthM": 4.503,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102318027:n10086791006-n10086791004",
+    "lengthM": 4.304,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1262492113:n11730264478-n11730264477",
+    "lengthM": 3.52,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1262117667:n11726924612-n11726924625",
+    "lengthM": 3.393,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w179631153:n1900403165-n11749905605",
+    "lengthM": 2.914,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1187784310:n10086790997-n11745109339",
+    "lengthM": 1.862,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102318027:n10086791001-n11745109342",
+    "lengthM": 1.102,
+    "routes": 8,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w745499222:n11622787768-n2156905057",
+    "lengthM": 147.167,
+    "routes": 7,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1187784311:n11029576168-n11029576163",
+    "lengthM": 45.17,
+    "routes": 7,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094041:n10086945816-n11741236780",
+    "lengthM": 45.17,
+    "routes": 7,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205718919:n2156905057-n11747745022",
+    "lengthM": 39.573,
+    "routes": 7,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w147111457:n1603176151-n6424420933",
+    "lengthM": 32.045,
+    "routes": 7,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1250346418:n11622802369-n11622787768",
+    "lengthM": 24.475,
+    "routes": 7,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094041:n1901225765-n2150172594",
+    "lengthM": 22.507,
     "routes": 7,
     "notVerifiedFor": [
      "wheelchair",
@@ -1236,8 +2335,8 @@
     ]
    },
    {
-    "edgeId": "osm:w745499221:n6424420899-n11622802369",
-    "lengthM": 16.591,
+    "edgeId": "osm:w204094041:n2150172594-n10086945816",
+    "lengthM": 6.096,
     "routes": 7,
     "notVerifiedFor": [
      "wheelchair",
@@ -1245,8 +2344,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205717701:n2156894452-n11745045516",
-    "lengthM": 16.397,
+    "edgeId": "osm:w1264470744:n11747745023-n11747745022",
+    "lengthM": 3.803,
     "routes": 7,
     "notVerifiedFor": [
      "wheelchair",
@@ -1254,44 +2353,125 @@
     ]
    },
    {
-    "edgeId": "osm:w205717701:n2156894450-n2156894452",
-    "lengthM": 10.676,
-    "routes": 7,
+    "edgeId": "osm:w147056865:n6525678576-n1603176152",
+    "lengthM": 138.128,
+    "routes": 6,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
     ]
    },
    {
-    "edgeId": "osm:w1264504481:n6424420933-n11748006170",
-    "lengthM": 8.22,
-    "routes": 7,
+    "edgeId": "osm:w173653911:n2141918732-n11747745049",
+    "lengthM": 80.794,
+    "routes": 6,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
     ]
    },
    {
-    "edgeId": "osm:w205717656:n11745042364-n11749905578",
-    "lengthM": 5.594,
-    "routes": 7,
+    "edgeId": "osm:w1240715919:n6426444274-n1901177742",
+    "lengthM": 74.011,
+    "routes": 6,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
     ]
    },
    {
-    "edgeId": "osm:w205717701:n11745045516-n11745045479",
-    "lengthM": 2.891,
-    "routes": 7,
+    "edgeId": "osm:w205719382:n11622801884-n2156913389",
+    "lengthM": 70.862,
+    "routes": 6,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
     ]
    },
    {
-    "edgeId": "osm:w204174976:n11748006224-n11748000213",
-    "lengthM": 60.883,
+    "edgeId": "osm:w1263466659:n11741236839-n11738851152",
+    "lengthM": 48.494,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263737394:n6441665562-n11741236780",
+    "lengthM": 43.665,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719406:n11622781421-n10074932201",
+    "lengthM": 42.369,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719392:n2156913428-n2156913514",
+    "lengthM": 33.87,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102360004:n6426444890-n11743656966",
+    "lengthM": 29.385,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094042:n6424387108-n2145854356",
+    "lengthM": 27.348,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094417:n11745045473-n11745045479",
+    "lengthM": 27.085,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719361:n2156913490-n2156913458",
+    "lengthM": 26.881,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w173653922:n2154489798-n1844223961",
+    "lengthM": 26.612,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094417:n11745045479-n11745045494",
+    "lengthM": 22.974,
     "routes": 6,
     "notVerifiedFor": [
      "wheelchair",
@@ -1308,8 +2488,17 @@
     ]
    },
    {
-    "edgeId": "osm:w204174976:n1844326180-n11748006224",
-    "lengthM": 21.409,
+    "edgeId": "osm:w1102360004:n11743656965-n6426444254",
+    "lengthM": 20.31,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w173653911:n11747745049-n1844223961",
+    "lengthM": 19.948,
     "routes": 6,
     "notVerifiedFor": [
      "wheelchair",
@@ -1326,6 +2515,15 @@
     ]
    },
    {
+    "edgeId": "osm:w1263466659:n11738856077-n11738851145",
+    "lengthM": 18.762,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
     "edgeId": "osm:w1263466646:n11738851149-n11738851148",
     "lengthM": 18.624,
     "routes": 6,
@@ -1335,17 +2533,296 @@
     ]
    },
    {
-    "edgeId": "osm:w147056865:n6525678576-n1603176152",
-    "lengthM": 138.128,
-    "routes": 5,
+    "edgeId": "osm:w1102360004:n11743656966-n11743656965",
+    "lengthM": 17.202,
+    "routes": 6,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
     ]
    },
    {
-    "edgeId": "osm:w204094041:n11738473238-n2150172110",
-    "lengthM": 92.242,
+    "edgeId": "osm:w205485732:n2154490097-n2154489798",
+    "lengthM": 17.154,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719361:n2156913423-n2156913490",
+    "lengthM": 17.063,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204174981:n2141918796-n6426444274",
+    "lengthM": 16.619,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w843323062:n1844274765-n1844326296",
+    "lengthM": 16.586,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719385:n2156913389-n2156913352",
+    "lengthM": 16.329,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263737409:n11741236837-n11741236833",
+    "lengthM": 16.194,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719406:n10074932201-n2156913428",
+    "lengthM": 15.471,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094416:n11745045476-n11745042365",
+    "lengthM": 14.895,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094416:n11745042365-n11745042362",
+    "lengthM": 14.875,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1240715916:n11527674677-n2156913423",
+    "lengthM": 14.728,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263466659:n11738851145-n11749815844",
+    "lengthM": 14.579,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102360004:n6426444254-n1844326196",
+    "lengthM": 14.192,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094423:n11745045506-n11745045481",
+    "lengthM": 14.104,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094042:n1844274765-n6424387108",
+    "lengthM": 13.019,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w173663140:n1844326296-n1844326196",
+    "lengthM": 12.653,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719382:n11622781429-n11622801884",
+    "lengthM": 11.841,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094423:n11745045510-n11745045506",
+    "lengthM": 11.742,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719406:n2156913458-n11622781421",
+    "lengthM": 11.716,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719385:n2156913379-n1901177742",
+    "lengthM": 10.922,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094417:n11745045482-n11745045481",
+    "lengthM": 10.581,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094417:n11745045494-n11745045482",
+    "lengthM": 10.487,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094413:n11745042364-n11745042363",
+    "lengthM": 10.369,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094417:n11745045476-n11745045473",
+    "lengthM": 9.937,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094413:n11745042363-n11745042362",
+    "lengthM": 8.148,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719385:n2156913352-n2156913379",
+    "lengthM": 7.466,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263737393:n11741236837-n11741236842",
+    "lengthM": 7.279,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102360004:n6426444891-n6426444890",
+    "lengthM": 5.989,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w687244840:n6441665562-n11741236842",
+    "lengthM": 5.909,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w147111457:n1603176152-n10074803370",
+    "lengthM": 4.162,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205719382:n11527674677-n11622781429",
+    "lengthM": 3.21,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102360004:n11743656967-n6426444891",
+    "lengthM": 2.613,
+    "routes": 6,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w147056865:n1901177715-n6525678576",
+    "lengthM": 87.898,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1362,87 +2839,6 @@
     ]
    },
    {
-    "edgeId": "osm:w1102338450:n2156894279-n11738851163",
-    "lengthM": 40.626,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w147111457:n1603176151-n6424420933",
-    "lengthM": 32.045,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102360004:n6426444890-n11743656966",
-    "lengthM": 29.385,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263466650:n11738851159-n11738851158",
-    "lengthM": 29.283,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w204094042:n6424387108-n2145854356",
-    "lengthM": 27.348,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094417:n11745045473-n11745045479",
-    "lengthM": 27.085,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n2156894273-n11738856080",
-    "lengthM": 26.507,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205041351:n2150172404-n11749996141",
-    "lengthM": 25.445,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263466650:n11738851141-n11738851142",
-    "lengthM": 24.879,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w204094042:n10089699716-n11749905592",
     "lengthM": 23.396,
     "routes": 5,
@@ -1452,8 +2848,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102360004:n11743656965-n6426444254",
-    "lengthM": 20.31,
+    "edgeId": "osm:w204174976:n6424420899-n11622802371",
+    "lengthM": 18.523,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1461,53 +2857,8 @@
     ]
    },
    {
-    "edgeId": "osm:w204174976:n11748000213-n6424420899",
-    "lengthM": 19.286,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263466659:n11738856077-n11738851145",
-    "lengthM": 18.762,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263466650:n11738851142-n11738851159",
-    "lengthM": 17.57,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102360004:n11743656966-n11743656965",
-    "lengthM": 17.202,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w843323062:n1844274765-n1844326296",
-    "lengthM": 16.586,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11738856080-n2156894279",
-    "lengthM": 16.534,
+    "edgeId": "osm:w205717656:n2156894030-n11745042353",
+    "lengthM": 15.721,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1524,8 +2875,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264436431:n11749905580-n11747489608",
-    "lengthM": 15.155,
+    "edgeId": "osm:w205717656:n11745045493-n11745042367",
+    "lengthM": 15.37,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1533,71 +2884,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205041351:n11749996141-n11747489636",
-    "lengthM": 15.016,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094416:n11745045476-n11745042365",
-    "lengthM": 14.895,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094416:n11745042365-n11745042362",
-    "lengthM": 14.875,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205041351:n11747489614-n2150172110",
-    "lengthM": 14.702,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264436432:n11747489611-n2150172404",
-    "lengthM": 14.625,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263466659:n11738851145-n11749815844",
-    "lengthM": 14.579,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264436432:n11747489610-n11747489611",
-    "lengthM": 14.562,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102360004:n6426444254-n1844326196",
-    "lengthM": 14.192,
+    "edgeId": "osm:w205717656:n11745042367-n11745042364",
+    "lengthM": 14.633,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1614,8 +2902,17 @@
     ]
    },
    {
-    "edgeId": "osm:w204094042:n1844274765-n6424387108",
-    "lengthM": 13.019,
+    "edgeId": "osm:w1264504482:n2156894030-n11748006173",
+    "lengthM": 13.591,
+    "routes": 5,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264504461:n11748000220-n11748000219",
+    "lengthM": 13.124,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1632,8 +2929,8 @@
     ]
    },
    {
-    "edgeId": "osm:w173663140:n1844326296-n1844326196",
-    "lengthM": 12.653,
+    "edgeId": "osm:w745499221:n11747757093-n11748000221",
+    "lengthM": 12.175,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1641,8 +2938,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264094413:n11745042364-n11745042363",
-    "lengthM": 10.369,
+    "edgeId": "osm:w205717656:n11745042353-n11745045493",
+    "lengthM": 12.111,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1650,8 +2947,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264094417:n11745045476-n11745045473",
-    "lengthM": 9.937,
+    "edgeId": "osm:w1264504459:n11748000217-n11748006203",
+    "lengthM": 11.528,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1659,8 +2956,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205041351:n11747489636-n10171711257",
-    "lengthM": 9.788,
+    "edgeId": "osm:w745499221:n11748000221-n6424420899",
+    "lengthM": 7.722,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1668,8 +2965,8 @@
     ]
    },
    {
-    "edgeId": "osm:w685531435:n2156894450-n11748006170",
-    "lengthM": 8.773,
+    "edgeId": "osm:w1264504483:n11748006203-n11748006173",
+    "lengthM": 7.631,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1677,8 +2974,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264739009:n11749905578-n11749905579",
-    "lengthM": 8.225,
+    "edgeId": "osm:w1264504478:n11748000219-n11748000217",
+    "lengthM": 7.058,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1686,44 +2983,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264094413:n11745042363-n11745042362",
-    "lengthM": 8.148,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205041351:n10171711257-n11747489614",
-    "lengthM": 7.946,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102360004:n6426444891-n6426444890",
-    "lengthM": 5.989,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264739008:n11749905579-n11749905580",
-    "lengthM": 4.83,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264436430:n11747489608-n11747489610",
-    "lengthM": 4.809,
+    "edgeId": "osm:w1264504485:n11747757093-n11748000220",
+    "lengthM": 6.394,
     "routes": 5,
     "notVerifiedFor": [
      "wheelchair",
@@ -1740,26 +3001,8 @@
     ]
    },
    {
-    "edgeId": "osm:w147111457:n1603176152-n10074803370",
-    "lengthM": 4.162,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102360004:n11743656967-n6426444891",
-    "lengthM": 2.613,
-    "routes": 5,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205718923:n2141918796-n2141918802",
-    "lengthM": 90.142,
+    "edgeId": "osm:w1100846346:n1844274956-n2141918732",
+    "lengthM": 100.002,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1767,8 +3010,8 @@
     ]
    },
    {
-    "edgeId": "osm:w147056865:n1901177715-n6525678576",
-    "lengthM": 87.898,
+    "edgeId": "osm:w147056862:n6525678571-n1844275345",
+    "lengthM": 87.322,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1776,8 +3019,8 @@
     ]
    },
    {
-    "edgeId": "osm:w173653911:n2141918732-n11747745049",
-    "lengthM": 80.794,
+    "edgeId": "osm:w1264094409:n11745042341-n11745042344",
+    "lengthM": 52.674,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1785,8 +3028,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205485738:n11622802069-n11747739617",
-    "lengthM": 78.327,
+    "edgeId": "osm:w204174976:n11622802370-n1844326180",
+    "lengthM": 48.888,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1794,8 +3037,8 @@
     ]
    },
    {
-    "edgeId": "osm:w179631165:n1900403081-n1900403014",
-    "lengthM": 72.015,
+    "edgeId": "osm:w1263466657:n2156893988-n11738851164",
+    "lengthM": 41.858,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1803,8 +3046,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205485738:n11747739622-n2154489634",
-    "lengthM": 66.329,
+    "edgeId": "osm:w1263466657:n11738851157-n11738851160",
+    "lengthM": 39.536,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1812,8 +3055,8 @@
     ]
    },
    {
-    "edgeId": "osm:w173663130:n10086964802-n1844326387",
-    "lengthM": 64.916,
+    "edgeId": "osm:w1264436439:n11749996142-n11747489633",
+    "lengthM": 39.046,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1821,8 +3064,8 @@
     ]
    },
    {
-    "edgeId": "osm:w685530069:n10086964792-n11738625729",
-    "lengthM": 53.99,
+    "edgeId": "osm:w1102611439:n6424407053-n10086964782",
+    "lengthM": 39.024,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1830,8 +3073,8 @@
     ]
    },
    {
-    "edgeId": "osm:w179632136:n11726924625-n1900403042",
-    "lengthM": 48.993,
+    "edgeId": "osm:w147111457:n10074803370-n1603176151",
+    "lengthM": 37.024,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1839,8 +3082,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466659:n11741236839-n11738851152",
-    "lengthM": 48.494,
+    "edgeId": "osm:w1263466656:n11738856074-n11738851167",
+    "lengthM": 28.969,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -1848,143 +3091,8 @@
     ]
    },
    {
-    "edgeId": "osm:w179632138:n1900403086-n11726924612",
-    "lengthM": 47.563,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179632141:n11730264478-n1900403034",
-    "lengthM": 47.085,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685530069:n10086964794-n10086964792",
-    "lengthM": 46.733,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179632143:n1900415036-n11730264477",
-    "lengthM": 46.394,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w204094041:n10086945816-n11741236780",
-    "lengthM": 45.17,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263737394:n6441665562-n11741236780",
-    "lengthM": 43.665,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205719402:n2150171889-n10086964802",
-    "lengthM": 36.82,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w173663130:n6424407036-n1900403134",
-    "lengthM": 36.482,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102318027:n10086791004-n10086791001",
-    "lengthM": 32.712,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631165:n2145854362-n10086632135",
-    "lengthM": 30.161,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685530069:n11738625728-n10086964794",
-    "lengthM": 29.56,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631153:n11741299445-n1900403185",
-    "lengthM": 28.829,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264739017:n11738625728-n11749905596",
-    "lengthM": 28.109,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w173653922:n2154489798-n1844223961",
-    "lengthM": 26.612,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w745499221:n11622802369-n6978354026",
-    "lengthM": 25.275,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631153:n11749905605-n11741299445",
-    "lengthM": 24.285,
+    "edgeId": "osm:w204094043:n11622802370-n10074984631",
+    "lengthM": 24.538,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2010,8 +3118,8 @@
     ]
    },
    {
-    "edgeId": "osm:w204094042:n2150172004-n11749905595",
-    "lengthM": 23.143,
+    "edgeId": "osm:w1263466659:n11738851151-n11738856077",
+    "lengthM": 22.153,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2019,8 +3127,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719360:n2156913270-n2154490178",
-    "lengthM": 23.115,
+    "edgeId": "osm:w1102338450:n11738851165-n11738856074",
+    "lengthM": 21.234,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2028,8 +3136,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264094417:n11745045479-n11745045494",
-    "lengthM": 22.974,
+    "edgeId": "osm:w173653899:n1844275345-n11747745077",
+    "lengthM": 19.473,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2037,8 +3145,8 @@
     ]
    },
    {
-    "edgeId": "osm:w204094041:n1901225765-n2150172594",
-    "lengthM": 22.507,
+    "edgeId": "osm:w1264094416:n11745042354-n11745042352",
+    "lengthM": 19.39,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2046,53 +3154,8 @@
     ]
    },
    {
-    "edgeId": "osm:w179631161:n10086632167-n1900403257",
-    "lengthM": 22.32,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102300533:n6426535178-n11726924638",
-    "lengthM": 21.076,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205719402:n2150172661-n2150172600",
-    "lengthM": 20.121,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w173653911:n11747745049-n1844223961",
-    "lengthM": 19.948,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205719402:n2145854337-n2150172661",
-    "lengthM": 19.646,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631153:n1900403159-n1900403134",
-    "lengthM": 19.605,
+    "edgeId": "osm:w1263466653:n11738851155-n11738851158",
+    "lengthM": 19.081,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2109,8 +3172,8 @@
     ]
    },
    {
-    "edgeId": "osm:w204174976:n6424420899-n11622802371",
-    "lengthM": 18.523,
+    "edgeId": "osm:w1102338450:n11738851163-n11738851165",
+    "lengthM": 18.704,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2118,8 +3181,8 @@
     ]
    },
    {
-    "edgeId": "osm:w179631165:n10086632145-n1900403075",
-    "lengthM": 18.446,
+    "edgeId": "osm:w173653899:n11747745077-n1844223402",
+    "lengthM": 18.695,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2127,8 +3190,8 @@
     ]
    },
    {
-    "edgeId": "osm:w685715561:n2145854362-n10086632197",
-    "lengthM": 18.024,
+    "edgeId": "osm:w1263466659:n11738851152-n11738851151",
+    "lengthM": 18.592,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2145,24 +3208,6 @@
     ]
    },
    {
-    "edgeId": "osm:w179631161:n11724566930-n1900403086",
-    "lengthM": 17.802,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205485738:n11747739618-n11747739620",
-    "lengthM": 17.601,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w1263737409:n11741236833-n11741236835",
     "lengthM": 17.253,
     "routes": 4,
@@ -2172,35 +3217,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205485732:n2154490097-n2154489798",
-    "lengthM": 17.154,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631156:n1900403034-n11724566932",
-    "lengthM": 16.886,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102318028:n10086791006-n11744940731",
-    "lengthM": 16.786,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102318027:n10086790985-n10086790997",
-    "lengthM": 16.645,
+    "edgeId": "osm:w1263466651:n11738851163-n11738851153",
+    "lengthM": 16.831,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2217,8 +3235,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263737409:n11741236837-n11741236833",
-    "lengthM": 16.194,
+    "edgeId": "osm:w1263466650:n11738851140-n11738851141",
+    "lengthM": 16.17,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2226,8 +3244,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102318028:n11744940731-n2150172004",
-    "lengthM": 15.99,
+    "edgeId": "osm:w1264728055:n2156894048-n11749815846",
+    "lengthM": 15.888,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2235,8 +3253,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264739014:n11744789535-n10089699714",
-    "lengthM": 15.489,
+    "edgeId": "osm:w205719370:n1844326160-n2156913514",
+    "lengthM": 15.739,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2244,8 +3262,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263438357:n11738625785-n11738625782",
-    "lengthM": 15.01,
+    "edgeId": "osm:w1263466651:n11738851149-n11738851152",
+    "lengthM": 15.61,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2253,8 +3271,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102318027:n11745109342-n10086790985",
-    "lengthM": 14.88,
+    "edgeId": "osm:w205717636:n11743656956-n2156894048",
+    "lengthM": 14.749,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2262,26 +3280,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1187784310:n11745109339-n11029576164",
-    "lengthM": 14.807,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094423:n11745045506-n11745045481",
-    "lengthM": 14.104,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1100818163:n2141918802-n2156913270",
-    "lengthM": 13.337,
+    "edgeId": "osm:w1100846346:n1844223402-n1844274956",
+    "lengthM": 14.631,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2298,8 +3298,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264739014:n11749905594-n11744789535",
-    "lengthM": 12.986,
+    "edgeId": "osm:w1187784311:n11745045512-n11745045511",
+    "lengthM": 13.152,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2307,8 +3307,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205485738:n11747739617-n11747739618",
-    "lengthM": 12.623,
+    "edgeId": "osm:w1187784311:n11745045511-n11029576168",
+    "lengthM": 11.286,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2316,8 +3316,8 @@
     ]
    },
    {
-    "edgeId": "osm:w179631154:n1900403257-n1900403075",
-    "lengthM": 12.431,
+    "edgeId": "osm:w1264728053:n11749815844-n11749815843",
+    "lengthM": 9.8,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2325,125 +3325,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264094423:n11745045510-n11745045506",
-    "lengthM": 11.742,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205714968:n2156874457-n11724566930",
-    "lengthM": 11.621,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205714969:n2156874322-n2156874318",
-    "lengthM": 11.215,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631161:n10086632176-n10086632167",
-    "lengthM": 11.17,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205714996:n11726924604-n11724566932",
-    "lengthM": 11.006,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205485731:n2154489634-n2154490178",
-    "lengthM": 10.617,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094417:n11745045482-n11745045481",
-    "lengthM": 10.581,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094417:n11745045494-n11745045482",
-    "lengthM": 10.487,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631156:n1900402914-n1900415036",
-    "lengthM": 10.425,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205485738:n11747739620-n11747739622",
-    "lengthM": 10.296,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631153:n1900403185-n1900403159",
-    "lengthM": 9.976,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631165:n10086632135-n1900403081",
-    "lengthM": 9.971,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631165:n1900403014-n10086632145",
-    "lengthM": 9.4,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205719402:n2150172600-n11750278481",
-    "lengthM": 9.205,
+    "edgeId": "osm:w1264728054:n11749815846-n11749815845",
+    "lengthM": 8.593,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2460,8 +3343,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1187784310:n11029576164-n11029576163",
-    "lengthM": 8.084,
+    "edgeId": "osm:w1264094408:n11745045512-n11745042346",
+    "lengthM": 8.231,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2469,8 +3352,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719402:n11750278481-n2150171889",
-    "lengthM": 7.297,
+    "edgeId": "osm:w1264094405:n11745042352-n11745042342",
+    "lengthM": 5.04,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2478,98 +3361,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263737393:n11741236837-n11741236842",
-    "lengthM": 7.279,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w179631156:n2156874318-n1900402914",
-    "lengthM": 7.102,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1262117670:n11726924638-n11726924637",
-    "lengthM": 6.412,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w204590155:n11738625785-n2145854337",
-    "lengthM": 6.372,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w204094041:n2150172594-n10086945816",
-    "lengthM": 6.096,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685715562:n10086632197-n6426535178",
-    "lengthM": 6.055,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w687244840:n6441665562-n11741236842",
-    "lengthM": 5.909,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263466659:n2156894038-n11741236839",
-    "lengthM": 5.678,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263438357:n11738625782-n2150171855",
-    "lengthM": 5.231,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w685530069:n11738625729-n6424407036",
-    "lengthM": 5.216,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264739016:n11749905596-n11749905595",
-    "lengthM": 5.212,
+    "edgeId": "osm:w1264094406:n11745042343-n11745042346",
+    "lengthM": 4.595,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2586,8 +3379,8 @@
     ]
    },
    {
-    "edgeId": "osm:w179631161:n1900403042-n10086632176",
-    "lengthM": 4.503,
+    "edgeId": "osm:w1264094404:n11745042342-n11745042341",
+    "lengthM": 4.228,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2595,8 +3388,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102318027:n10086791006-n10086791004",
-    "lengthM": 4.304,
+    "edgeId": "osm:w173663137:n10074984631-n1844326160",
+    "lengthM": 4.218,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2604,8 +3397,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1262492113:n11730264478-n11730264477",
-    "lengthM": 3.52,
+    "edgeId": "osm:w1263466659:n11749815844-n11738851140",
+    "lengthM": 4.183,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2613,8 +3406,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1262117667:n11726924612-n11726924625",
-    "lengthM": 3.393,
+    "edgeId": "osm:w1264094407:n11745042344-n11745042343",
+    "lengthM": 3.697,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2622,8 +3415,8 @@
     ]
    },
    {
-    "edgeId": "osm:w179631153:n1900403165-n11749905605",
-    "lengthM": 2.914,
+    "edgeId": "osm:w1264728052:n11749815843-n11749815842",
+    "lengthM": 3.675,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2631,8 +3424,8 @@
     ]
    },
    {
-    "edgeId": "osm:w204094042:n2150171855-n11749905594",
-    "lengthM": 1.886,
+    "edgeId": "osm:w1264728051:n11749815842-n11749815845",
+    "lengthM": 3.33,
     "routes": 4,
     "notVerifiedFor": [
      "wheelchair",
@@ -2640,26 +3433,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1187784310:n10086790997-n11745109339",
-    "lengthM": 1.862,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102318027:n10086791001-n11745109342",
-    "lengthM": 1.102,
-    "routes": 4,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w745499222:n11622787768-n2156905057",
-    "lengthM": 147.167,
+    "edgeId": "osm:w147056862:n1603176101-n6525678571",
+    "lengthM": 135.08,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2667,8 +3442,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1100846346:n1844274956-n2141918732",
-    "lengthM": 100.002,
+    "edgeId": "osm:w1264060747:n11745109346-n11748006212",
+    "lengthM": 79.413,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2676,8 +3451,8 @@
     ]
    },
    {
-    "edgeId": "osm:w147056862:n6525678571-n1844275345",
-    "lengthM": 87.322,
+    "edgeId": "osm:w1263670655:n11743656956-n11743663673",
+    "lengthM": 62.735,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2685,8 +3460,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1240715919:n6426444274-n1901177742",
-    "lengthM": 74.011,
+    "edgeId": "osm:w205717656:n11749905570-n11745042347",
+    "lengthM": 55.694,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2694,8 +3469,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719382:n11622801884-n2156913389",
-    "lengthM": 70.862,
+    "edgeId": "osm:w204094041:n2150172110-n1901225765",
+    "lengthM": 55.573,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2703,8 +3478,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1187784311:n11029576168-n11029576163",
-    "lengthM": 45.17,
+    "edgeId": "osm:w147111014:n1603166850-n1603166656",
+    "lengthM": 43.479,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2712,8 +3487,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719406:n11622781421-n10074932201",
-    "lengthM": 42.369,
+    "edgeId": "osm:w147110993:n1844326223-n1603166714",
+    "lengthM": 42.382,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2721,8 +3496,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205718919:n2156905057-n11747745022",
-    "lengthM": 39.573,
+    "edgeId": "osm:w147111453:n11622802371-n1603176151",
+    "lengthM": 39.412,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2730,8 +3505,8 @@
     ]
    },
    {
-    "edgeId": "osm:w147111457:n10074803370-n1603176151",
-    "lengthM": 37.024,
+    "edgeId": "osm:w147111457:n1603176095-n1603176201",
+    "lengthM": 35.941,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2739,8 +3514,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719392:n2156913428-n2156913514",
-    "lengthM": 33.87,
+    "edgeId": "osm:w1264060747:n11029576167-n11745109335",
+    "lengthM": 34.378,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2748,8 +3523,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719361:n2156913490-n2156913458",
-    "lengthM": 26.881,
+    "edgeId": "osm:w147111457:n6424420933-n1603176095",
+    "lengthM": 26.47,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2757,8 +3532,44 @@
     ]
    },
    {
-    "edgeId": "osm:w1250346418:n11622802369-n11622787768",
-    "lengthM": 24.475,
+    "edgeId": "osm:w1263466651:n11738851153-n11738851149",
+    "lengthM": 25.74,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n2156893988-n11744940686",
+    "lengthM": 22.339,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264060747:n11745109335-n11745109346",
+    "lengthM": 21.796,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204174996:n1901177534-n11622802035",
+    "lengthM": 21.704,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094423:n11745045503-n11745045510",
+    "lengthM": 20.734,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2775,8 +3586,8 @@
     ]
    },
    {
-    "edgeId": "osm:w173653899:n1844275345-n11747745077",
-    "lengthM": 19.473,
+    "edgeId": "osm:w1263466653:n11738851167-n11738851155",
+    "lengthM": 20.086,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2784,8 +3595,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466653:n11738851155-n11738851158",
-    "lengthM": 19.081,
+    "edgeId": "osm:w1263466657:n11738856073-n11738851154",
+    "lengthM": 20.004,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2793,8 +3604,17 @@
     ]
    },
    {
-    "edgeId": "osm:w173653899:n11747745077-n1844223402",
-    "lengthM": 18.695,
+    "edgeId": "osm:w1263466657:n11738851154-n11738851157",
+    "lengthM": 19.138,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204174996:n11622802035-n1901177715",
+    "lengthM": 18.599,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2811,8 +3631,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719361:n2156913423-n2156913490",
-    "lengthM": 17.063,
+    "edgeId": "osm:w1264094423:n11745045511-n11745045497",
+    "lengthM": 18.252,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2820,8 +3640,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466651:n11738851163-n11738851153",
-    "lengthM": 16.831,
+    "edgeId": "osm:w1102360004:n1603166714-n11743656967",
+    "lengthM": 17.924,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2829,8 +3649,8 @@
     ]
    },
    {
-    "edgeId": "osm:w204174981:n2141918796-n6426444274",
-    "lengthM": 16.619,
+    "edgeId": "osm:w1102360003:n11743663678-n1603166850",
+    "lengthM": 16.841,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2838,8 +3658,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719385:n2156913389-n2156913352",
-    "lengthM": 16.329,
+    "edgeId": "osm:w1263670653:n11740659233-n11740659232",
+    "lengthM": 16.815,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2847,8 +3667,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466650:n11738851140-n11738851141",
-    "lengthM": 16.17,
+    "edgeId": "osm:w205717656:n11744940686-n11744940684",
+    "lengthM": 16.073,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2856,8 +3676,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466651:n11738851149-n11738851152",
-    "lengthM": 15.61,
+    "edgeId": "osm:w1263670660:n11740659238-n11740659236",
+    "lengthM": 15.434,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2865,8 +3685,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719406:n10074932201-n2156913428",
-    "lengthM": 15.471,
+    "edgeId": "osm:w205717656:n11744940691-n11744940704",
+    "lengthM": 13.365,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2874,8 +3694,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1240715916:n11527674677-n2156913423",
-    "lengthM": 14.728,
+    "edgeId": "osm:w1263670655:n11740659239-n11740659238",
+    "lengthM": 13.317,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2883,8 +3703,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1100846346:n1844223402-n1844274956",
-    "lengthM": 14.631,
+    "edgeId": "osm:w1264750689:n11749996142-n11749996141",
+    "lengthM": 13.086,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2892,8 +3712,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719382:n11622781429-n11622801884",
-    "lengthM": 11.841,
+    "edgeId": "osm:w205717656:n11744940703-n11744940691",
+    "lengthM": 12.989,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2901,8 +3721,17 @@
     ]
    },
    {
-    "edgeId": "osm:w205719406:n2156913458-n11622781421",
-    "lengthM": 11.716,
+    "edgeId": "osm:w147111457:n1603176201-n1603176101",
+    "lengthM": 11.962,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094423:n11745045497-n11745045500",
+    "lengthM": 11.61,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2928,8 +3757,26 @@
     ]
    },
    {
-    "edgeId": "osm:w205719385:n2156913379-n1901177742",
-    "lengthM": 10.922,
+    "edgeId": "osm:w1263670653:n11740659232-n11743663678",
+    "lengthM": 11.21,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094406:n11745042345-n11745042347",
+    "lengthM": 11.014,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094423:n11745045500-n11745045503",
+    "lengthM": 10.384,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2946,8 +3793,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205719385:n2156913352-n2156913379",
-    "lengthM": 7.466,
+    "edgeId": "osm:w205717656:n11744940684-n6424390028",
+    "lengthM": 8.838,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2955,8 +3802,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466659:n11749815844-n11738851140",
-    "lengthM": 4.183,
+    "edgeId": "osm:w1264094423:n11745042345-n11745045511",
+    "lengthM": 8.47,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2964,8 +3811,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264470744:n11747745023-n11747745022",
-    "lengthM": 3.803,
+    "edgeId": "osm:w205717656:n6424390028-n11744940703",
+    "lengthM": 8.346,
     "routes": 3,
     "notVerifiedFor": [
      "wheelchair",
@@ -2973,9 +3820,54 @@
     ]
    },
    {
-    "edgeId": "osm:w205719382:n11527674677-n11622781429",
-    "lengthM": 3.21,
+    "edgeId": "osm:w147111021:n1603166656-n1603166470",
+    "lengthM": 7.693,
     "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w147111021:n1603166602-n1844326223",
+    "lengthM": 7.392,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263670652:n11740659236-n11740659233",
+    "lengthM": 6.553,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263670655:n11743663673-n11740659239",
+    "lengthM": 3.69,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717656:n11744940704-n11749905570",
+    "lengthM": 3.219,
+    "routes": 3,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w173658875:n1844275010-n1844274841",
+    "lengthM": 221.313,
+    "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
      "blv"
@@ -2991,17 +3883,8 @@
     ]
    },
    {
-    "edgeId": "osm:w147056862:n1603176101-n6525678571",
-    "lengthM": 135.08,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264060747:n11745109346-n11748006212",
-    "lengthM": 79.413,
+    "edgeId": "osm:w1100840143:n1901177534-n2141918796",
+    "lengthM": 110.486,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3018,8 +3901,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263670655:n11743656956-n11743663673",
-    "lengthM": 62.735,
+    "edgeId": "osm:w1102360002:n1844275397-n1844275117",
+    "lengthM": 63.656,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3054,6 +3937,24 @@
     ]
    },
    {
+    "edgeId": "osm:w1100858016:n6426444273-n1844223518",
+    "lengthM": 52.351,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w173663145:n11744789538-n2150171785",
+    "lengthM": 49.32,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
     "edgeId": "osm:w147056865:n1901177383-n1901177715",
     "lengthM": 45.403,
     "routes": 2,
@@ -3072,24 +3973,6 @@
     ]
    },
    {
-    "edgeId": "osm:w147111014:n1603166850-n1603166656",
-    "lengthM": 43.479,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w147110993:n1844326223-n1603166714",
-    "lengthM": 42.382,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w173663131:n1844326396-n6426406226",
     "lengthM": 42.275,
     "routes": 2,
@@ -3099,8 +3982,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466657:n2156893988-n11738851164",
-    "lengthM": 41.858,
+    "edgeId": "osm:w147111021:n1603166470-n1603166602",
+    "lengthM": 40.397,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3117,33 +4000,6 @@
     ]
    },
    {
-    "edgeId": "osm:w147111453:n11622802371-n1603176151",
-    "lengthM": 39.412,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1102611439:n6424407053-n10086964782",
-    "lengthM": 39.024,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w147111457:n1603176095-n1603176201",
-    "lengthM": 35.941,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w173663131:n1844326355-n11029576193",
     "lengthM": 34.947,
     "routes": 2,
@@ -3153,8 +4009,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264060747:n11029576167-n11745109335",
-    "lengthM": 34.378,
+    "edgeId": "osm:w1264060747:n11745106768-n11745109273",
+    "lengthM": 33.767,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3180,8 +4036,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466656:n11738856074-n11738851167",
-    "lengthM": 28.969,
+    "edgeId": "osm:w1264060747:n6424390026-n11744940729",
+    "lengthM": 28.643,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3189,17 +4045,8 @@
     ]
    },
    {
-    "edgeId": "osm:w147111457:n6424420933-n1603176095",
-    "lengthM": 26.47,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263466651:n11738851153-n11738851149",
-    "lengthM": 25.74,
+    "edgeId": "osm:w1263737393:n11741236839-n11741236820",
+    "lengthM": 23.725,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3216,8 +4063,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264060747:n11745109335-n11745109346",
-    "lengthM": 21.796,
+    "edgeId": "osm:w173658835:n1844274918-n1844275010",
+    "lengthM": 22.069,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3225,8 +4072,8 @@
     ]
    },
    {
-    "edgeId": "osm:w204174996:n1901177534-n11622802035",
-    "lengthM": 21.704,
+    "edgeId": "osm:w1263466657:n11738851166-n11738856073",
+    "lengthM": 21.885,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3234,8 +4081,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102338450:n11738851165-n11738856074",
-    "lengthM": 21.234,
+    "edgeId": "osm:w173658875:n1844274841-n10089593155",
+    "lengthM": 21.7,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3252,6 +4099,15 @@
     ]
    },
    {
+    "edgeId": "osm:w1100846345:n1844223518-n6426535172",
+    "lengthM": 20.369,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
     "edgeId": "osm:w205041394:n2150172613-n2150172373",
     "lengthM": 20.248,
     "routes": 2,
@@ -3261,8 +4117,17 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466653:n11738851167-n11738851155",
-    "lengthM": 20.086,
+    "edgeId": "osm:w1263737407:n11741236830-n11741236832",
+    "lengthM": 19.766,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1102360002:n1844275117-n11748006257",
+    "lengthM": 19.762,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3279,8 +4144,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102338450:n11738851163-n11738851165",
-    "lengthM": 18.704,
+    "edgeId": "osm:w1263466657:n11738851164-n11738851166",
+    "lengthM": 18.789,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3288,8 +4153,8 @@
     ]
    },
    {
-    "edgeId": "osm:w204174996:n11622802035-n1901177715",
-    "lengthM": 18.599,
+    "edgeId": "osm:w1263737393:n11741236823-n11741236840",
+    "lengthM": 18.665,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3306,8 +4171,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102360004:n1603166714-n11743656967",
-    "lengthM": 17.924,
+    "edgeId": "osm:w1263737393:n11741236834-n11741236832",
+    "lengthM": 17.962,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3315,8 +4180,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102360003:n11743663678-n1603166850",
-    "lengthM": 16.841,
+    "edgeId": "osm:w173658875:n10089593155-n1844275313",
+    "lengthM": 17.863,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3324,8 +4189,26 @@
     ]
    },
    {
-    "edgeId": "osm:w1263670653:n11740659233-n11740659232",
-    "lengthM": 16.815,
+    "edgeId": "osm:w173658855:n1844274609-n1844275397",
+    "lengthM": 17.767,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263737393:n11741236840-n11741236834",
+    "lengthM": 17.233,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1100858016:n2141918732-n6426444273",
+    "lengthM": 17.039,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3342,8 +4225,35 @@
     ]
    },
    {
+    "edgeId": "osm:w1263737407:n11741236833-n11741236830",
+    "lengthM": 16.566,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
     "edgeId": "osm:w204174980:n2156913514-n1901225886",
     "lengthM": 16.53,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263737393:n11741236820-n11741236823",
+    "lengthM": 16.431,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264060747:n11745109273-n11029576167",
+    "lengthM": 16.278,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3360,8 +4270,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264728055:n2156894048-n11749815846",
-    "lengthM": 15.888,
+    "edgeId": "osm:w1264094416:n11745042357-n11745042354",
+    "lengthM": 15.655,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3369,8 +4279,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205717656:n2156894030-n11745042353",
-    "lengthM": 15.721,
+    "edgeId": "osm:w1264504497:n11748006235-n11748006244",
+    "lengthM": 15.059,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3378,35 +4288,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263670660:n11740659238-n11740659236",
-    "lengthM": 15.434,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11745045493-n11745042367",
-    "lengthM": 15.37,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717636:n11743656956-n2156894048",
-    "lengthM": 14.749,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11745042367-n11745042364",
-    "lengthM": 14.633,
+    "edgeId": "osm:w1264094416:n11745045470-n11745042357",
+    "lengthM": 14.803,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3416,6 +4299,15 @@
    {
     "edgeId": "osm:w685528707:n6424390029-n7730859258",
     "lengthM": 14.575,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264060747:n11744940729-n11934961071",
+    "lengthM": 14.326,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3441,35 +4333,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264504482:n2156894030-n11748006173",
-    "lengthM": 13.591,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263670655:n11740659239-n11740659238",
-    "lengthM": 13.317,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w1263737397:n11741236789-n11741236784",
     "lengthM": 13.258,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264504461:n11748000220-n11748000219",
-    "lengthM": 13.124,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3486,8 +4351,8 @@
     ]
    },
    {
-    "edgeId": "osm:w745499221:n11747757093-n11748000221",
-    "lengthM": 12.175,
+    "edgeId": "osm:w1264504497:n11748006244-n11748006212",
+    "lengthM": 11.656,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3495,8 +4360,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205717656:n11745042353-n11745045493",
-    "lengthM": 12.111,
+    "edgeId": "osm:w1264739005:n11749869859-n2150171785",
+    "lengthM": 11.375,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3504,26 +4369,8 @@
     ]
    },
    {
-    "edgeId": "osm:w147111457:n1603176201-n1603176101",
-    "lengthM": 11.962,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264504459:n11748000217-n11748006203",
-    "lengthM": 11.528,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1263670653:n11740659232-n11743663678",
-    "lengthM": 11.21,
+    "edgeId": "osm:w204094042:n2150171950-n2150171839",
+    "lengthM": 11.274,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3549,6 +4396,24 @@
     ]
    },
    {
+    "edgeId": "osm:w1264094412:n11745042361-n11745042360",
+    "lengthM": 10.315,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094410:n11745042356-n11745042355",
+    "lengthM": 10.218,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
     "edgeId": "osm:w685704238:n6426406225-n6426406226",
     "lengthM": 10.136,
     "routes": 2,
@@ -3567,8 +4432,17 @@
     ]
    },
    {
-    "edgeId": "osm:w1264728053:n11749815844-n11749815843",
-    "lengthM": 9.8,
+    "edgeId": "osm:w173663145:n2150171950-n11744789538",
+    "lengthM": 9.897,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264094410:n11745042355-n11745042354",
+    "lengthM": 9.873,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3594,6 +4468,15 @@
     ]
    },
    {
+    "edgeId": "osm:w173658855:n1844275313-n1844274609",
+    "lengthM": 8.881,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
     "edgeId": "osm:w205041425:n11768332559-n2150171735",
     "lengthM": 8.78,
     "routes": 2,
@@ -3612,8 +4495,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264728054:n11749815846-n11749815845",
-    "lengthM": 8.593,
+    "edgeId": "osm:w1264094412:n11745042360-n11745045470",
+    "lengthM": 8.468,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3630,44 +4513,8 @@
     ]
    },
    {
-    "edgeId": "osm:w745499221:n11748000221-n6424420899",
-    "lengthM": 7.722,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w147111021:n1603166656-n1603166470",
-    "lengthM": 7.693,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264504483:n11748006203-n11748006173",
-    "lengthM": 7.631,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w147111021:n1603166602-n1844326223",
-    "lengthM": 7.392,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264504478:n11748000219-n11748000217",
-    "lengthM": 7.058,
+    "edgeId": "osm:w205041394:n10086964782-n2150171839",
+    "lengthM": 7.818,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3684,8 +4531,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263670652:n11740659236-n11740659233",
-    "lengthM": 6.553,
+    "edgeId": "osm:w1264504497:n11748006257-n11748006235",
+    "lengthM": 6.847,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3693,8 +4540,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264504485:n11747757093-n11748000220",
-    "lengthM": 6.394,
+    "edgeId": "osm:w1264060747:n11934961071-n11744940731",
+    "lengthM": 5.983,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3704,6 +4551,24 @@
    {
     "edgeId": "osm:w205041425:n6426406227-n14333042352",
     "lengthM": 5.725,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264739005:n11749869860-n11749869859",
+    "lengthM": 5.33,
+    "routes": 2,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264060747:n11744940731-n11745106768",
+    "lengthM": 5.064,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3738,26 +4603,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263670655:n11743663673-n11740659239",
-    "lengthM": 3.69,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264728052:n11749815843-n11749815842",
-    "lengthM": 3.675,
-    "routes": 2,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264728051:n11749815842-n11749815845",
-    "lengthM": 3.33,
+    "edgeId": "osm:w173658894:n6426535172-n1844274918",
+    "lengthM": 3.858,
     "routes": 2,
     "notVerifiedFor": [
      "wheelchair",
@@ -3774,26 +4621,8 @@
     ]
    },
    {
-    "edgeId": "osm:w173658875:n1844275010-n1844274841",
-    "lengthM": 221.313,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w1264470743:n11747745023-n1901177534",
     "lengthM": 115.821,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1100840143:n1901177534-n2141918796",
-    "lengthM": 110.486,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -3837,53 +4666,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102360002:n1844275397-n1844275117",
-    "lengthM": 63.656,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11749905570-n11745042347",
-    "lengthM": 55.694,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1100858016:n6426444273-n1844223518",
-    "lengthM": 52.351,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w204174976:n11622802370-n1844326180",
-    "lengthM": 48.888,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w1264504458:n11748000215-n11748006170",
     "lengthM": 48.28,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w147111021:n1603166470-n1603166602",
-    "lengthM": 40.397,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -3900,8 +4684,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466657:n11738851157-n11738851160",
-    "lengthM": 39.536,
+    "edgeId": "osm:w204590155:n11749905601-n11738625785",
+    "lengthM": 39.253,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -3909,8 +4693,26 @@
     ]
    },
    {
-    "edgeId": "osm:w1264060747:n11745106768-n11745109273",
-    "lengthM": 33.767,
+    "edgeId": "osm:w204094041:n11741007180-n2150171899",
+    "lengthM": 38.215,
+    "routes": 1,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094041:n11741236777-n11741007180",
+    "lengthM": 36.362,
+    "routes": 1,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w205717636:n10089709524-n11749815848",
+    "lengthM": 30.644,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -3945,8 +4747,17 @@
     ]
    },
    {
-    "edgeId": "osm:w1264060747:n6424390026-n11744940729",
-    "lengthM": 28.643,
+    "edgeId": "osm:w204094041:n11741236780-n6441665564",
+    "lengthM": 27.847,
+    "routes": 1,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1264436439:n11747489636-n11749996142",
+    "lengthM": 27.714,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -3956,6 +4767,24 @@
    {
     "edgeId": "osm:w1264504498:n11748000215-n11748006262",
     "lengthM": 27.678,
+    "routes": 1,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1263724535:n11741103258-n11741103259",
+    "lengthM": 27.063,
+    "routes": 1,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094041:n6441665564-n11741236777",
+    "lengthM": 25.25,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -3981,8 +4810,8 @@
     ]
    },
    {
-    "edgeId": "osm:w204094043:n11622802370-n10074984631",
-    "lengthM": 24.538,
+    "edgeId": "osm:w1263466653:n11738851158-n11738851160",
+    "lengthM": 24.303,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -3999,15 +4828,6 @@
     ]
    },
    {
-    "edgeId": "osm:w205717656:n2156893988-n11744940686",
-    "lengthM": 22.339,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w1263466660:n11738851150-n11738856076",
     "lengthM": 22.251,
     "routes": 1,
@@ -4017,53 +4837,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466659:n11738851151-n11738856077",
-    "lengthM": 22.153,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w173658835:n1844274918-n1844275010",
-    "lengthM": 22.069,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w173658875:n1844274841-n10089593155",
-    "lengthM": 21.7,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094423:n11745045503-n11745045510",
-    "lengthM": 20.734,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w1264504497:n11748006212-n11748000240",
     "lengthM": 20.41,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1100846345:n1844223518-n6426535172",
-    "lengthM": 20.369,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4098,8 +4873,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1102360002:n1844275117-n11748006257",
-    "lengthM": 19.762,
+    "edgeId": "osm:w204590182:n2145854356-n2145854430",
+    "lengthM": 19.733,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4134,35 +4909,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1263466659:n11738851152-n11738851151",
-    "lengthM": 18.592,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094423:n11745045511-n11745045497",
-    "lengthM": 18.252,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w1264504497:n11748006209-n11748000224",
     "lengthM": 18.24,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w173658875:n10089593155-n1844275313",
-    "lengthM": 17.863,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4179,15 +4927,6 @@
     ]
    },
    {
-    "edgeId": "osm:w173658855:n1844274609-n1844275397",
-    "lengthM": 17.767,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w1263466649:n11738851143-n11738851156",
     "lengthM": 17.383,
     "routes": 1,
@@ -4197,8 +4936,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1100858016:n2141918732-n6426444273",
-    "lengthM": 17.039,
+    "edgeId": "osm:w1100846344:n10086945804-n10089709518",
+    "lengthM": 16.988,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4206,8 +4945,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264060747:n11745109273-n11029576167",
-    "lengthM": 16.278,
+    "edgeId": "osm:w1263724535:n11741103259-n11741103257",
+    "lengthM": 16.366,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4215,17 +4954,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205717656:n11744940686-n11744940684",
-    "lengthM": 16.073,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205719370:n1844326160-n2156913514",
-    "lengthM": 15.739,
+    "edgeId": "osm:w1263466656:n11738851167-n11738856073",
+    "lengthM": 15.956,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4251,26 +4981,8 @@
     ]
    },
    {
-    "edgeId": "osm:w1264504497:n11748006235-n11748006244",
-    "lengthM": 15.059,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w205717662:n10086964764-n2156893974",
     "lengthM": 14.546,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264060747:n11744940729-n11934961071",
-    "lengthM": 14.326,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4287,17 +4999,8 @@
     ]
    },
    {
-    "edgeId": "osm:w205717656:n11744940691-n11744940704",
-    "lengthM": 13.365,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11744940703-n11744940691",
-    "lengthM": 12.989,
+    "edgeId": "osm:w205717636:n11749815848-n11743656956",
+    "lengthM": 12.033,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4307,33 +5010,6 @@
    {
     "edgeId": "osm:w1100869397:n1603166225-n1603166839",
     "lengthM": 11.963,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264504497:n11748006244-n11748006212",
-    "lengthM": 11.656,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094423:n11745045497-n11745045500",
-    "lengthM": 11.61,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094406:n11745042345-n11745042347",
-    "lengthM": 11.014,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4377,51 +5053,6 @@
     ]
    },
    {
-    "edgeId": "osm:w1264094423:n11745045500-n11745045503",
-    "lengthM": 10.384,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w173658855:n1844275313-n1844274609",
-    "lengthM": 8.881,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11744940684-n6424390028",
-    "lengthM": 8.838,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264094423:n11745042345-n11745045511",
-    "lengthM": 8.47,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n6424390028-n11744940703",
-    "lengthM": 8.346,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w685528314:n2156894168-n2156893990",
     "lengthM": 8.245,
     "routes": 1,
@@ -4433,6 +5064,15 @@
    {
     "edgeId": "osm:w147111000:n11768832460-n1602471725",
     "lengthM": 8.09,
+    "routes": 1,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094041:n2150171899-n11744796928",
+    "lengthM": 7.805,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4458,8 +5098,17 @@
     ]
    },
    {
-    "edgeId": "osm:w1264504497:n11748006257-n11748006235",
-    "lengthM": 6.847,
+    "edgeId": "osm:w205717636:n10086945804-n10089709524",
+    "lengthM": 6.783,
+    "routes": 1,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w1100846344:n10089709518-n11741103257",
+    "lengthM": 6.704,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4469,6 +5118,15 @@
    {
     "edgeId": "osm:w147111009:n1602471624-n11768832436",
     "lengthM": 6.68,
+    "routes": 1,
+    "notVerifiedFor": [
+     "wheelchair",
+     "blv"
+    ]
+   },
+   {
+    "edgeId": "osm:w204094041:n11744796928-n11741007189",
+    "lengthM": 6.487,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4487,15 +5145,6 @@
    {
     "edgeId": "osm:w685528314:n6424387091-n2156894168",
     "lengthM": 6.436,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w1264060747:n11934961071-n11744940731",
-    "lengthM": 5.983,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4539,15 +5188,6 @@
     ]
    },
    {
-    "edgeId": "osm:w1264060747:n11744940731-n11745106768",
-    "lengthM": 5.064,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
     "edgeId": "osm:w1264504497:n11748000226-n11748000265",
     "lengthM": 4.631,
     "routes": 1,
@@ -4557,8 +5197,8 @@
     ]
    },
    {
-    "edgeId": "osm:w173663137:n10074984631-n1844326160",
-    "lengthM": 4.218,
+    "edgeId": "osm:w204590155:n2145854430-n11749905601",
+    "lengthM": 4.192,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4566,8 +5206,8 @@
     ]
    },
    {
-    "edgeId": "osm:w173658894:n6426535172-n1844274918",
-    "lengthM": 3.858,
+    "edgeId": "osm:w1263719182:n11741007189-n11741103258",
+    "lengthM": 3.844,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4577,15 +5217,6 @@
    {
     "edgeId": "osm:w147111009:n11768832436-n1603166225",
     "lengthM": 3.836,
-    "routes": 1,
-    "notVerifiedFor": [
-     "wheelchair",
-     "blv"
-    ]
-   },
-   {
-    "edgeId": "osm:w205717656:n11744940704-n11749905570",
-    "lengthM": 3.219,
     "routes": 1,
     "notVerifiedFor": [
      "wheelchair",
@@ -4630,16 +5261,16 @@
    }
   ],
   "network": {
-   "edges": 430,
-   "lengthM": 9871.483000000004,
+   "edges": 485,
+   "lengthM": 10869.533000000005,
    "notVerified": {
     "wheelchair": {
-     "edges": 430,
-     "lengthM": 9871.483000000004
+     "edges": 485,
+     "lengthM": 10869.533000000005
     },
     "blv": {
-     "edges": 430,
-     "lengthM": 9871.483000000004
+     "edges": 485,
+     "lengthM": 10869.533000000005
     }
    }
   }
@@ -4656,33 +5287,40 @@
     "viaPairCheck": false,
     "costAED": 25000,
     "cumulativeCostAED": 25000,
-    "unlocked": 4,
+    "unlocked": 7,
     "cumulativeUnlocked": {
-     "optimistic": 4,
+     "optimistic": 7,
      "pessimistic": 0
     },
-    "perAED": 0.00016,
-    "per10kAED": 1.6,
+    "perAED": 0.00028,
+    "per10kAED": 2.8,
     "byProfile": {
      "wheelchair": {
       "unlocked": [
        "mn-men__sba",
-       "mn-men__student-center"
+       "mn-men__student-center",
+       "mn-men__chemistry"
       ],
-      "unlockedWeighted": 2,
-      "cheaper": [],
+      "unlockedWeighted": 3,
+      "cheaper": [
+       "mn-men__coe-2"
+      ],
       "helps": true
      },
      "blv": {
       "unlocked": [
        "mn-men__sba",
-       "mn-men__student-center"
+       "mn-men__student-center",
+       "pq-men__coe-1",
+       "mn-men__coe-2"
       ],
-      "unlockedWeighted": 2,
+      "unlockedWeighted": 4,
       "cheaper": [
        "gh-men__esb",
        "pq-men__lan",
-       "pq-men__library"
+       "pq-men__library",
+       "mn-men__chemistry",
+       "pq-men__aad-2"
       ],
       "helps": true
      }
@@ -4699,7 +5337,7 @@
     "cumulativeCostAED": 50000,
     "unlocked": 3,
     "cumulativeUnlocked": {
-     "optimistic": 7,
+     "optimistic": 10,
      "pessimistic": 0
     },
     "perAED": 0.00012,
@@ -4714,8 +5352,8 @@
      "blv": {
       "unlocked": [
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3"
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics"
       ],
       "unlockedWeighted": 3,
       "cheaper": [],
@@ -4734,7 +5372,7 @@
     "cumulativeCostAED": 95000,
     "unlocked": 4,
     "cumulativeUnlocked": {
-     "optimistic": 11,
+     "optimistic": 14,
      "pessimistic": 0
     },
     "perAED": 0.00008888888888888889,
@@ -4743,8 +5381,8 @@
      "wheelchair": {
       "unlocked": [
        "bus-main-gate__main-building",
-       "bus-main-gate__caad",
-       "bus-main-gate__as-east-3",
+       "bus-main-gate__aad-1",
+       "bus-main-gate__physics",
        "main-gate__student-center"
       ],
       "unlockedWeighted": 4,
@@ -4755,7 +5393,7 @@
       "unlocked": [],
       "unlockedWeighted": 0,
       "cheaper": [
-       "bus-main-gate__as-east-3"
+       "bus-main-gate__physics"
       ],
       "helps": true
      }
@@ -4770,26 +5408,30 @@
     "viaPairCheck": false,
     "costAED": 45000,
     "cumulativeCostAED": 140000,
-    "unlocked": 2,
+    "unlocked": 3,
     "cumulativeUnlocked": {
-     "optimistic": 13,
+     "optimistic": 17,
      "pessimistic": 0
     },
-    "perAED": 0.000044444444444444447,
-    "per10kAED": 0.4444444444444445,
+    "perAED": 0.00006666666666666667,
+    "per10kAED": 0.6666666666666667,
     "byProfile": {
      "wheelchair": {
       "unlocked": [
        "airport-gate__library",
-       "pq-men__library"
+       "pq-men__library",
+       "pq-men__coe-1"
       ],
-      "unlockedWeighted": 2,
+      "unlockedWeighted": 3,
       "cheaper": [
        "kl-men__main-building",
        "pq-men__lan",
        "gh-men__health-center",
        "mn-men__sba",
-       "mn-men__student-center"
+       "mn-men__student-center",
+       "kl-men__physics",
+       "mn-men__chemistry",
+       "gh-men__aad-1"
       ],
       "helps": true
      },
@@ -4812,7 +5454,7 @@
     "cumulativeCostAED": 165000,
     "unlocked": 1,
     "cumulativeUnlocked": {
-     "optimistic": 14,
+     "optimistic": 18,
      "pessimistic": 0
     },
     "perAED": 0.00004,
@@ -4842,12 +5484,12 @@
   "more": [],
   "spentAED": 165000,
   "unlocked": {
-   "optimistic": 14,
+   "optimistic": 18,
    "pessimistic": 0
   },
   "blockedToday": {
-   "optimistic": 14,
-   "pessimistic": 54
+   "optimistic": 18,
+   "pessimistic": 84
   },
   "candidates": 20
  },
@@ -4858,23 +5500,23 @@
   },
   {
    "costAED": 25000,
-   "unlocked": 4
-  },
-  {
-   "costAED": 50000,
    "unlocked": 7
   },
   {
+   "costAED": 50000,
+   "unlocked": 10
+  },
+  {
    "costAED": 95000,
-   "unlocked": 11
+   "unlocked": 14
   },
   {
    "costAED": 140000,
-   "unlocked": 13
+   "unlocked": 17
   },
   {
    "costAED": 165000,
-   "unlocked": 14
+   "unlocked": 18
   }
  ]
 }

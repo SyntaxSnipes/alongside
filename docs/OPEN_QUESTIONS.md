@@ -161,3 +161,17 @@ The team cannot visit campus, so every check below is a desk audit, logged as es
 - **Map panning is by drag only.** Keyboard users have Follow, Show whole route and Zoom, and the banner says
   everything in words, but cannot move the map by keyboard.
 
+## Official building names (from the AUS campus map, 2026-12-11)
+
+- **OSM maps several numbered buildings as one outline.** Buildings 7, 8, 10 and 11 share one outline, and so do
+  the Student Center, Food Court, 4, 5 and 9. Which door belongs to which numbered building was matched from the
+  official map's layout, which is an oblique drawing, not to scale. The least certain matches: Physics (7) and
+  Chemistry (8), which could be swapped, and Architecture, Art and Design 2 (5), whose point may be on building 4
+  or 9. Confirm by desk audit (Street View).
+- **No doors are mapped** for Architecture, Art and Design 2, the Food Court, the New Academic Building or College of
+  Engineering 1 and 2 (one shared outline). Their points are on the right outline, near a path junction, but may be
+  on the wrong side or on the neighbouring building.
+- **Building 1 is named "Main Building"** (team decision); the map's label "Main Building Auditorium" is kept as
+  another name.
+- **Not added as a place:** the Chemical Store.
+

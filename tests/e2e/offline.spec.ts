@@ -31,7 +31,7 @@ test('after the first load, the app reloads and navigates with no network', asyn
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Find a route' }).click();
   // On the AUS pilot, the default site.
   await page.getByLabel('Start', { exact: true }).selectOption({ label: 'Bus stop: Library / back of Main Building (bus stop)' });
-  await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'AUS Library (library)' });
+  await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'Library (library)' });
   await page.getByRole('button', { name: 'Find route' }).click();
   await expect(page.locator('.step-list > li').first()).toContainText('Start at Bus stop: Library / back of Main Building.');
 

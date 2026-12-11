@@ -5,13 +5,15 @@
     "file": "docs/aus-places-trips.json",
     "compiled": "2026-12-10",
     "dataLicence": "Coordinates derived from OpenStreetMap (ODbL, (c) OpenStreetMap contributors); building names from aus.edu",
-    "halls": "2026-12-11: the 3 hall entries replaced by 8 named halls. Halls identified from the labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository; coordinates from OSM buildings and entrance nodes (OSM data 2026-12-11T10:43Z). 2 trips added so each men's hall has 2."
+    "halls": "2026-12-11: the 3 hall entries replaced by 8 named halls. Halls identified from the labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository; coordinates from OSM buildings and entrance nodes (OSM data 2026-12-11T10:43Z). 2 trips added so each men's hall has 2.",
+    "names": "2026-12-11: building names corrected to the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team; not kept in the repository), names only; each numbered building matched to its OpenStreetMap outline by the map's layout (OSM data 2026-12-11T11:46Z). Places added: Architecture, Art and Design 2, Food Court, Arts and Sciences: New Academic Building, College of Engineering 1 / Humanities & Sciences Building, College of Engineering 2; ids of renamed places updated (as-east-1/2/3 to arts-building, chemistry, physics; caad to aad-1). 15 trips added from the halls."
   },
   "places": [
     {
       "id": "main-building",
       "name": "Main Building",
       "aka": [
+        "Main Building Auditorium",
         "MB"
       ],
       "category": "classroom",
@@ -23,13 +25,16 @@
         }
       ],
       "coordConfidence": "approx_30m",
-      "source": "Position from OSM map render calibrated on OSM nodes https://www.openstreetmap.org/node/7242030048 and https://www.openstreetmap.org/node/7242030046; layout from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
+      "source": "Building 1 on the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), labelled \"Main Building Auditorium\". Position from OSM map render calibrated on OSM nodes https://www.openstreetmap.org/node/7242030048 and https://www.openstreetmap.org/node/7242030046; layout from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
       "note": "Front (plaza-facing, southwest) entrance estimated. Bank and post office are inside (OSM nodes). Confirm the door on site.",
       "provenance": "osm"
     },
     {
       "id": "library",
-      "name": "AUS Library",
+      "name": "Library",
+      "aka": [
+        "AUS Library"
+      ],
       "category": "library",
       "entrances": [
         {
@@ -39,15 +44,52 @@
         }
       ],
       "coordConfidence": "osm_node",
-      "source": "https://www.openstreetmap.org/node/11745042340 (entrance=main) next to https://www.openstreetmap.org/node/7242030048 (amenity=library, name 'AUS Library'); https://www.aus.edu/sites/default/files/Academic%20Resources_0/Academic%20Resources/new_faculty_welcome_kit.pdf says the library is behind the Main Building facing the back gate",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository). https://www.openstreetmap.org/node/11745042340 (entrance=main) next to https://www.openstreetmap.org/node/7242030048 (amenity=library, name 'AUS Library'); https://www.aus.edu/sites/default/files/Academic%20Resources_0/Academic%20Resources/new_faculty_welcome_kit.pdf says the library is behind the Main Building facing the back gate",
       "note": "entrance=main node sits on the northeast (back gate) side. Confirm it is the library door, not a Main Building door.",
       "provenance": "osm"
     },
     {
-      "id": "esb",
-      "name": "Engineering and Science Building (ESB)",
+      "id": "coe-1",
+      "name": "College of Engineering 1 / Humanities & Sciences Building",
       "aka": [
-        "ESB"
+        "College of Engineering 1",
+        "Humanities & Sciences Building"
+      ],
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.311161,
+          "lon": 55.491322,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_building_no_door",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 2. Building https://www.openstreetmap.org/relation/17365699 (one outline for buildings 2 and 3; no door mapped); building 2 is the half nearer the mosque on the map. Point = that half's south corner, facing the mosque, 9 m from footpath junction https://www.openstreetmap.org/node/11745042356.",
+      "note": "Door not mapped: the point is on the building but may be on the wrong side, or on building 3. Confirm by desk audit (Street View).",
+      "provenance": "osm"
+    },
+    {
+      "id": "coe-2",
+      "name": "College of Engineering 2",
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.312013,
+          "lon": 55.491281,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_building_no_door",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 3. Building https://www.openstreetmap.org/relation/17365699 (one outline for buildings 2 and 3; no door mapped); building 3 is the half further from the mosque on the map. Point = the outline point nearest where a footpath ends (https://www.openstreetmap.org/node/11747489633, 7 m away).",
+      "note": "Door not mapped: a footpath ends near this point, which suggests a door, but that is not confirmed. Confirm by desk audit (Street View).",
+      "provenance": "osm"
+    },
+    {
+      "id": "esb",
+      "name": "Engineering Sciences Building",
+      "aka": [
+        "ESB",
+        "Engineering and Science Building"
       ],
       "category": "classroom",
       "entrances": [
@@ -71,7 +113,7 @@
         }
       ],
       "coordConfidence": "osm_indoor",
-      "source": "https://www.openstreetmap.org/way/867826047 (building outline, misspelled 'Engeineering' in OSM) and indoor room https://www.openstreetmap.org/way/874285766 'ENTRANCE LOBBY 02'",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 12. https://www.openstreetmap.org/way/867826047 (building outline, misspelled 'Engeineering' in OSM) and indoor room https://www.openstreetmap.org/way/874285766 'ENTRANCE LOBBY 02'",
       "note": "Coordinate is the inside of Entrance Lobby 02; the outside door is within ~10 m. Other doors: Entrance Lobby 01 (25.312642,55.490715), EXIT-02 sliding door node 8139202154 (25.312502,55.489962). Building has accessible toilets and a service lift mapped indoors (OSM); no passenger lift is mapped.",
       "provenance": "osm"
     },
@@ -92,8 +134,24 @@
       "provenance": "osm"
     },
     {
-      "id": "caad",
-      "name": "College of Architecture, Art and Design (CAAD) Building",
+      "id": "food-court",
+      "name": "Food Court",
+      "category": "services",
+      "entrances": [
+        {
+          "lat": 25.310414,
+          "lon": 55.489768,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_building_no_door",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository) (food court symbol). Building https://www.openstreetmap.org/relation/17368839; an unnamed amenity=restaurant point https://www.openstreetmap.org/node/7242030039 is inside its north part. Point = the outline corner nearest that point and a footpath junction (https://www.openstreetmap.org/node/11741236832, 2.5 m).",
+      "note": "Door not mapped: the point is the building's north corner, about 25 m from the mapped restaurant. Confirm by desk audit (Street View).",
+      "provenance": "osm"
+    },
+    {
+      "id": "aad-1",
+      "name": "Architecture, Art and Design 1",
       "aka": [
         "CAAD"
       ],
@@ -106,15 +164,35 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/11744789531; order of buildings along the plaza from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) (light-blue CAAD between Student Center and LAN)",
-      "note": "Assignment by plaza order; confirm on site.",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 4. Entrance node https://www.openstreetmap.org/node/11744789531; order of buildings along the plaza from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) (light-blue CAAD between Student Center and LAN)",
+      "note": "OSM maps the Student Center, Food Court and buildings 4, 5 and 9 as one outline (https://www.openstreetmap.org/relation/17368839). This door was matched to building 4 from the official campus map's layout; confirm.",
+      "provenance": "osm"
+    },
+    {
+      "id": "aad-2",
+      "name": "Architecture, Art and Design 2",
+      "aka": [
+        "CAAD 2"
+      ],
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.309278,
+          "lon": 55.489452,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_building_no_door",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 5. Building https://www.openstreetmap.org/relation/17368839 (one outline for the Student Center, Food Court and buildings 4, 5 and 9; no door mapped for 5); point = the outline corner on building 5's side (west-south-west, from the map's layout), 9 m from footpath junction https://www.openstreetmap.org/node/11743656956.",
+      "note": "Door not mapped: the point is on the building but may be on the wrong side, or on building 4 or 9. Confirm by desk audit (Street View).",
       "provenance": "osm"
     },
     {
       "id": "lan",
-      "name": "Language Building (LAN)",
+      "name": "Arts and Sciences: Language Building",
       "aka": [
-        "LAN"
+        "LAN",
+        "Language Building"
       ],
       "category": "classroom",
       "entrances": [
@@ -125,13 +203,16 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/11744789526; plaza order from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 9. Entrance node https://www.openstreetmap.org/node/11744789526; plaza order from https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
       "note": "Assignment by plaza order; confirm.",
       "provenance": "osm"
     },
     {
       "id": "health-center",
-      "name": "University Health Center (LAN lower floor)",
+      "name": "Health Center",
+      "aka": [
+        "University Health Center"
+      ],
       "category": "clinic",
       "entrances": [
         {
@@ -141,13 +222,13 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "https://www.aus.edu/sites/default/files/Academic%20Resources_0/Academic%20Resources/new_faculty_welcome_kit.pdf: 'University Health Center' is on the lower floor of the LAN building; coordinate = LAN entrance https://www.openstreetmap.org/node/11744789526",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository). https://www.aus.edu/sites/default/files/Academic%20Resources_0/Academic%20Resources/new_faculty_welcome_kit.pdf: 'University Health Center' is on the lower floor of the LAN building; coordinate = LAN entrance https://www.openstreetmap.org/node/11744789526",
       "note": "Shares the LAN entrance. Lower floor: check whether there is a lift or ramp to it; that is a key audit item.",
       "provenance": "osm"
     },
     {
-      "id": "as-east-1",
-      "name": "Arts and Sciences building, plaza east row 1 (name to confirm)",
+      "id": "arts-building",
+      "name": "Arts Building",
       "category": "classroom",
       "entrances": [
         {
@@ -157,13 +238,16 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/11744789501; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows Arts and Sciences buildings (Arts, Chemistry, Physics, HSB) on the southeast side of the plaza",
-      "note": "One of Arts / Chemistry / Physics / HSB. Replace the name after checking the sign on the building.",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 10. Entrance node https://www.openstreetmap.org/node/11744789501; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows Arts and Sciences buildings (Arts, Chemistry, Physics, HSB) on the southeast side of the plaza",
+      "note": "OSM maps buildings 7, 8, 10 and 11 as one outline (https://www.openstreetmap.org/relation/17362804). Which door belongs to which building was matched from the layout of the official campus map (10 nearest the Main Building, 8 next along the plaza, 7 nearest the Main Gate bus stop); confirm on site or by desk audit.",
       "provenance": "osm"
     },
     {
-      "id": "as-east-2",
-      "name": "Arts and Sciences building, plaza east row 2 (name to confirm)",
+      "id": "chemistry",
+      "name": "Arts and Sciences: Chemistry",
+      "aka": [
+        "Chemistry"
+      ],
       "category": "classroom",
       "entrances": [
         {
@@ -173,13 +257,16 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/11744789507; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
-      "note": "As above.",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 8. Entrance node https://www.openstreetmap.org/node/11744789507; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
+      "note": "OSM maps buildings 7, 8, 10 and 11 as one outline (https://www.openstreetmap.org/relation/17362804). Which door belongs to which building was matched from the layout of the official campus map (10 nearest the Main Building, 8 next along the plaza, 7 nearest the Main Gate bus stop); confirm on site or by desk audit.",
       "provenance": "osm"
     },
     {
-      "id": "as-east-3",
-      "name": "Arts and Sciences building, plaza east row 3 (name to confirm)",
+      "id": "physics",
+      "name": "Arts and Sciences: Physics",
+      "aka": [
+        "Physics"
+      ],
       "category": "classroom",
       "entrances": [
         {
@@ -189,15 +276,35 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/11744789513; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
-      "note": "As above; nearest to the Main Gate drop-off.",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 7. Entrance node https://www.openstreetmap.org/node/11744789513; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale)",
+      "note": "OSM maps buildings 7, 8, 10 and 11 as one outline (https://www.openstreetmap.org/relation/17362804). Which door belongs to which building was matched from the layout of the official campus map (10 nearest the Main Building, 8 next along the plaza, 7 nearest the Main Gate bus stop); confirm on site or by desk audit.",
+      "provenance": "osm"
+    },
+    {
+      "id": "new-academic",
+      "name": "Arts and Sciences: New Academic Building",
+      "aka": [
+        "New Academic Building"
+      ],
+      "category": "classroom",
+      "entrances": [
+        {
+          "lat": 25.308772,
+          "lon": 55.491735,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_building_no_door",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 11. Building https://www.openstreetmap.org/relation/17362804 (one outline for buildings 7, 8, 10 and 11; no door mapped for 11); point = the outline point on the east wing where a footpath ends (https://www.openstreetmap.org/node/11749869860, 2.6 m away).",
+      "note": "Door not mapped: a footpath ends at this point of the east wing, which suggests a door, but that is not confirmed. Confirm by desk audit (Street View).",
       "provenance": "osm"
     },
     {
       "id": "sba",
-      "name": "School of Business Administration (SBA) Building",
+      "name": "Business Administration Building",
       "aka": [
-        "SBA"
+        "SBA",
+        "School of Business Administration"
       ],
       "category": "classroom",
       "entrances": [
@@ -208,13 +315,16 @@
         }
       ],
       "coordConfidence": "approx_40m",
-      "source": "https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) places SBA (teal) on the southeast side level with the Main Building/Library; position estimated from the OSM map render",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository), building 6. https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) places SBA (teal) on the southeast side level with the Main Building/Library; position estimated from the OSM map render",
       "note": "Low confidence: estimate only. Replace with the real door location.",
       "provenance": "osm"
     },
     {
       "id": "sports-complex",
-      "name": "AUS Sports Complex",
+      "name": "Sport Complex",
+      "aka": [
+        "AUS Sports Complex"
+      ],
       "category": "sports",
       "entrances": [
         {
@@ -224,13 +334,16 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/2150172382 on the east side of unnamed building https://www.openstreetmap.org/way/1262539857 (~140x106 m) west of ESB; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows the Sports Complex just west of ESB",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository). Entrance node https://www.openstreetmap.org/node/2150172382 on the east side of unnamed building https://www.openstreetmap.org/way/1262539857 (~140x106 m) west of ESB; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows the Sports Complex just west of ESB",
       "note": "Building and entrance are unnamed in OSM; identified by position. Outdoor pitches, track and stadium are further southwest (OSM way 1263691480).",
       "provenance": "osm"
     },
     {
       "id": "mosque",
-      "name": "AUS Mosque",
+      "name": "Mosque",
+      "aka": [
+        "AUS Mosque"
+      ],
       "category": "prayer",
       "entrances": [
         {
@@ -240,7 +353,7 @@
         }
       ],
       "coordConfidence": "approx_20m",
-      "source": "OSM https://www.openstreetmap.org/relation/17366361 (amenity=place_of_worship, building=mosque); centroid read from the OSM render",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository). OSM https://www.openstreetmap.org/relation/17366361 (amenity=place_of_worship, building=mosque); centroid read from the OSM render",
       "note": "Coordinate is the building centre; snap to the nearest path and confirm the door.",
       "provenance": "osm"
     },
@@ -430,7 +543,10 @@
     },
     {
       "id": "airport-gate",
-      "name": "Airport Gate (back gate)",
+      "name": "Airport Gate",
+      "aka": [
+        "back gate"
+      ],
       "category": "gate",
       "entrances": [
         {
@@ -440,7 +556,7 @@
         }
       ],
       "coordConfidence": "osm_node",
-      "source": "OSM gate https://www.openstreetmap.org/node/1602471642; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows Airport Gate at the northeast end of the axis",
+      "source": "Name from the official AUS campus map (aus_aerial_shot_r4.pdf, supplied by the team on 2026-12-11; not kept in the repository). OSM gate https://www.openstreetmap.org/node/1602471642; https://www.aus.edu/sites/default/files/aus_campus_map_orientation_spring_2023_0.pdf and aus_campus_map_summer21.pdf (schematic, not to scale) shows Airport Gate at the northeast end of the axis",
       "note": "Vehicle gate.",
       "provenance": "osm"
     },
@@ -529,15 +645,15 @@
       "weight": 1
     },
     {
-      "id": "gh-women__caad",
+      "id": "gh-women__aad-1",
       "from": "gh-women",
-      "to": "caad",
+      "to": "aad-1",
       "weight": 1
     },
     {
-      "id": "ij-women__as-east-1",
+      "id": "ij-women__arts-building",
       "from": "ij-women",
-      "to": "as-east-1",
+      "to": "arts-building",
       "weight": 1
     },
     {
@@ -565,15 +681,15 @@
       "weight": 1
     },
     {
-      "id": "bus-main-gate__caad",
+      "id": "bus-main-gate__aad-1",
       "from": "bus-main-gate",
-      "to": "caad",
+      "to": "aad-1",
       "weight": 1
     },
     {
-      "id": "bus-main-gate__as-east-3",
+      "id": "bus-main-gate__physics",
       "from": "bus-main-gate",
-      "to": "as-east-3",
+      "to": "physics",
       "weight": 1
     },
     {
@@ -671,6 +787,96 @@
       "from": "mn-men",
       "to": "student-center",
       "weight": 1
+    },
+    {
+      "id": "kl-men__physics",
+      "from": "kl-men",
+      "to": "physics",
+      "weight": 1
+    },
+    {
+      "id": "ab-women__physics",
+      "from": "ab-women",
+      "to": "physics",
+      "weight": 1
+    },
+    {
+      "id": "cd-women__chemistry",
+      "from": "cd-women",
+      "to": "chemistry",
+      "weight": 1
+    },
+    {
+      "id": "mn-men__chemistry",
+      "from": "mn-men",
+      "to": "chemistry",
+      "weight": 1
+    },
+    {
+      "id": "ij-women__lan",
+      "from": "ij-women",
+      "to": "lan",
+      "weight": 1
+    },
+    {
+      "id": "gh-men__aad-1",
+      "from": "gh-men",
+      "to": "aad-1",
+      "weight": 1
+    },
+    {
+      "id": "ab-women__aad-2",
+      "from": "ab-women",
+      "to": "aad-2",
+      "weight": 1
+    },
+    {
+      "id": "pq-men__aad-2",
+      "from": "pq-men",
+      "to": "aad-2",
+      "weight": 1
+    },
+    {
+      "id": "ij-women__new-academic",
+      "from": "ij-women",
+      "to": "new-academic",
+      "weight": 1
+    },
+    {
+      "id": "kl-men__food-court",
+      "from": "kl-men",
+      "to": "food-court",
+      "weight": 1
+    },
+    {
+      "id": "gh-women__food-court",
+      "from": "gh-women",
+      "to": "food-court",
+      "weight": 1
+    },
+    {
+      "id": "pq-men__coe-1",
+      "from": "pq-men",
+      "to": "coe-1",
+      "weight": 1
+    },
+    {
+      "id": "cd-women__coe-1",
+      "from": "cd-women",
+      "to": "coe-1",
+      "weight": 1
+    },
+    {
+      "id": "mn-men__coe-2",
+      "from": "mn-men",
+      "to": "coe-2",
+      "weight": 1
+    },
+    {
+      "id": "gh-women__coe-2",
+      "from": "gh-women",
+      "to": "coe-2",
+      "weight": 1
     }
   ],
   "tripSets": [
@@ -681,12 +887,25 @@
         "ab-women__esb",
         "cd-women__main-building",
         "gh-women__sba",
-        "gh-women__caad",
-        "ij-women__as-east-1",
+        "gh-women__aad-1",
+        "ij-women__arts-building",
         "gh-men__esb",
         "kl-men__main-building",
         "pq-men__lan",
-        "mn-men__sba"
+        "mn-men__sba",
+        "kl-men__physics",
+        "ab-women__physics",
+        "cd-women__chemistry",
+        "mn-men__chemistry",
+        "ij-women__lan",
+        "gh-men__aad-1",
+        "ab-women__aad-2",
+        "pq-men__aad-2",
+        "ij-women__new-academic",
+        "pq-men__coe-1",
+        "cd-women__coe-1",
+        "mn-men__coe-2",
+        "gh-women__coe-2"
       ]
     },
     {
@@ -694,8 +913,8 @@
       "name": "Gate and bus stop to buildings",
       "tripIds": [
         "bus-main-gate__main-building",
-        "bus-main-gate__caad",
-        "bus-main-gate__as-east-3",
+        "bus-main-gate__aad-1",
+        "bus-main-gate__physics",
         "bus-library__library",
         "bus-student-center__sports-complex",
         "bus-east__womens-welcome-center",
@@ -716,7 +935,9 @@
         "esb__student-center",
         "main-building__mosque",
         "lan__library",
-        "mn-men__student-center"
+        "mn-men__student-center",
+        "kl-men__food-court",
+        "gh-women__food-court"
       ]
     }
   ]

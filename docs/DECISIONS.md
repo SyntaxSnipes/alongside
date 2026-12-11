@@ -743,3 +743,20 @@ estimated).
 - **Also kept:** the repository and folder name `butterflynav` (renaming the GitHub repository is the team's call),
   and the original briefs (`docs/BUILD_PROMPT.md`, `docs/design-spec-and-prompts.md`), which now carry a note.
 
+## 2026-12-11: official building names from the AUS campus map
+
+- **Names come from the official campus map** (`aus_aerial_shot_r4.pdf`, supplied by the team, not kept in the
+  repository); **coordinates still come only from OSM.** The map was read as an oblique view from the south-east,
+  its "up" pointing east-north-east; checks: the Library is north-east of building 1, the Student Center group is
+  west-south-west of it, 7 to 11 south-south-east, 2 and 3 north of the mosque, 12 is the far north-west outline
+  OSM names "Engeineering and Science Building". OSM's unnamed restaurant and pharmacy points lie in the Student
+  Center outline, where the map has its Food Court and Pharmacy symbols.
+- **Renames keep the trips;** place ids changed where the old id described a guess (as-east-1/2/3 became
+  arts-building, chemistry and physics; caad became aad-1). Language Building (9) was already a place (lan), so it
+  was renamed, not added twice; Physics (7) and Chemistry (8) are the old "plaza east row" 3 and 2.
+- **Five places added** (Architecture, Art and Design 2; Food Court; New Academic Building; College of Engineering
+  1 / Humanities & Sciences Building; College of Engineering 2) with `osm_building_no_door` points, and 15 trips
+  from the halls, 1 or 2 for each new or renamed building.
+- **Building 1 keeps the name "Main Building"** (team decision), with the map's "Main Building Auditorium" as another
+  name, because the place is the building, not only its auditorium.
+

@@ -897,3 +897,19 @@ estimated).
   without this the per-frame move cancels drags and zoom buttons (tested).
 - **Reduced motion:** no interpolation; the dot and camera jump once a tick, as before.
 - **Not smoothed:** the fallback SVG map (no WebGL).
+
+## 2026-12-11: this device's reports on the route map (team request)
+- **What:** barrier records saved on this device that nobody has verified (route-page reports and
+  estimates from Field audit) are drawn on the route and live maps as "Your report (unverified)": a
+  dashed hexagon with a "?", a shape no barrier uses (triangle, square, diamond, circle, pentagon).
+  Records the team verified on site are left out (they are not "unverified"; they reach the map
+  through the rebuild). Records with only a location note are listed in text, not drawn.
+- **Accessible:** each marker is an image with a name ("Your report (unverified): steps with no ramp,
+  record USR-001. Not used in routes or figures until the team imports it."); the same reports are
+  listed under the steps ("Your saved reports"), and the map key explains the shape. Other markers stay
+  hidden from screen readers, because there are many and the text says the same.
+- **Display only:** routing, the pack's barriers and the owner figures never read them (tested: after
+  saving a report and removing the block, the route and the owner stat cards are unchanged).
+- **Owner dashboard:** a short "How reports reach this dashboard" note: export, import-audit, review
+  duplicates, rebuild.
+- **Also in the SVG fallback map** (no WebGL).

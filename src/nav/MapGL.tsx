@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { LayerSpecification } from 'maplibre-gl';
 import { GeoMap, usePalette, webglAvailable, type GeoMapHandle, type MapMarker, type MapPalette } from '../app/GeoMap';
-import { shapePath } from '../app/map-draw';
+import { hexagonPath, shapePath } from '../app/map-draw';
 import { barrierNumbers, type MapModel, type XY } from '../core/dashboard';
 import type { NavResult } from '../core/directions';
 import type { RouteLine } from '../core/live-nav';
@@ -13,6 +13,7 @@ import {
   lngLatOf,
   network,
   packBounds,
+  type ReportPoint,
   routeByConfidence,
   routeEnds,
   stepLines,
@@ -54,7 +55,7 @@ interface RouteDrawing {
   markers: MapMarker[];
 }
 
-function useRouteDrawing(pack: SitePack, ctx: MetricsContext, model: MapModel, nav: NavResult, selected: number | null, p: MapPalette, onImagery: boolean): RouteDrawing {
+function useRouteDrawing(pack: SitePack, ctx: MetricsContext, model: MapModel, nav: NavResult, selected: number | null, p: MapPalette, onImagery: boolean, reports: readonly ReportPoint[]): RouteDrawing {
   const net = useMemo(() => network(pack), [pack]);
   const route = useMemo(() => routeByConfidence(pack, ctx, nav), [pack, ctx, nav]);
   const sel = useMemo(() => stepLines(pack, nav, selected), [pack, nav, selected]);
@@ -84,6 +85,23 @@ function useRouteDrawing(pack: SitePack, ctx: MetricsContext, model: MapModel, n
           </>
         ),
       });
+    // This device's own unverified reports: a dashed hexagon with a "?", named for screen readers.
+    for (const r of reports)
+      if (r.lngLat)
+        out.push({
+          key: `report-${r.id}`,
+          lngLat: r.lngLat,
+          className: 'gm-report',
+          label: r.label,
+          content: (
+            <svg viewBox="-15 -15 30 30" width="30" height="30" aria-hidden="true" focusable="false">
+              <path d={hexagonPath([0, 0], 13)} />
+              <text y="4.5" textAnchor="middle">
+                ?
+              </text>
+            </svg>
+          ),
+        });
     for (const s of stepPoints(pack, nav))
       out.push({ key: s.id, lngLat: s.lngLat, className: selected === s.n - 1 ? 'gm-step selected' : 'gm-step', content: <span>{s.n}</span> });
     const ends = routeEnds(pack, nav);
@@ -101,9 +119,11 @@ function useRouteDrawing(pack: SitePack, ctx: MetricsContext, model: MapModel, n
       }
     }
     return out;
-  }, [pack, model, nav, selected, numbers, route]);
+  }, [pack, model, nav, selected, numbers, route, reports]);
   return { sources, layers, markers };
 }
+
+const NONE: readonly ReportPoint[] = [];
 
 function MapHint() {
   return (
@@ -145,11 +165,13 @@ interface RouteProps {
   selected: number | null;
   imagery: string | null;
   onImageryFail: () => void;
+  /** Reports saved on this device, drawn as "Your report (unverified)". Display only. */
+  reports?: readonly ReportPoint[];
 }
 
-function RouteMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, onFailure }: RouteProps & { onFailure: () => void }) {
+function RouteMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, reports = NONE, onFailure }: RouteProps & { onFailure: () => void }) {
   const p = usePalette();
-  const d = useRouteDrawing(pack, ctx, model, nav, selected, p, imagery !== null);
+  const d = useRouteDrawing(pack, ctx, model, nav, selected, p, imagery !== null, reports);
   const ref = useRef<GeoMapHandle>(null);
   const descId = useId();
   const bounds = useMemo(() => boundsOfFeatures([d.sources['route'] as never]) ?? packBounds(pack), [d.sources, pack]);
@@ -181,7 +203,7 @@ function RouteMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, o
         mark where each step starts; the numbered list of steps gives the same information as text.
       </p>
       <KeyPanel>
-        <RouteLegend pack={pack} nav={nav} imagery={imagery !== null} bare />
+        <RouteLegend pack={pack} nav={nav} imagery={imagery !== null} reports={reports.length > 0} bare />
       </KeyPanel>
       <MapCredit imagery={imagery !== null} />
     </figure>
@@ -227,9 +249,9 @@ function leadIn(line: RouteLine, model: MapModel, nav: NavResult): XY[] {
   return pts.length < 2 || pts.length === line.points.length ? [] : pts;
 }
 
-function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, line: rl, pos, motion, simulated, insets, tools, onFailure }: LiveProps & { onFailure: () => void }) {
+function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, line: rl, pos, motion, simulated, insets, tools, reports = NONE, onFailure }: LiveProps & { onFailure: () => void }) {
   const p = usePalette();
-  const d = useRouteDrawing(pack, ctx, model, nav, selected, p, imagery !== null);
+  const d = useRouteDrawing(pack, ctx, model, nav, selected, p, imagery !== null, reports);
   const ref = useRef<GeoMapHandle>(null);
   const descId = useId();
   const [mode, setMode] = useState<Mode>('follow');
@@ -355,6 +377,7 @@ function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, li
           pack={pack}
           nav={nav}
           imagery={imagery !== null}
+          reports={reports.length > 0}
           bare
           extra={
             <li>

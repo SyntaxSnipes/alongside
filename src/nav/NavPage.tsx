@@ -10,6 +10,7 @@ import { AUDIT_DEFAULTS } from '../core/audit-config';
 import { auditToCsv } from '../core/audit-csv';
 import { barrierTypeInfo } from '../core/barrier-types';
 import { barrierNumbers, mapModel, packIsSimulated } from '../core/dashboard';
+import { reportPoints } from '../core/map-features';
 import { STEP_FREE_SHORT, locationIsGuess, locationToConfirm, placeStepFree } from '../core/places';
 import { endNearSnap, navigate, NAV_DEFAULTS, type NavEnd, type NavOptions, type NavResult, type Step } from '../core/directions';
 import { buildMetricsContext } from '../core/metrics';
@@ -23,7 +24,7 @@ import {
   type PersonalBlocks,
 } from '../core/personal-blocks';
 import type { UnknownMode } from '../core/route';
-import type { BarrierType, Place, ProfileId } from '../core/schema';
+import type { AuditFile, BarrierType, Place, ProfileId } from '../core/schema';
 import { km, PROFILE_LABEL } from '../owner/format';
 import { loadBlocks, saveBlocks } from './blocks-store';
 import { PlaceCombobox } from './PlaceCombobox';
@@ -101,6 +102,18 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
       return next;
     });
   const personal = useMemo(() => blockedEdgeIds(blocks), [blocks]);
+  // This device's unverified reports, drawn on the map and listed below it. Display only.
+  const [saved, setSaved] = useState<AuditFile | null>(null);
+  const reports = useMemo(() => (saved ? reportPoints(saved) : []), [saved]);
+  useEffect(() => {
+    let live = true;
+    void loadAudit(pack.meta.siteId)
+      .then((r) => live && setSaved(r.file))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [pack]);
   const [report, setReport] = useState<{ blockId: string; stepNumber: number; step: NavResult['steps'][number] } | null>(null);
   const [reportNote, setReportNote] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -244,6 +257,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
       const r = addUserReport(ctx, file, { type, notes, step: report.step, stepNumber: report.stepNumber, date: localToday(), provenance: simulated ? 'simulated' : 'audit' });
       if (!r.ok) return { field: r.field, message: r.message };
       await saveAudit(r.file);
+      setSaved(r.file);
       updateBlocks((b) => setReportId(b, report.blockId, r.record.id));
       setReport(null);
       setReportNote(`Saved as report ${r.record.id} on this device. The audit team can export it from "Field audit", or you can download your reports below.`);
@@ -629,6 +643,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                               simulated={live.simulated}
                               imagery={tilesKey}
                               onImageryFail={() => setImageryFailed(true)}
+                              reports={reports}
                               insets={insets}
                               tools={
                                 <>
@@ -746,12 +761,32 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                           </div>
                         </div>
                       )}
-                      <RouteMapView pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={tilesKey} onImageryFail={() => setImageryFailed(true)} />
+                      <RouteMapView pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={tilesKey} onImageryFail={() => setImageryFailed(true)} reports={reports} />
                     </div>
                   )}
                 </div>
               );
             })()}
+        </section>
+      )}
+
+      {reports.length > 0 && (
+        <section aria-labelledby="my-reports-h" className="card">
+          <h2 id="my-reports-h">Your saved reports ({reports.length})</h2>
+          <p className="hint">
+            Saved on this device only. They appear on the map as "Your report (unverified)" and are not used in routes or in the owner dashboard's figures until the team
+            imports them and rebuilds the data.
+          </p>
+          <ul className="record-list">
+            {reports.map((q) => (
+              <li key={q.id}>
+                <p className="record-title">
+                  {q.id}: {q.typeLabel}
+                </p>
+                <p className="record-detail">{q.lngLat ? `Near ${q.where}.` : `Not on the map: ${q.where}.`}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

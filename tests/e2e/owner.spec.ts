@@ -117,3 +117,11 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
   });
 }
+
+test('says how reports reach the dashboard', async ({ page }) => {
+  await page.goto('./#/owner');
+  const note = page.getByRole('region', { name: 'How reports reach this dashboard' });
+  await expect(note.locator('li strong')).toHaveText(['Export:', 'Import:', 'Review duplicates:', 'Rebuild:']);
+  await expect(note).toContainText('npm run import-audit');
+  await expect(note).toContainText('npm run build-pack');
+});

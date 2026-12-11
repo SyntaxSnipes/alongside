@@ -835,6 +835,28 @@ main {
   position: relative;
   padding-top: 2px;
 }
+.gm-report {
+  width: 30px;
+  height: 30px;
+}
+.gm-report svg {
+  overflow: visible;
+}
+.gm-report path,
+.report-marker path,
+.report-key path {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+.gm-report text,
+.report-marker text,
+.report-key text {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
 .gm-end-dot {
   width: 14px;
   height: 14px;

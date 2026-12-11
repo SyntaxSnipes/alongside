@@ -377,6 +377,58 @@ test('"Blocked here" avoids the step for this person, re-routes and can save a u
   await expect(page.getByText('The choices changed since this route was found')).toBeVisible();
 });
 
+test('a saved report shows on the map as "Your report (unverified)" and changes no route or owner figure', async ({ page }) => {
+  const figures = async () => {
+    await page.goto('./#/owner');
+    await expect(page.locator('.stat').first()).toBeVisible();
+    return page.locator('.stat').allInnerTexts();
+  };
+  const ownerBefore = await figures();
+  await open(page);
+  await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
+  const firstStep = (await page.locator('.step-list > li').first().textContent())!;
+  await expect(page.locator('.gm-report')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Blocked here: step 2' }).click();
+  const form = page.getByRole('form', { name: 'Tell the audit team about it?' });
+  await form.getByLabel('What is in the way?').selectOption({ label: 'Narrow path or obstruction' });
+  await form.getByRole('button', { name: 'Save report' }).click();
+  await expect(page.getByText('Saved as report USR-001 on this device.')).toBeVisible();
+
+  // On the map: a marker with its own shape, named in words, and the same words in a list.
+  const marker = page.getByRole('img', { name: /^Your report \(unverified\): narrow path or obstruction, record USR-001\./ });
+  await expect(marker).toHaveCount(1);
+  await expect(marker.locator('path')).toHaveAttribute('d', /^M(?:[-\d.]+ [-\d.]+L){5}[-\d.]+ [-\d.]+Z$/); // six corners: no barrier shape has six
+  await expect(page.getByRole('region', { name: 'Your saved reports (1)' })).toContainText('USR-001: Narrow path or obstruction');
+  await page.locator('.map-key-panel > summary').click();
+  await expect(page.locator('.map-key-panel')).toContainText('Your report (unverified): saved on this device only');
+
+  // Remove the block: the route is the original one, with the report still drawn; the owner figures are unchanged.
+  await page.getByRole('button', { name: /^Remove: Step 2/ }).click();
+  await page.getByRole('button', { name: 'Find route' }).click();
+  expect(await page.locator('.step-list > li').first().textContent()).toBe(firstStep);
+  await expect(marker).toHaveCount(1);
+  expect(await figures()).toEqual(ownerBefore);
+  await page.goBack();
+  await open(page);
+  await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
+  await expect(marker).toHaveCount(1); // kept on this device across a reload of the page
+});
+
+for (const scheme of ['light', 'dark'] as const)
+  test(`no serious or critical axe violations with a saved report on the map (${scheme})`, async ({ page }) => {
+    await useScheme(page, scheme);
+    await open(page);
+    await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
+    await page.getByRole('button', { name: 'Blocked here: step 2' }).click();
+    await page.getByLabel('What is in the way?').selectOption({ label: 'Narrow path or obstruction' });
+    await page.getByRole('button', { name: 'Save report' }).click();
+    await expect(page.locator('.gm-report')).toHaveCount(1);
+    await page.locator('.map-key-panel > summary').click();
+    const r = await new AxeBuilder({ page }).analyze();
+    expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+  });
+
 test('"Not now" closes the report offer but keeps the block', async ({ page }) => {
   await open(page);
   await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');

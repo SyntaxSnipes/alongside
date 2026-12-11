@@ -1,11 +1,13 @@
 import { useMemo, useRef } from 'react';
-import { pathD, shapePath } from '../app/map-draw';
+import { hexagonPath, pathD, shapePath } from '../app/map-draw';
 import { barrierTypeInfo } from '../core/barrier-types';
 import type { Confidence } from '../core/confidence';
 import { MARKER_GROUPS, barrierNumbers, barrierXY, boundsOf, markerShape, type Bounds, type MapModel, type XY } from '../core/dashboard';
 import type { NavResult } from '../core/directions';
 import type { MetricsContext } from '../core/metrics';
 import type { Barrier, SitePack } from '../core/schema';
+import { mapProjection } from '../core/live-nav';
+import type { ReportPoint } from '../core/map-features';
 import { ESRI_IMAGERY } from '../core/tiles';
 import { ImageryCredit, ImageryLayer, useSize } from './ImageryLayer';
 import { ConfidenceSwatch } from './StepList';
@@ -20,6 +22,8 @@ interface Props {
   /** The imagery API key while satellite tiles are to be drawn (the page sets it only when online); null for none. */
   imagery: string | null;
   onImageryFail: () => void;
+  /** Reports saved on this device, drawn as "Your report (unverified)". Display only. */
+  reports?: readonly ReportPoint[];
 }
 
 const ORDER: Confidence[] = ['unknown', 'estimated', 'verified'];
@@ -81,7 +85,7 @@ export function routeView(model: MapModel, nav: NavResult, aspect?: number): Bou
  * satellite imagery a dark (light, in dark mode) halo is added outside the light casing, so the
  * line stands out from any colour of ground.
  */
-export function RouteLayers({ pack, ctx, model, nav, selected, view, r }: Omit<Props, 'imagery' | 'onImageryFail'> & { view: Bounds; r: number }) {
+export function RouteLayers({ pack, ctx, model, nav, selected, view, r, reports = [] }: Omit<Props, 'imagery' | 'onImageryFail'> & { view: Bounds; r: number }) {
   const route = nav.route!;
   const profile = nav.profile;
   const numbers = useMemo(() => barrierNumbers(pack.barriers), [pack]);
@@ -118,6 +122,18 @@ export function RouteLayers({ pack, ctx, model, nav, selected, view, r }: Omit<P
           )
         );
       })}
+      {reports.map((q) => {
+        if (!q.lngLat) return null;
+        const xy = mapProjection(pack.meta.projection).toXY(q.lngLat[1], q.lngLat[0]);
+        return (
+          <g key={q.id} className="report-marker" role="img" aria-label={q.label}>
+            <path d={hexagonPath(xy, r * 1.3)} />
+            <text x={xy[0]} y={xy[1] + r * 0.45} fontSize={r * 1.2} textAnchor="middle" aria-hidden="true">
+              ?
+            </text>
+          </g>
+        );
+      })}
       {nav.steps.map((s, i) => {
         const xy = model.nodeXY.get(s.atNodeId);
         if (!xy || s.kind === 'arrive') return null;
@@ -143,7 +159,7 @@ export function RouteLayers({ pack, ctx, model, nav, selected, view, r }: Omit<P
 
 /** Legend and credits under a route map. */
 /** The map key. `bare`: just its contents, for the key panel drawn over the interactive map. */
-export function RouteLegend({ pack, nav, imagery, extra, bare }: { pack: SitePack; nav: NavResult; imagery: boolean; extra?: React.ReactNode; bare?: boolean }) {
+export function RouteLegend({ pack, nav, imagery, extra, bare, reports }: { pack: SitePack; nav: NavResult; imagery: boolean; extra?: React.ReactNode; bare?: boolean; reports?: boolean }) {
   const numbers = useMemo(() => barrierNumbers(pack.barriers), [pack]);
   const barriers = routeBarriers(pack, nav);
   const list = (
@@ -162,6 +178,14 @@ export function RouteLegend({ pack, nav, imagery, extra, bare }: { pack: SitePac
           </svg>
           Numbered circle: where a step starts
         </li>
+        {reports && (
+          <li>
+            <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true" className="report-key">
+              <path d={hexagonPath([0, 0], 8)} />
+            </svg>
+            Your report (unverified): saved on this device only, not used in routes or figures
+          </li>
+        )}
         {MARKER_GROUPS.filter((g) => barriers.some((b) => markerShape(b.type) === g.shape)).map((g) => (
           <li key={g.shape}>
             <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true" className="marker">
@@ -202,7 +226,7 @@ export function RouteLegend({ pack, nav, imagery, extra, bare }: { pack: SitePac
   );
 }
 
-export function RouteMap({ pack, ctx, model, nav, selected, imagery, onImageryFail }: Props) {
+export function RouteMap({ pack, ctx, model, nav, selected, imagery, onImageryFail, reports }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const size = useSize(svgRef);
   const view = useMemo(() => routeView(model, nav, imagery !== null ? size.h / size.w : undefined), [model, nav, imagery, size]);
@@ -230,11 +254,11 @@ export function RouteMap({ pack, ctx, model, nav, selected, imagery, onImageryFa
             (dotted). Numbered circles mark where each step starts; the numbered list of steps gives the same information as text.
           </desc>
           {imagery !== null && <ImageryLayer pack={pack} view={view} widthPx={size.w} apiKey={imagery} onFail={onImageryFail} />}
-          <RouteLayers pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} view={view} r={r} />
+          <RouteLayers pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} view={view} r={r} reports={reports} />
         </svg>
         {imagery !== null && <ImageryCredit />}
       </div>
-      <RouteLegend pack={pack} nav={nav} imagery={imagery !== null} />
+      <RouteLegend pack={pack} nav={nav} imagery={imagery !== null} reports={(reports?.length ?? 0) > 0} />
     </figure>
   );
 }

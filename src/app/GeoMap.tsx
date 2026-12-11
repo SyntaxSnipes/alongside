@@ -84,6 +84,8 @@ export interface MapMarker {
   offset?: [number, number];
   /** Degrees clockwise from north; the marker turns with the map. */
   rotation?: number;
+  /** An accessible name: the marker is then an image the reader can find. Without it, markers are hidden (the text says the same). */
+  label?: string;
   /** Moved by drive() every frame: lngLat and rotation above only place it the first time. */
   driven?: boolean;
 }
@@ -295,11 +297,15 @@ export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref
       }
       const el = document.createElement('div');
       el.className = `geo-marker ${spec.className}`;
-      el.setAttribute('aria-hidden', 'true');
+      if (spec.label) {
+        el.setAttribute('role', 'img');
+        el.setAttribute('aria-label', spec.label);
+      } else el.setAttribute('aria-hidden', 'true');
       const m = new lib.Marker({ element: el, anchor: spec.anchor ?? 'center', offset: spec.offset ?? [0, 0], rotation: spec.rotation ?? 0, rotationAlignment: 'map' })
         .setLngLat(spec.lngLat)
         .addTo(map);
-      el.removeAttribute('role');
+      // MapLibre makes markers focusable buttons; these are pictures.
+      if (!spec.label) el.removeAttribute('role');
       el.removeAttribute('tabindex');
       have.set(spec.key, { m, el, cls: spec.className });
       changed = true;

@@ -150,6 +150,27 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
         </div>
         {pack.meta.osm && <p className="hint">Exports include OpenStreetMap-derived data: keep the line "© OpenStreetMap contributors" with them.</p>}
       </section>
+      <section aria-labelledby="reports-h" className="card">
+        <h2 id="reports-h">How reports reach this dashboard</h2>
+        <p className="hint">
+          A report saved on someone's phone shows on that phone's route map only, as "Your report (unverified)". It changes nothing here until the team does this:
+        </p>
+        <ol>
+          <li>
+            <strong>Export:</strong> download the phone's records from Field audit (CSV or JSON).
+          </li>
+          <li>
+            <strong>Import:</strong> run <code>npm run import-audit</code>, which checks each record and places it on the nearest path.
+          </li>
+          <li>
+            <strong>Review duplicates:</strong> the import lists barriers of the same type within 10 m of each other; a person decides which to keep.
+          </li>
+          <li>
+            <strong>Rebuild:</strong> run <code>npm run build-pack</code>. The figures, ranking and routes then include the reports, as estimated until someone checks them
+            on foot.
+          </li>
+        </ol>
+      </section>
       <section aria-labelledby="caveats-h" className="card">
         <h2 id="caveats-h">Before quoting these figures</h2>
         <ul>

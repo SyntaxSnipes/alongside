@@ -13,6 +13,7 @@ import {
   network,
   networkByConfidence,
   packBounds,
+  reportPoints,
   routeByConfidence,
   routeEnds,
   stepLines,
@@ -21,6 +22,7 @@ import {
 } from '../../src/core/map-features';
 import { buildMetricsContext } from '../../src/core/metrics';
 import { loadProfiles } from '../../src/core/profiles';
+import { BarrierObservation } from '../../src/core/schema';
 import { sampleAudit, sampleGraph, samplePlaces } from '../../src/core/sample-site';
 
 // The sample site's 100 m grid (src/core/sample-site.ts): Dorm A = A0, Library = C2, steps on B2-C2.
@@ -104,5 +106,47 @@ describe('GeoJSON for the WebGL map', () => {
     const all = packBounds(p);
     expect(all[0][0]).toBeLessThan(all[1][0]);
     expect(xyLine(p, [[0, 0]]).features).toEqual([]);
+  });
+});
+
+describe('reportPoints: this device\'s unverified reports', () => {
+  const obs = (id: string, verification: unknown, location: unknown, type = 'narrow_or_obstruction') =>
+    BarrierObservation.parse({
+      id,
+      type,
+      notes: 'parked van',
+      location,
+      recorded: { date: '2026-12-11', auditor: 'USR' },
+      verification,
+      provenance: 'audit',
+    });
+  const at = { from: { lat: 25.3101, lon: 55.4902 }, method: 'manual' };
+  const file = {
+    observations: [
+      obs('USR-001', { status: 'estimated', basis: 'user_report' }, at),
+      obs('MA-001', { status: 'verified', date: '2026-12-11', auditor: 'MA' }, at, 'kerb_not_dropped'),
+      obs('MA-002', { status: 'unknown' }, { note: 'by the north gate', method: 'manual' }, 'steps_no_ramp'),
+    ],
+  };
+
+  it('lists the unverified records and leaves out verified ones', () => {
+    expect(reportPoints(file).map((r) => r.id)).toEqual(['USR-001', 'MA-002']);
+  });
+  it('places a record at [lon, lat], and keeps one with only a note off the map', () => {
+    const [placed, unplaced] = reportPoints(file);
+    expect(placed!.lngLat).toEqual([55.4902, 25.3101]);
+    expect(placed!.where).toBe('25.31010, 55.49020');
+    expect(unplaced!.lngLat).toBeNull();
+    expect(unplaced!.where).toBe('by the north gate');
+  });
+  it('names each one in words, as unverified and unused until imported', () => {
+    expect(reportPoints(file)[0]!.label).toBe(
+      'Your report (unverified): narrow path or obstruction, record USR-001. Not used in routes or figures until the team imports it.',
+    );
+  });
+  it('does not change anything it is given', () => {
+    const before = JSON.stringify(file);
+    reportPoints(file);
+    expect(JSON.stringify(file)).toBe(before);
   });
 });

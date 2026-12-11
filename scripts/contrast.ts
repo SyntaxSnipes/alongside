@@ -54,6 +54,8 @@ export const PAIRS: readonly [string, string, Kind, string][] = [
   ['map-estimated', 'map-land', 'ui', 'owner map: estimated paths (dashed)'],
   ['map-unknown', 'map-land', 'ui', 'owner map: unknown paths (dotted)'],
   ['marker-stroke|yel', 'map-land', 'ui', 'owner map: barrier marker (outline or fill) against the map'],
+  ['ink', 'map-land', 'ui', 'route map: your-report marker outline against the map'],
+  ['ink', 'surface', 'text', 'route map: your-report marker "?"'],
   ['marker-stroke', 'yel', 'ui', 'owner map: barrier marker outline against its yellow fill'],
   ['map-today', 'map-land', 'route', 'owner map: trip route today'],
   ['map-plan', 'map-land', 'route', 'owner map: trip route with the plan'],

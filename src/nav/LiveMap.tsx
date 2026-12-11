@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import type { Bounds, MapModel, XY } from '../core/dashboard';
 import type { NavResult } from '../core/directions';
 import type { RouteLine } from '../core/live-nav';
+import type { ReportPoint } from '../core/map-features';
 import type { MetricsContext } from '../core/metrics';
 import type { SitePack } from '../core/schema';
 import { ImageryCredit, ImageryLayer, useSize } from './ImageryLayer';
@@ -20,6 +21,7 @@ interface Props {
   /** The imagery API key while satellite tiles are to be drawn (the page sets it only when online); null for none. */
   imagery: string | null;
   onImageryFail: () => void;
+  reports?: readonly ReportPoint[];
 }
 
 type Mode = 'follow' | 'free' | 'route';
@@ -30,7 +32,7 @@ const SIZES = [80, 140, 240, 400, 700, 1200];
  * following off; "Follow my position" turns it back on. Zoom and "Show whole route" are buttons,
  * so the map works from the keyboard too. The banner above says the same things in words.
  */
-export function LiveMap({ pack, ctx, model, nav, line, pos, selected, simulated, imagery, onImageryFail }: Props) {
+export function LiveMap({ pack, ctx, model, nav, line, pos, selected, simulated, imagery, onImageryFail, reports }: Props) {
   const [mode, setMode] = useState<Mode>('follow');
   const [sizeIx, setSizeIx] = useState(2);
   const [center, setCenter] = useState<XY>(line.points[0] ?? [0, 0]);
@@ -111,7 +113,7 @@ export function LiveMap({ pack, ctx, model, nav, line, pos, selected, simulated,
             drawn as on the route map: solid verified, dashed estimated, dotted unknown. The live banner gives the same information in words.
           </desc>
           {imagery !== null && <ImageryLayer pack={pack} view={view} widthPx={px.w} apiKey={imagery} onFail={onImageryFail} />}
-          <RouteLayers pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} view={view} r={r} />
+          <RouteLayers pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} view={view} r={r} reports={reports} />
           {line.points.length > 1 && line.points[0] !== undefined && pos && <LeadIn line={line} model={model} nav={nav} />}
           {pos && <Me pos={pos} r={r} simulated={simulated} />}
         </svg>
@@ -121,6 +123,7 @@ export function LiveMap({ pack, ctx, model, nav, line, pos, selected, simulated,
         pack={pack}
         nav={nav}
         imagery={imagery !== null}
+        reports={(reports?.length ?? 0) > 0}
         extra={
           <li>
             <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true" className="me">

@@ -1,9 +1,10 @@
+import { barrierTypeInfo } from './barrier-types';
 import type { Confidence } from './confidence';
 import { barrierXY, markerShape, type MapModel, type MarkerShape, type XY } from './dashboard';
 import type { NavResult } from './directions';
 import { mapProjection } from './live-nav';
 import type { MetricsContext } from './metrics';
-import type { Barrier, ProfileId, SitePack } from './schema';
+import type { AuditFile, Barrier, ProfileId, SitePack } from './schema';
 
 // GeoJSON for the WebGL map (MapLibre): pure, so it is unit tested like the rest of the engine.
 // Path geometry comes straight from the pack, which stores it as [lon, lat]; points the engine
@@ -154,4 +155,41 @@ export function packBounds(pack: SitePack): LngLatBounds {
     [0, 0],
     [0, 0],
   ];
+}
+
+// ------------------------------------------------------------------ this device's saved reports
+
+/** A barrier report saved on this device that is not verified, as a point on the map. */
+export interface ReportPoint {
+  id: string;
+  /** Null when the report has only a location note: listed in text, not drawn. */
+  lngLat: LngLat | null;
+  /** Barrier type label, e.g. "Steps with no ramp". */
+  typeLabel: string;
+  /** Where on the map, for the text list. */
+  where: string;
+  /** Used for the marker's accessible name. */
+  label: string;
+}
+
+/**
+ * The barrier records saved on this device that nobody has verified (reports from the route page
+ * and estimates from the audit page), for drawing as "Your report (unverified)". They are shown
+ * only: routing, the map's barriers and the owner figures come from the site pack and ignore them.
+ */
+export function reportPoints(file: Pick<AuditFile, 'observations'>): ReportPoint[] {
+  return file.observations
+    .filter((o) => o.verification.status !== 'verified')
+    .map((o) => {
+      const from = o.location.from;
+      const typeLabel = barrierTypeInfo(o.type).label;
+      const where = from ? `${from.lat.toFixed(5)}, ${from.lon.toFixed(5)}` : (o.location.note ?? 'no location');
+      return {
+        id: o.id,
+        lngLat: from ? ([from.lon, from.lat] as LngLat) : null,
+        typeLabel,
+        where,
+        label: `Your report (unverified): ${typeLabel.toLowerCase()}, record ${o.id}. Not used in routes or figures until the team imports it.`,
+      };
+    });
 }

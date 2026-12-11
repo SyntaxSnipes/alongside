@@ -26,3 +26,11 @@ export function shapePath(shape: MarkerShape, [x, y]: XY, r: number): string {
       return `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
   }
 }
+
+/** The "your report" marker's outline: a hexagon, unlike every barrier shape (triangle, square, diamond, circle, pentagon). */
+export function hexagonPath([x, y]: XY, r: number): string {
+  return `M${Array.from({ length: 6 }, (_, i) => {
+    const a = (i * Math.PI) / 3;
+    return `${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)}`;
+  }).join('L')}Z`;
+}

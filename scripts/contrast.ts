@@ -12,6 +12,9 @@ export const MIN: Record<Kind, number> = { text: 4.5, large: 3, ui: 3, route: 6.
 /**
  * [foreground, background, kind, what it is]. Names are tokens (without --) or #hex literals.
  * "a|b" as the foreground: a shape drawn in two colours (outline and fill); it is seen if either stands out.
+ * "*" as the background: any colour at all (satellite imagery). For a two-colour shape the worst
+ * case over every background is the square root of the contrast between its two colours (at the
+ * background luminance where both contrasts are equal), so that is what is checked.
  */
 export const PAIRS: readonly [string, string, Kind, string][] = [
   ['ink', 'bg', 'text', 'body text on the page'],
@@ -61,6 +64,15 @@ export const PAIRS: readonly [string, string, Kind, string][] = [
   ['nav-label', 'nav-dark', 'ui', 'turn banner: button borders'],
   ['success', 'surface', 'text', 'route summary and audit: success text in cards'],
   ['ink-muted', 'primary-tint-2', 'text', 'audit: helper text in the location card'],
+  ['map-path|map-halo', '*', 'ui', 'satellite imagery: route casing and its halo, against any colour of imagery'],
+  ['map-path|map-halo', '*', 'ui', 'satellite imagery: position dot ring and halo, against any colour of imagery'],
+  ['primary-route', 'map-path', 'ui', 'live map: position dot and heading arrow against their light ring'],
+  ['surface|ink', '*', 'ui', 'satellite imagery: numbered step circles (fill and outline), against any colour'],
+  ['yel|marker-stroke', '*', 'ui', 'satellite imagery: barrier markers (fill and outline), against any colour'],
+  ['primary|map-path', '*', 'ui', 'satellite imagery: start and end dots (fill and outline), against any colour'],
+  ['ink', 'surface', 'text', 'satellite imagery: the imagery credit on the map'],
+  ['#111111', 'yel', 'text', 'live banner: SIMULATED walk label'],
+  ['on-nav', 'nav-dark', 'large', 'live banner: distance to the next turn'],
 ];
 
 /** Custom properties of the first block matching `selector`, e.g. ":root {" or ":root[data-theme='dark'] {". */
@@ -125,6 +137,11 @@ export function checkContrast(css: string): Row[] {
   const t = themes(css);
   return (['light', 'dark'] as const).flatMap((theme) =>
     PAIRS.map(([fg, bg, kind, what]) => {
+      if (bg === '*') {
+        const [a, b] = fg.split('|').map((f) => resolve(t[theme], f)) as [string, string];
+        const r = Math.sqrt(ratio(a, b));
+        return { theme, fg, bg, kind, what, fgHex: `${a}|${b}`, bgHex: 'any colour', ratio: r, pass: r >= MIN[kind] };
+      }
       const bgHex = resolve(t[theme], bg);
       const best = fg
         .split('|')

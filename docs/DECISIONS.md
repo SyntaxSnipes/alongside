@@ -670,3 +670,46 @@ estimated).
 - **The unlabelled fifth complex stays unnamed and excluded**; E & F Men Dorm, AB Dorms and Block L2 are skipped
   for now (team decisions). Door and identity checks are to be done by desk audit (Street View), since the team
   cannot visit campus.
+
+## 2026-12-11: live navigation (team request)
+
+- **Where you are on the route is pure, tested code** (`src/core/live-nav.ts`). The route becomes one line with the
+  distance where each step starts. A fix is placed on that line, looking back at most 30 m, so a fix near an
+  earlier part of the route (a route that doubles back) cannot pull you back. Steps only move forward: GPS jitter
+  cannot send you back a step.
+- **Off the route = more than 20 m away on 2 fixes in a row,** and fixes less accurate than 30 m are ignored for
+  steps and rerouting. Why: one bad reading should not reroute. Rejected: rerouting on the first fix (too jumpy
+  with phone GPS between buildings).
+- **The reroute uses the same profile, route options and personal blocks,** from the junction nearest the person.
+  It is at most every 10 s. The walk from the person to that junction is added to the start of the route as a
+  "lead-in", or the new route would also count as off-route at once and reroute again in a loop.
+- **The banner gives the next instruction and the distance to it in large type** ("In 60 m: Turn right..."), with
+  the current step under it. A polite live region announces only changes (new step, 20 m before the next one,
+  off route, new route, arrival), not the distance every second, which would swamp a screen reader. "Read aloud"
+  speaks the same announcements; it is on by default for the blind or low-vision profile.
+- **Not offered for a blocked route.** Live navigation is only offered when the route is usable for the profile;
+  step by step stays available to read a blocked route.
+- **Simulate walk** moves a simulated position along the route at the placeholder walking speed (1 m/s), with
+  faster speeds for demos (5× and 20×), labelled SIMULATED in the banner and the map legend. "Simulate a wrong
+  turn" moves it onto the nearest path that is clearly off the route, so rerouting can be shown off campus.
+- **The map is north up and follows the position;** dragging turns following off, "Follow my position" turns it
+  back on. Rejected: heading-up rotation (labels and the step list's compass words would turn with it).
+
+## 2026-12-11: satellite imagery behind the route (team request)
+
+- **Esri World Imagery, online only, off by default.** Tiles are requested straight from Esri; the service worker
+  has no runtime caching, so nothing is stored for offline use (the service says it is not for offline export).
+  With no connection the page says so and shows the plain map; if a tile fails, the layer is hidden and the page
+  says why. No error either way (tested).
+- **This departs from CLAUDE.md** ("no map tile servers"). It was asked for by the team; the app still works fully
+  offline without it. Logged in OPEN_QUESTIONS.md for the team to settle, with the unread licence.
+- **Lines stay readable on any imagery:** over imagery a dark halo (light in dark mode) is drawn outside the light
+  route casing. For any background colour, one of the two contrasts with it by at least the square root of their
+  contrast with each other (4.35:1 light, 4.19:1 dark), so the route stands out whatever the ground looks like. The
+  contrast script now checks this "any colour" case for the route, the position dot, step circles, barrier
+  markers and the start and end dots.
+- **The privacy line changes** when imagery is on: "map tiles for the area shown are downloaded from Esri, which can
+  see which area was requested".
+- **Placement:** tiles are Web Mercator; they are placed by their corner coordinates in the pack's local projection.
+  Over one tile (about 140 m at zoom 18) the difference is far below a pixel.
+

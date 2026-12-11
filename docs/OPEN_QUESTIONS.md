@@ -126,3 +126,31 @@ The team cannot visit campus, so every check below is a desk audit, logged as es
   and the keyboard together may cover the field being typed in, even with the scroll padding.
 - **The single route colour relies on line patterns** to show verified / estimated / unknown. Nobody with low
   vision has said whether the dotted and dashed patterns are easy to tell apart at phone size.
+
+## Live navigation and satellite imagery (2026-12-11)
+
+- **Esri licence not read.** The World Imagery item page says the layer is under the Esri Master License Agreement.
+  I have not read that agreement, so whether a non-ArcGIS web app may show these tiles without an Esri account or
+  API key, and for a competition demo, is unverified. Read it (or use a basemap whose terms the team has read)
+  before the imagery is shown to judges. The toggle is off by default.
+- **CLAUDE.md says "no map tile servers".** The satellite layer is one, added at the team's request, online only and
+  off by default; everything else still works with no connection. The rule in CLAUDE.md needs the team's update, or
+  the layer should be removed.
+- **Privacy with imagery on:** tile requests tell Esri which area is being viewed, which while following is roughly
+  where the person is. The page says so when the layer is on. Whether that is acceptable for disabled users' trips
+  is the team's call.
+- **GPS accuracy on campus is not measured.** Every live-navigation threshold (20 m off route, 2 fixes, 30 m
+  accuracy, 8 m step reach, 10 m arrival, 10 s between reroutes, 20 m announcement) is a placeholder. On a real
+  phone between buildings, 20 m may reroute too often or too late; nobody has walked it.
+- **Live navigation is untested on real phones**, with real GPS, with a screen lock, or with VoiceOver or TalkBack.
+  It ran in desktop Chromium only, with a stand-in for the GPS and for the imagery. The screen may sleep while
+  walking (no wake lock is requested).
+- **The map is north up,** not turned to the direction of travel as many navigation apps do. Nobody has said which
+  is easier for low-vision users.
+- **Rerouting starts from the nearest junction,** reached along the path the person is on. On a long path segment
+  that junction can be behind them; the lead-in to it is drawn as unknown (dotted) and counted in step 1.
+- **Contrast over imagery is checked against any colour,** using the two-colour outline rule in `npm run contrast`.
+  The barrier markers (3.30:1) and the start and end dots in dark mode (3.08:1) pass with little margin.
+- **Map panning is by drag only.** Keyboard users have Follow, Show whole route and Zoom, and the banner says
+  everything in words, but cannot move the map by keyboard.
+

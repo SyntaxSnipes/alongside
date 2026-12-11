@@ -11,6 +11,12 @@ docs/OPEN_QUESTIONS.md.
 | Paths, crossings, steps and their tags | OpenStreetMap via the Overpass API, © OpenStreetMap contributors, ODbL-1.0. Extract timestamp in `data/sites/<site>/graph.json` | 2026-12-10 |
 | Tag meanings (kerb, tactile_paving, crossing, crossing:signals, traffic_signals:sound, incline, smoothness, wheelchair, highway=steps, width, surface, sidewalk) | OpenStreetMap wiki pages for each key | 2026-12-10 |
 
+## Satellite imagery (optional, online only)
+
+| Data | Source | Read |
+|---|---|---|
+| Esri World Imagery tiles, `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}` | Credit shown on the map: "Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community" (the service's own copyright text). The service's item page says it is licensed under the Esri Master License Agreement and "is not intended to be used to export tiles for offline". The agreement itself has **not** been read (docs/OPEN_QUESTIONS.md) | 2026-12-11 |
+
 ## Thresholds (`data/profiles.json`)
 
 | Threshold | Value | Source |
@@ -25,6 +31,13 @@ docs/OPEN_QUESTIONS.md.
 | Maximum snap distance | 25 m | placeholder: unsourced (`src/core/audit-config.ts`) |
 | Duplicate radius | 10 m | placeholder: unsourced (`src/core/audit-config.ts`) |
 | Walking speed for ButterflyNAV time estimates | 1.0 m/s | placeholder: unsourced (`src/core/directions.ts`); chosen slow on purpose, not measured for wheelchair users or blind or low-vision people |
+| Live navigation: off the route | more than 20 m from the route line on 2 fixes in a row | placeholder: unsourced (`src/core/live-nav.ts`; the team asked for about 20 m) |
+| Live navigation: fixes ignored as too inaccurate | accuracy worse than 30 m | placeholder: unsourced (`src/core/live-nav.ts`) |
+| Live navigation: a step counts as reached | 8 m before its start | placeholder: unsourced (`src/core/live-nav.ts`) |
+| Live navigation: arrived | within 10 m of the end | placeholder: unsourced (`src/core/live-nav.ts`) |
+| Live navigation: furthest a fix can pull progress back | 30 m | placeholder: unsourced (`src/core/live-nav.ts`) |
+| Live navigation: shortest time between automatic reroutes | 10 s | placeholder: unsourced (`src/core/live-nav.ts`) |
+| Live navigation: next instruction announced ahead | 20 m | placeholder: unsourced (`src/core/live-nav.ts`) |
 
 ## Unit costs (`data/unit-costs.json`, AED)
 

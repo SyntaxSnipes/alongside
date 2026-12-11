@@ -443,3 +443,143 @@ button.wide {
   font-weight: 700;
   font-family: var(--font);
 }
+
+/* ---------------------------------------------------------------- live navigation */
+
+.start-buttons {
+  display: grid;
+  gap: 8px;
+}
+.live-setup h3 {
+  margin-top: 0;
+}
+.live-warning {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.live-warning svg {
+  flex: none;
+  margin-top: 2px;
+}
+.live-distance {
+  margin: 0;
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 700;
+}
+.live-status {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 2px solid var(--accent-lime);
+  border-radius: 10px;
+  font-weight: 700;
+}
+.live-speed {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.live-speed select {
+  min-height: 44px;
+}
+/* SIMULATED label on the live banner: dark text on yellow, the words carry the meaning. */
+.sim-badge {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 10px;
+  border: 2px solid #111;
+  border-radius: 8px;
+  background: var(--yel);
+  color: #111;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+}
+.map-card .card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.map-card .card-head h3 {
+  margin: 0;
+}
+.map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.map-tools button[aria-pressed='true'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.map-tools button[aria-disabled='true'] {
+  opacity: 0.6;
+}
+.live-map {
+  touch-action: none;
+  cursor: grab;
+}
+.imagery-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 16px;
+}
+.svg-wrap {
+  position: relative;
+}
+
+/* Over satellite imagery: a halo outside the light casing, so the route stands out from any ground. */
+.nav-route-halo {
+  display: none;
+  fill: none;
+  stroke: var(--map-halo);
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.on-imagery .nav-route-halo {
+  display: inline;
+}
+.on-imagery .nav-net {
+  stroke-width: 2;
+}
+
+/* The position dot: primary fill, light ring, dark halo (the ring and halo swap in dark mode). */
+.me-dot {
+  fill: var(--primary-route);
+}
+.me-halo {
+  fill: var(--map-path);
+  stroke: var(--map-halo);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.me-heading {
+  fill: var(--primary-route);
+  stroke: var(--map-path);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.me-acc {
+  fill: var(--primary-route);
+  fill-opacity: 0.12;
+  stroke: var(--primary-route);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}

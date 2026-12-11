@@ -31,6 +31,8 @@
   --placeholder: #6a677c;
   --map-land: #ebedf0;
   --map-path: #ffffff;
+  /* Outside the path casing over satellite imagery: with --map-path it stands out from any colour of ground. */
+  --map-halo: #111111;
   --map-park: #dcebcd;
   --map-water: #d4e5f5;
   /* Bar ramp, darkest = largest. Graphics only: every bar has its number beside it. */
@@ -91,6 +93,7 @@
     --placeholder: #a49dc2;
     --map-land: #2a2350;
     --map-path: #1a1436;
+    --map-halo: #ffffff;
     --map-park: #22351f;
     --map-water: #1c2c48;
     --chart-1: #c4b5fd;
@@ -138,6 +141,7 @@
   --placeholder: #a49dc2;
   --map-land: #2a2350;
   --map-path: #1a1436;
+  --map-halo: #ffffff;
   --map-park: #22351f;
   --map-water: #1c2c48;
   --chart-1: #c4b5fd;

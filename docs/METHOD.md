@@ -148,6 +148,18 @@ confidence labels, for one person's chosen group and options.
 - **It is a decision aid.** Unknown parts may hold barriers nobody has recorded, and conditions change. The page says
   this above every route.
 
+### Live navigation
+
+- **Where you are.** Each GPS fix (or simulated position) is placed on the route line. You are on a step once you are
+  within 8 m of where it starts; steps never move backwards. Fixes less accurate than 30 m are shown but ignored.
+- **Off the route** means more than 20 m from the route on two fixes in a row. A new route is then found from the
+  junction nearest you, with the same group, options and personal blocks, at most every 10 s.
+- **All of these distances are placeholders** (data/sources.md), not measured with phone GPS on campus. Phone GPS is
+  often 5 to 20 m out, and worse between buildings, so live navigation can lag, skip ahead or reroute when you are
+  on the right path. It is a decision aid like the rest of ButterflyNAV, not a guide for travelling alone.
+- **Simulated walks** move a SIMULATED position along the route at the placeholder speed. They show how the page
+  behaves; they are not evidence that it works on campus.
+
 ### "Blocked here" and user reports
 
 - **A personal block changes only that person's routes.** Pressing "Blocked here" on a step makes every path segment

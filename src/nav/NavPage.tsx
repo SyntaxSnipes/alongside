@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { download } from '../app/download';
-import { Alert, ArrowUp, Check, Crossing, Device, Flag, Info, Play, Route, Steps, TurnBack, TurnLeft, TurnRight } from '../app/icons';
+import { Alert, Check, Crossing, Device, Info, Play, Route } from '../app/icons';
 import { useSite } from '../app/site-context';
 import { SitePicker } from '../app/SitePicker';
 import { localToday, type LoadedPack } from '../app/sites';
@@ -27,9 +27,14 @@ import { km, PROFILE_LABEL } from '../owner/format';
 import { loadBlocks, saveBlocks } from './blocks-store';
 import { PlacePicker } from './PlacePicker';
 import { ReportForm } from './ReportForm';
+import { useOnline } from './ImageryLayer';
+import { LiveBanner, LiveSetup } from './LiveBanner';
+import { LiveMap } from './LiveMap';
 import { RouteMap } from './RouteMap';
 import { canSpeak, speak, stopSpeaking } from './speech';
+import { StepIcon } from './StepIcon';
 import { StepList } from './StepList';
+import { useLiveNav } from './useLiveNav';
 
 const HERE = '__here';
 /** Start label for a route found after "Blocked here". */
@@ -64,27 +69,6 @@ interface Shown {
 }
 
 const keyOf = (ids: ReadonlySet<string>) => [...ids].sort().join(' ');
-
-/** The arrow for a step in the turn banner; the instruction text always says the same in words. */
-function StepIcon({ step }: { step: Step }) {
-  if (step.kind === 'arrive') return <Flag size={28} />;
-  if (step.kind === 'steps') return <Steps size={28} />;
-  if (step.kind === 'cross') return <Crossing size={28} />;
-  switch (step.turn) {
-    case 'slight_left':
-    case 'left':
-    case 'sharp_left':
-      return <TurnLeft size={28} />;
-    case 'slight_right':
-    case 'right':
-    case 'sharp_right':
-      return <TurnRight size={28} />;
-    case 'back':
-      return <TurnBack size={28} />;
-    default:
-      return <ArrowUp size={28} />;
-  }
-}
 
 /** Barriers the route passes that still affect this person (their effect is not "none"), once each. */
 function barriersOnRoute(nav: NavResult) {
@@ -123,6 +107,11 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   const [speaking, setSpeaking] = useState(false);
   /** Step-by-step mode: the turn banner shows step `selected`, moved on by hand (no GPS tracking). */
   const [guiding, setGuiding] = useState(false);
+  const [liveOpen, setLiveOpen] = useState(false);
+  const [imagery, setImagery] = useState(false);
+  const [imageryFailed, setImageryFailed] = useState(false);
+  const online = useOnline();
+  const startNavRef = useRef<HTMLButtonElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const turnRef = useRef<HTMLParagraphElement>(null);
   const startRef = useRef<HTMLButtonElement>(null);
@@ -131,6 +120,25 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   useEffect(() => () => stopSpeaking(), []);
 
   const opts: NavOptions = { profile, unknownMode, detourRatio };
+  const live = useLiveNav({
+    loaded,
+    ctx,
+    model,
+    nav: shown?.nav ?? null,
+    toEnd: shown ? (shown.req.to === HERE ? null : { kind: 'place', placeId: shown.req.to }) : null,
+    opts: shown?.req.opts ?? opts,
+    personal,
+    onReroute: (n) => setShown((s) => (s ? { ...s, nav: n, reroute: undefined } : s)),
+  });
+  const liveOn = live.status !== 'off';
+  // The step list and the map follow the live position.
+  useEffect(() => {
+    if (liveOn) setSelected(live.state.step);
+  }, [liveOn, live.state.step]);
+  const closeLive = () => {
+    live.stop();
+    setLiveOpen(false);
+  };
   const stale =
     shown !== null &&
     (shown.req.from !== from || shown.req.to !== to || JSON.stringify(shown.req.opts) !== JSON.stringify(opts) || shown.req.blocksKey !== keyOf(personal));
@@ -167,6 +175,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
       return;
     }
     setFormError(null);
+    closeLive();
     setShown({ req: { from, to, opts, blocksKey: keyOf(personal) }, nav: navigate(ctx, end(from), end(to), { ...opts, personalBlocked: personal }) });
     setSelected(null);
     setGuiding(false);
@@ -180,6 +189,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     if (!shown) return;
     stopSpeaking();
     setSpeaking(false);
+    closeLive();
     const step = shown.nav.steps[i]!;
     const block = blockFromStep(step, i + 1, new Date().toISOString());
     const nextIds = blockedEdgeIds(addBlock(blocks, block));
@@ -217,6 +227,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
 
   const nav = shown?.nav;
   const startGuide = () => {
+    closeLive();
     setGuiding(true);
     setSelected(0);
     requestAnimationFrame(() => turnRef.current?.focus());
@@ -225,6 +236,17 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     setGuiding(false);
     requestAnimationFrame(() => startRef.current?.focus());
   };
+  const openLive = () => {
+    stopSpeaking();
+    setSpeaking(false);
+    setGuiding(false);
+    setLiveOpen(true);
+  };
+  const endLive = () => {
+    closeLive();
+    requestAnimationFrame(() => startNavRef.current?.focus());
+  };
+  const showTiles = imagery && online && !imageryFailed;
   const fixable = (id: string) => pack.barriers.find((b) => b.id === id)?.fix != null;
 
   return (
@@ -468,15 +490,37 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                       </ul>
                       <p className="offline-line">
                         <Device size={16} />
-                        Worked out on this device. Nothing about your trip is sent anywhere.
+                        {showTiles
+                          ? 'Worked out on this device. Satellite imagery is on: map tiles for the area shown are downloaded from Esri, which can see which area was requested.'
+                          : 'Worked out on this device. Nothing about your trip is sent anywhere.'}
                       </p>
-                      {!guiding && (
-                        <button type="button" className="primary wide" ref={startRef} onClick={startGuide}>
-                          <Play size={18} />
-                          Start step by step
-                        </button>
+                      {!guiding && !liveOpen && (
+                        <div className="start-buttons">
+                          {!nav.blocked && (
+                            <button type="button" className="primary wide" ref={startNavRef} onClick={openLive}>
+                              <Play size={18} />
+                              Start navigation
+                            </button>
+                          )}
+                          <button type="button" className={nav.blocked ? 'primary wide' : 'wide'} ref={startRef} onClick={startGuide}>
+                            Start step by step
+                          </button>
+                        </div>
                       )}
                     </div>
+
+                    {liveOpen && !liveOn && (
+                      <LiveSetup
+                        blv={nav.profile === 'blv'}
+                        problem={live.message}
+                        onStart={(o) => live.start(o)}
+                        onCancel={() => {
+                          setLiveOpen(false);
+                          requestAnimationFrame(() => startNavRef.current?.focus());
+                        }}
+                      />
+                    )}
+                    {liveOn && <LiveBanner live={live} nav={nav} onEnd={endLive} />}
 
                     {guiding && current && (
                       <section className="turn-banner" aria-label="Current step">
@@ -548,7 +592,35 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                   </div>
 
                   <div className="card map-card">
-                    <h3>Map</h3>
+                    <div className="card-head">
+                      <h3>Map</h3>
+                      <div className="choice">
+                        <input
+                          type="checkbox"
+                          id="map-imagery"
+                          checked={imagery}
+                          onChange={(e) => {
+                            setImagery(e.target.checked);
+                            setImageryFailed(false);
+                          }}
+                          aria-describedby="map-imagery-hint"
+                        />
+                        <label htmlFor="map-imagery">Satellite imagery</label>
+                      </div>
+                    </div>
+                    <p className="hint" id="map-imagery-hint">
+                      Online only: Esri World Imagery behind the route. Never stored for offline use.
+                    </p>
+                    {imagery && !online && (
+                      <p className="notice" role="status">
+                        Satellite imagery needs an internet connection. Showing the map without it.
+                      </p>
+                    )}
+                    {imagery && online && imageryFailed && (
+                      <p className="notice" role="status">
+                        Satellite imagery could not be loaded. Showing the map without it.
+                      </p>
+                    )}
                     <div className="map-wrap">
                       {allVerified && (
                         <p className="map-pill">
@@ -556,7 +628,22 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                           {nav.profile === 'wheelchair' ? 'Step-free route, checked on foot' : 'Every part checked on foot'}
                         </p>
                       )}
-                      <RouteMap pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} />
+                      {liveOn && live.line ? (
+                        <LiveMap
+                          pack={pack}
+                          ctx={ctx}
+                          model={model}
+                          nav={nav}
+                          line={live.line}
+                          pos={live.pos}
+                          selected={selected}
+                          simulated={live.simulated}
+                          imagery={showTiles}
+                          onImageryFail={() => setImageryFailed(true)}
+                        />
+                      ) : (
+                        <RouteMap pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={showTiles} onImageryFail={() => setImageryFailed(true)} />
+                      )}
                     </div>
                   </div>
                 </div>

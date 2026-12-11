@@ -28,6 +28,26 @@ export const STEP_FREE_WORDS: Record<StepFreeEntrance, string> = {
   not_step_free: 'entrance has a step (checked by the team)',
 };
 
+/**
+ * One status for a whole place, from all its entrances: checked step-free if any entrance is,
+ * else reported if any is, else "has a step" only when every entrance has one, else not known.
+ */
+export function placeStepFree(p: Pick<Place, 'entrances'>): StepFreeEntrance {
+  const s = p.entrances.map(stepFreeOf);
+  if (s.includes('verified')) return 'verified';
+  if (s.includes('reported')) return 'reported';
+  if (s.length > 0 && s.every((x) => x === 'not_step_free')) return 'not_step_free';
+  return 'unknown';
+}
+
+/** Short wording for pills and search results. */
+export const STEP_FREE_SHORT: Record<StepFreeEntrance, string> = {
+  verified: 'Step-free entrance, checked',
+  reported: 'Step-free entrance reported, not checked',
+  not_step_free: 'Entrance has a step',
+  unknown: 'Step-free entrance not known',
+};
+
 /** Locations assigned or estimated at a desk: show "Location to confirm" until the team checks them. */
 const TO_CONFIRM: ReadonlySet<CoordConfidence> = new Set(['osm_node_assigned', 'osm_building_no_door', 'approx_20m', 'approx_30m', 'approx_40m', 'unverified_100m']);
 

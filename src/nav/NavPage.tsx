@@ -9,7 +9,7 @@ import { AUDIT_DEFAULTS } from '../core/audit-config';
 import { auditToCsv } from '../core/audit-csv';
 import { barrierTypeInfo } from '../core/barrier-types';
 import { barrierNumbers, mapModel, packIsSimulated } from '../core/dashboard';
-import { locationIsGuess, locationToConfirm } from '../core/places';
+import { STEP_FREE_SHORT, locationIsGuess, locationToConfirm, placeStepFree } from '../core/places';
 import { endNearSnap, navigate, NAV_DEFAULTS, type NavEnd, type NavOptions, type NavResult, type Step } from '../core/directions';
 import { buildMetricsContext } from '../core/metrics';
 import {
@@ -22,7 +22,7 @@ import {
   type PersonalBlocks,
 } from '../core/personal-blocks';
 import type { UnknownMode } from '../core/route';
-import type { BarrierType, ProfileId } from '../core/schema';
+import type { BarrierType, Place, ProfileId } from '../core/schema';
 import { km, PROFILE_LABEL } from '../owner/format';
 import { loadBlocks, saveBlocks } from './blocks-store';
 import { PlaceCombobox } from './PlaceCombobox';
@@ -433,11 +433,51 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
               const onRoute = barriersOnRoute(nav);
               const allVerified = summary.shares.verified >= 1 && onRoute.length === 0 && !nav.blocked;
               const current = selected === null ? null : nav.steps[selected];
+              const toPlace = shown ? pack.places.find((p) => p.id === shown.req.to) : undefined;
+              const imageryToggle = (
+                <>
+                      {ESRI_KEY !== null && (
+                        <div className="choice">
+                          <input
+                            type="checkbox"
+                            id="map-imagery"
+                            checked={imagery}
+                            onChange={(e) => {
+                              setImagery(e.target.checked);
+                              setImageryFailed(false);
+                            }}
+                            aria-describedby="map-imagery-hint"
+                          />
+                          <label htmlFor="map-imagery">Satellite imagery</label>
+                        </div>
+                      )}
+                    </>
+              );
+              const imageryNotes = (
+                <>
+                    {ESRI_KEY !== null && (
+                      <p className="hint" id="map-imagery-hint">
+                        Online only: Esri World Imagery behind the route. Never stored for offline use.
+                      </p>
+                    )}
+                    {imagery && !online && (
+                      <p className="notice" role="status">
+                        Satellite imagery needs an internet connection. Showing the map without it.
+                      </p>
+                    )}
+                    {imagery && online && imageryFailed && (
+                      <p className="notice" role="status">
+                        Satellite imagery could not be loaded. Showing the map without it.
+                      </p>
+                    )}
+                </>
+              );
               const last = nav.steps.length - 1;
               return (
-                <div className="nav-layout">
+                <div className={liveOn ? 'nav-layout live' : 'nav-layout'}>
                   <div className="nav-main">
-                    <div className="card route-card">
+                    {!liveOn && (
+                    <div className="route-card">
                       {/* The same figures are in the first line of the list below, with the speed they assume. */}
                       <p className="eta" aria-hidden="true">
                         <span className="eta-time">{summary.minutes} min</span>
@@ -475,28 +515,26 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                             {summary.crossings} {summary.crossings === 1 ? 'road crossing' : 'road crossings'}.
                           </span>
                         </li>
-                        {onRoute.length > 0 && (
-                          <li className="sum-row alert">
-                            <span className="icon-tile danger">
-                              <Alert size={18} />
-                            </span>
-                            <span>
-                              Passes {onRoute.length} recorded {onRoute.length === 1 ? 'barrier' : 'barriers'}: {onRoute.map((b) => `${b.label} (#${b.number})`).join(', ')}. The
-                              steps say where.
-                            </span>
-                          </li>
-                        )}
-                        {blocks.blocks.length > 0 && (
-                          <li className="sum-row alert">
-                            <span className="icon-tile danger">
-                              <Alert size={18} />
-                            </span>
-                            <span>
-                              Avoids {blocks.blocks.length} {blocks.blocks.length === 1 ? 'path' : 'paths'} you marked blocked (listed below).
-                            </span>
-                          </li>
-                        )}
                       </ul>
+                      {/* The design's pink alert banner: words first, the icon and colour are extra cues. */}
+                      {onRoute.length > 0 && (
+                        <p className="alert-banner">
+                          <Alert size={18} />
+                          <span>
+                            Passes {onRoute.length} recorded {onRoute.length === 1 ? 'barrier' : 'barriers'}: {onRoute.map((b) => `${b.label} (#${b.number})`).join(', ')}. The steps
+                            say where.
+                          </span>
+                        </p>
+                      )}
+                      {blocks.blocks.length > 0 && (
+                        <p className="alert-banner">
+                          <Alert size={18} />
+                          <span>
+                            Avoids {blocks.blocks.length} {blocks.blocks.length === 1 ? 'path' : 'paths'} you marked blocked (listed below).
+                          </span>
+                        </p>
+                      )}
+                      {toPlace && <DestinationPills place={toPlace} />}
                       <p className="offline-line">
                         <Device size={16} />
                         {showTiles
@@ -517,6 +555,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                         </div>
                       )}
                     </div>
+                    )}
 
                     {liveOpen && !liveOn && (
                       <LiveSetup
@@ -529,7 +568,38 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                         }}
                       />
                     )}
-                    {liveOn && <LiveBanner live={live} nav={nav} onEnd={endLive} />}
+                    {liveOn && (
+                      <LiveBanner
+                        live={live}
+                        nav={nav}
+                        onEnd={endLive}
+                        onReport={() => blockedHere(live.state.step)}
+                        toPlace={toPlace}
+                        offline={tilesKey === null}
+                        map={
+                          <>
+                          {ESRI_KEY !== null && <div className="map-tools-row">{imageryToggle}</div>}
+                          {imageryNotes}
+                          <div className="map-wrap">
+                            {live.line && (
+                              <LiveMap
+                                pack={pack}
+                                ctx={ctx}
+                                model={model}
+                                nav={nav}
+                                line={live.line}
+                                pos={live.pos}
+                                selected={selected}
+                                simulated={live.simulated}
+                                imagery={tilesKey}
+                                onImageryFail={() => setImageryFailed(true)}
+                              />
+                            )}
+                          </div>
+                          </>
+                        }
+                      />
+                    )}
 
                     {guiding && current && (
                       <section className="turn-banner" aria-label="Current step">
@@ -600,40 +670,13 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                     </div>
                   </div>
 
+                  {!liveOn && (
                   <div className="card map-card">
                     <div className="card-head">
-                      <h3>Map</h3>
-                      {ESRI_KEY !== null && (
-                        <div className="choice">
-                          <input
-                            type="checkbox"
-                            id="map-imagery"
-                            checked={imagery}
-                            onChange={(e) => {
-                              setImagery(e.target.checked);
-                              setImageryFailed(false);
-                            }}
-                            aria-describedby="map-imagery-hint"
-                          />
-                          <label htmlFor="map-imagery">Satellite imagery</label>
-                        </div>
-                      )}
+                      <h3 className="visually-hidden">Map</h3>
+                      {imageryToggle}
                     </div>
-                    {ESRI_KEY !== null && (
-                      <p className="hint" id="map-imagery-hint">
-                        Online only: Esri World Imagery behind the route. Never stored for offline use.
-                      </p>
-                    )}
-                    {imagery && !online && (
-                      <p className="notice" role="status">
-                        Satellite imagery needs an internet connection. Showing the map without it.
-                      </p>
-                    )}
-                    {imagery && online && imageryFailed && (
-                      <p className="notice" role="status">
-                        Satellite imagery could not be loaded. Showing the map without it.
-                      </p>
-                    )}
+                    {imageryNotes}
                     <div className="map-wrap">
                       {allVerified && (
                         <p className="map-pill">
@@ -641,24 +684,10 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                           {nav.profile === 'wheelchair' ? 'Step-free route, checked on foot' : 'Every part checked on foot'}
                         </p>
                       )}
-                      {liveOn && live.line ? (
-                        <LiveMap
-                          pack={pack}
-                          ctx={ctx}
-                          model={model}
-                          nav={nav}
-                          line={live.line}
-                          pos={live.pos}
-                          selected={selected}
-                          simulated={live.simulated}
-                          imagery={tilesKey}
-                          onImageryFail={() => setImageryFailed(true)}
-                        />
-                      ) : (
-                        <RouteMap pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={tilesKey} onImageryFail={() => setImageryFailed(true)} />
-                      )}
+                      <RouteMap pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={tilesKey} onImageryFail={() => setImageryFailed(true)} />
                     </div>
                   </div>
+                  )}
                 </div>
               );
             })()}
@@ -698,6 +727,24 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
         </section>
       )}
     </>
+  );
+}
+
+/** The destination's entrance and location status as pills (design B3): the words carry the meaning. */
+function DestinationPills({ place }: { place: Place }) {
+  const status = placeStepFree(place);
+  const step = { text: STEP_FREE_SHORT[status], cls: status === 'verified' ? 'pill pill-lime' : status === 'not_step_free' ? 'pill pill-danger' : 'pill' };
+  return (
+    <ul className="pill-row" aria-label={`About ${place.name}`}>
+      <li className={step.cls}>
+        {step.cls.includes('lime') ? <Check size={16} /> : <Info size={16} />} {step.text}
+      </li>
+      {locationToConfirm(place) && (
+        <li className="pill">
+          <Info size={16} /> Location to confirm
+        </li>
+      )}
+    </ul>
   );
 }
 

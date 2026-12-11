@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { Alert, Play } from '../app/icons';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Alert, Check, Close, Device, Pin, Play, Report, Speaker } from '../app/icons';
+import type { Place, StepFreeEntrance } from '../core/schema';
 import type { NavResult } from '../core/directions';
 import { NAV_DEFAULTS } from '../core/directions';
 import { canSpeak } from './speech';
@@ -77,85 +78,215 @@ export function LiveSetup({
   );
 }
 
-/** While live: the next instruction in large type, with the distance to it, and the controls. */
-export function LiveBanner({ live, nav, onEnd }: { live: LiveNav; nav: NavResult; onEnd: () => void }) {
+const ENTRANCE_TEXT: Record<StepFreeEntrance, string> = {
+  verified: 'The team checked that this entrance is step-free.',
+  reported: 'The university reports a step-free entrance here; the team has not checked it yet.',
+  not_step_free: 'This entrance has a step: the team recorded it.',
+  unknown: 'Nobody has checked yet whether this entrance is step-free.',
+};
+
+/**
+ * While live, in the design's B5 order: the next turn in a large banner, the map, status pills, the
+ * step after, time left, then the buttons. On arrival it becomes the B6 arrival view. The map is
+ * passed in, so it sits between the banner and the details as in the design.
+ */
+export function LiveBanner({
+  live,
+  nav,
+  onEnd,
+  onReport,
+  toPlace,
+  offline,
+  map,
+}: {
+  live: LiveNav;
+  nav: NavResult;
+  onEnd: () => void;
+  /** "Report a barrier here": the "Blocked here" flow for the current step. */
+  onReport: () => void;
+  toPlace: Place | undefined;
+  /** True when nothing is being downloaded (no satellite tiles). */
+  offline: boolean;
+  map: ReactNode;
+}) {
   const { state, status } = live;
   const head = useRef<HTMLParagraphElement>(null);
+  const arrived = status === 'arrived';
+  const arrivedRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => head.current?.focus(), []);
+  useEffect(() => {
+    if (arrived) arrivedRef.current?.focus();
+  }, [arrived]);
   const current = nav.steps[state.step] ?? nav.steps[0]!;
   const next = nav.steps[state.step + 1];
-  const arrived = status === 'arrived';
+  const after = nav.steps[state.step + 2];
   const remaining = live.line ? Math.max(0, live.line.lengthM - state.alongM) : 0;
+  const speed = NAV_DEFAULTS.walkingSpeedMps.value;
+  const minutesLeft = Math.max(1, Math.ceil(remaining / speed / 60));
+  const eta = new Date(Date.now() + (remaining / speed) * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const door = toPlace?.entrances.length === 1 ? toPlace.entrances[0] : undefined;
+  const doorName = door?.name ?? (toPlace && toPlace.entrances.length > 1 ? `${toPlace.entrances.length} entrances` : 'Main entrance');
 
   return (
-    <section className="turn-banner live-banner" aria-label="Live navigation">
-      {live.simulated && <p className="sim-badge">SIMULATED walk: the position is not a real GPS fix</p>}
-      <div className="turn-live">
-        <span className="icon-tile lime">
-          <StepIcon step={arrived ? nav.steps.at(-1)! : (next ?? current)} />
-        </span>
-        <div>
-          <p className="turn-eyebrow">
-            Step {state.step + 1} of {nav.steps.length}
-            {status === 'waiting' ? ' · waiting for GPS' : arrived ? ' · arrived' : ` · ${dist(remaining)} to go`}
+    <section className="live-panel" aria-label="Live navigation">
+      {arrived ? (
+        <div className="arrival-card">
+          <span className="icon-tile lime">
+            <Check size={26} />
+          </span>
+          <h3 className="arrival-title" tabIndex={-1} ref={arrivedRef}>
+            You’ve arrived
+          </h3>
+          <p className="arrival-sub">
+            {nav.to} · {doorName}
           </p>
-          <p className="live-distance" tabIndex={-1} ref={head}>
-            {arrived ? 'Arrived' : state.toNextM !== null ? `In ${dist(state.toNextM)}` : 'Now'}
+          <p className="visually-hidden">You have arrived at {nav.to}.</p>
+        </div>
+      ) : (
+        <div className="turn-banner live-banner">
+          {live.simulated && <p className="sim-badge">SIMULATED walk: the position is not a real GPS fix</p>}
+          <div className="turn-live">
+            <span className="icon-tile lime">
+              <StepIcon step={next ?? current} />
+            </span>
+            <div>
+              <p className="live-distance" tabIndex={-1} ref={head}>
+                {state.toNextM !== null ? `In ${dist(state.toNextM)}` : 'Now'}
+              </p>
+              <p className="turn-text">{next ? next.text : current.text}</p>
+              <p className="turn-eyebrow">
+                Step {state.step + 1} of {nav.steps.length}
+                {status === 'waiting' ? ' · waiting for GPS' : ` · ${dist(remaining)} to go`}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="live-map-card">{map}</div>
+
+      {!arrived && (
+        <ul className="pill-row" aria-label="Status">
+          {live.simulated && <li className="pill pill-sim">SIMULATED</li>}
+          {offline && (
+            <li className="pill pill-lime">
+              <Check size={16} /> Works offline
+            </li>
+          )}
+          <li className="pill">
+            <Device size={16} />{' '}
+            {live.wake === 'on'
+              ? 'The screen stays on while navigating.'
+              : live.wake === 'refused'
+                ? 'The browser would not keep the screen on, so it may lock while you walk.'
+                : live.wake === 'unsupported'
+                  ? 'This browser cannot keep the screen on, so it may lock while you walk.'
+                  : 'The screen may lock while you walk.'}
+          </li>
+          {canSpeak() && (
+            <li>
+              <button type="button" className="pill pill-button" aria-pressed={live.voice} onClick={() => live.setVoice(!live.voice)}>
+                <Speaker size={16} /> Read aloud
+              </button>
+            </li>
+          )}
+        </ul>
+      )}
+
+      {arrived ? (
+        <>
+          <div className="info-row">
+            <span className="icon-tile">
+              <Pin size={20} />
+            </span>
+            <span>
+              <strong>{doorName === 'Main entrance' || door?.name ? doorName : 'Entrances'}</strong>
+              <span className="row-sub">
+                {door?.stepFreeEntrance
+                  ? ENTRANCE_TEXT[door.stepFreeEntrance]
+                  : 'Check the entrance before relying on it: step-free access is recorded per entrance on the owner dashboard.'}
+              </span>
+            </span>
+          </div>
+          <h3 className="ask-title">Was the entrance accessible?</h3>
+          <p className="hint">Tell the audit team if something has changed or needs attention. Reports stay on this device until they are exported.</p>
+          <div className="action-bar">
+            <button type="button" className="primary" onClick={onEnd}>
+              <Check size={18} />
+              Done
+            </button>
+            <a className="button-link" href="#/audit">
+              <Report size={18} />
+              Report an issue
+            </a>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="info-row">
+            <span className="icon-tile">
+              <StepIcon step={after ?? current} />
+            </span>
+            <span>
+              <strong>{after ? `Then: ${after.text}` : `Next stop: ${nav.to}`}</strong>
+              <span className="row-sub turn-conf">
+                Now: {current.text} {current.kind !== 'arrive' && current.confidenceText}
+              </span>
+            </span>
+          </div>
+          <div className="eta-card">
+            <p>
+              <strong className="eta-left">{minutesLeft} min left</strong>
+              <span className="row-sub">
+                {nav.to} · {dist(remaining)}
+              </span>
+            </p>
+            <p className="eta-clock">
+              <span className="visually-hidden">Arrive at about </span>
+              <span aria-hidden="true">ETA </span>
+              {eta}
+            </p>
+          </div>
+          <p className="hint">
+            Time at {speed} m/s, a placeholder walking speed. Moves on by itself as {live.simulated ? 'the simulated position' : 'you'} reach
+            {live.simulated ? 'es' : ''} each step. The map is north up.
           </p>
-          <p className="turn-text">{arrived ? `You have arrived at ${nav.to}.` : next ? next.text : current.text}</p>
-          {!arrived && (
-            <p className="turn-conf">
-              Now: {current.text} {current.kind !== 'arrive' && current.confidenceText}
+          {state.offRoute && <p className="live-status">Off the route: more than 20 m from it on two readings in a row.</p>}
+          {live.message && <p className="live-status">{live.message}</p>}
+          {live.reroutes > 0 && !live.message && (
+            <p className="hint">
+              New route from your position ({live.reroutes === 1 ? 'once' : `${live.reroutes} times`}), with the same options and your blocked paths.
             </p>
           )}
-        </div>
-      </div>
-      {state.offRoute && <p className="live-status">Off the route: more than 20 m from it on two readings in a row.</p>}
-      {live.message && <p className="live-status">{live.message}</p>}
-      {live.reroutes > 0 && !live.message && (
-        <p className="turn-note">
-          New route from your position ({live.reroutes === 1 ? 'once' : `${live.reroutes} times`}), with the same options and your blocked paths.
-        </p>
-      )}
-      {!arrived && (
-        <p className="turn-note">
-          {live.wake === 'on'
-            ? 'The screen stays on while navigating.'
-            : live.wake === 'refused'
-              ? 'The browser would not keep the screen on, so it may lock while you walk.'
-              : live.wake === 'unsupported'
-                ? 'This browser cannot keep the screen on, so it may lock while you walk.'
-                : 'The screen may lock while you walk.'}
-        </p>
-      )}
-      <p className="turn-note">Moves on by itself as {live.simulated ? 'the simulated position' : 'you'} reach{live.simulated ? 'es' : ''} each step. The map is north up.</p>
-      <div className="turn-actions">
-        {canSpeak() && (
-          <button type="button" aria-pressed={live.voice} onClick={() => live.setVoice(!live.voice)}>
-            Read aloud
-          </button>
-        )}
-        {live.simulated && !arrived && (
-          <>
-            <label className="live-speed">
-              Speed
-              <select value={live.speed} onChange={(e) => live.setSpeed(Number(e.target.value))}>
-                {SIM_SPEEDS.map((s) => (
-                  <option key={s} value={s}>
-                    {s === 1 ? 'Walking speed' : `${s}× walking speed`}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button type="button" onClick={live.wrongTurn}>
-              Simulate a wrong turn
+          {live.simulated && (
+            <div className="sim-controls">
+              <label className="live-speed">
+                Speed
+                <select value={live.speed} onChange={(e) => live.setSpeed(Number(e.target.value))}>
+                  {SIM_SPEEDS.map((s) => (
+                    <option key={s} value={s}>
+                      {s === 1 ? 'Walking speed' : `${s}× walking speed`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="button" onClick={live.wrongTurn}>
+                Simulate a wrong turn
+              </button>
+            </div>
+          )}
+          <div className="action-bar">
+            <button type="button" className="primary" onClick={onReport}>
+              <Report size={18} />
+              Report a barrier here
             </button>
-          </>
-        )}
-        <button type="button" className="lime" onClick={onEnd}>
-          End navigation
-        </button>
-      </div>
+            <button type="button" onClick={onEnd}>
+              <Close size={18} />
+              End navigation
+            </button>
+          </div>
+        </>
+      )}
       {/* Read by screen readers when it changes: new step, the warning before a turn, off route, new route, arrival. */}
       <p className="visually-hidden" aria-live="polite" aria-atomic="true">
         {live.announcement}

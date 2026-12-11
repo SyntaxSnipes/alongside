@@ -805,3 +805,18 @@ estimated).
   fix). **Status pills** are the barrier's verification (Verified, Estimated, Unknown). The design's
   New / In review / Fixed statuses are not used: we have no report workflow. **Location** is the nearest place
   entrance, by straight-line distance.
+- **Route page (designs 02, B2, B5, B6):** big destination heading, the map card, large time and distance,
+  a white route summary, pink alert banners for barriers on the route, and a full-width Start navigation
+  button. The map key folds into a "Map key" disclosure; the OSM credit stays visible. B3 (place details) is
+  not a separate screen: its facts are pills under the route (entrance status, "Location to confirm").
+  - **Search (B2):** search icon, a clear button, and result rows with a category tile and a sub-line
+    ("Dorm · Step-free entrance not known"). The sub-line is the option's description, so the name a screen
+    reader hears stays "Dorm A (dorm)". The clear button is out of the Tab order; keyboard users clear with
+    Escape, as the hint now says. No distances in results: we only know the person's position if they ask.
+  - **Live (B5):** a deep purple turn banner (its own `--banner` token, because white text on the dark
+    theme's lavender primary fails), the map, then the time left and arrival time (1 m/s placeholder speed).
+    "Report a barrier here" reuses the Blocked-here flow for the current step.
+  - **Arrival (B6):** "You've arrived" with the entrance's status and "Was the entrance accessible?";
+    "Report an issue" opens Field audit. We do not ask for a star rating: nothing would use it.
+  - The destination pills now read the entrance status the same way as the figures (`placeStepFree`), which
+    also fixes the sample site, whose packs carry only the yes/no/unknown flag.

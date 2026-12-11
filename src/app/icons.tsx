@@ -228,3 +228,32 @@ export const Back = ({ size = 18 }: P) => (
     <path d="M15 6l-6 6 6 6" />
   </Svg>
 );
+export const Building = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M4 20h16M6 20V9l6-4 6 4v11" />
+    <path d="M10 20v-5h4v5" />
+  </Svg>
+);
+export const Book = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M12 7c-2-1.5-5-2-8-1.5v12c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-12c-3-.5-6 0-8 1.5z" />
+    <path d="M12 7v12" />
+  </Svg>
+);
+export const Bus = ({ size }: P) => (
+  <Svg size={size}>
+    <rect x="5" y="4" width="14" height="13" rx="2" />
+    <path d="M5 11h14M8 17v2M16 17v2" />
+  </Svg>
+);
+export const Gate = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M4 20V6M20 20V6M4 9h16" />
+    <path d="M9 9v11M15 9v11" />
+  </Svg>
+);
+export const Parking = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M9 19V5h4.5a3.5 3.5 0 0 1 0 7H9" />
+  </Svg>
+);

@@ -125,7 +125,12 @@ test.describe('place comboboxes', () => {
   const box = (page: Page, name: 'Start' | 'Destination') => page.getByRole('combobox', { name, exact: true });
   const list = (page: Page, name: 'Start' | 'Destination') => page.getByRole('listbox', { name, exact: true });
   const activeName = (page: Page, name: 'Start' | 'Destination') =>
-    box(page, name).evaluate((el) => document.getElementById(el.getAttribute('aria-activedescendant') ?? '')?.textContent?.trim() ?? '');
+    // The highlighted option's text as a screen reader names it: aria-hidden parts (icon, sub-line) left out.
+    box(page, name).evaluate((el) => {
+      const opt = document.getElementById(el.getAttribute('aria-activedescendant') ?? '')?.cloneNode(true) as HTMLElement | undefined;
+      opt?.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      return opt?.textContent?.trim() ?? '';
+    });
 
   test('follows the combobox pattern: typing filters, arrows move, Enter picks, Escape closes then clears', async ({ page }) => {
     await open(page);
@@ -137,7 +142,10 @@ test.describe('place comboboxes', () => {
     await start.focus();
     await page.keyboard.type('dorm');
     await expect(start).toHaveAttribute('aria-expanded', 'true');
-    await expect(list(page, 'Start').getByRole('option')).toHaveText(['Use my location', 'Dorm A (dorm)', 'Dorm B (dorm)']);
+    await expect(list(page, 'Start').getByRole('option')).toHaveText([/^Use my location/, /^Dorm A \(dorm\)/, /^Dorm B \(dorm\)/]);
+    // The sub-line under each result (design B2) is its description, not part of its name.
+    await expect(list(page, 'Start').getByRole('option', { name: 'Dorm A (dorm)', exact: true })).toHaveAccessibleDescription(/^Dorm · Step-free entrance/);
+    await expect(list(page, 'Start').getByRole('option', { name: 'Use my location', exact: true })).toHaveAccessibleDescription("Start from where this phone's GPS puts you");
     await expect(list(page, 'Start').getByRole('group', { name: 'Dorms' })).toBeVisible();
     // The count is announced politely once typing pauses.
     await expect(page.getByRole('status').filter({ hasText: 'places match' })).toHaveText('2 places match.');
@@ -167,6 +175,20 @@ test.describe('place comboboxes', () => {
     await expect(start).toHaveValue('');
     await page.getByRole('button', { name: 'Find route' }).click();
     await expect(page.getByRole('alert')).toHaveText('Choose where you start.');
+  });
+
+  test('the clear button (design B2) empties the box, keeps focus there and reopens the list', async ({ page }) => {
+    await open(page);
+    await choosePlace(page, 'Destination', 'Library (library)');
+    const clear = page.getByRole('button', { name: 'Clear destination' });
+    await expect(clear).toBeVisible();
+    await expect(clear).toHaveAttribute('tabindex', '-1'); // keyboard users clear with Escape, as the hint says
+    await clear.click();
+    const to = box(page, 'Destination');
+    await expect(to).toHaveValue('');
+    await expect(to).toBeFocused();
+    await expect(to).toHaveAttribute('aria-expanded', 'true');
+    await expect(clear).toBeHidden();
   });
 
   test('Tab leaves without picking; an exact name typed in full is taken', async ({ page }) => {
@@ -203,7 +225,9 @@ test.describe('place comboboxes', () => {
     await open(page);
     const to = box(page, 'Destination');
     await to.fill('esb');
-    await expect(list(page, 'Destination').getByRole('option')).toHaveText(['Engineering Sciences Building (teaching) Also called ESB']);
+    await expect(list(page, 'Destination').getByRole('option')).toHaveCount(1);
+    await expect(list(page, 'Destination').getByRole('option')).toHaveAccessibleName('Engineering Sciences Building (teaching) Also called ESB');
+    await expect(list(page, 'Destination').getByRole('option')).toHaveAccessibleDescription('Teaching · Step-free entrance not known');
     await to.fill('bus');
     // "bus" also begins "Business Administration Building": every word typed must begin a word.
     await expect(list(page, 'Destination').getByRole('group')).toHaveText([/^Teaching buildings/, /^Bus stops/]);
@@ -268,7 +292,7 @@ test('"Blocked here" avoids the step for this person, re-routes and can save a u
   await expect(page.getByRole('heading', { name: 'Route from the junction before the blockage to Library, for blind or low-vision people' })).toBeFocused();
   await expect(page.getByText('Step 2 ("Turn left along the footpath for 100 m.") is now marked blocked for you on this device.')).toBeVisible();
   await expect(page.locator('.step-list > li').first()).toContainText('Start at the junction before the blockage.');
-  await expect(page.locator('.route-summary')).toContainText('Avoids 1 path you marked blocked');
+  await expect(page.locator('.route-card')).toContainText('Avoids 1 path you marked blocked');
 
   // The report is optional and checked like an audit record.
   const form = page.getByRole('form', { name: 'Tell the audit team about it?' });
@@ -291,7 +315,7 @@ test('"Blocked here" avoids the step for this person, re-routes and can save a u
   // The block is kept on this device and used for later routes until removed.
   await page.reload();
   await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
-  await expect(page.locator('.route-summary')).toContainText('Avoids 1 path you marked blocked');
+  await expect(page.locator('.route-card')).toContainText('Avoids 1 path you marked blocked');
   // Without the block it heads east along the A row (first test); now it goes north instead.
   await expect(page.locator('.step-list > li').first()).toContainText('Start at Dorm A. Head north');
   await page.getByRole('button', { name: 'Remove: Step 2: Turn left along the footpath for 100 m.' }).click();

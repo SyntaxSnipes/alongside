@@ -61,10 +61,13 @@ test('a simulated walk moves the steps on by itself, labelled SIMULATED, and arr
 
   await b.getByLabel('Speed').selectOption({ label: '20× walking speed' });
   await page.clock.runFor(15_000);
-  await expect(b.locator('.live-distance')).toHaveText('Arrived');
+  // Arrival, as in the design's B6: focus moves to "You've arrived", with the entrance and what to do next.
+  await expect(b.getByRole('heading', { name: 'You’ve arrived' })).toBeFocused();
   await expect(b).toContainText('You have arrived at Library.');
+  await expect(b.getByRole('heading', { name: 'Was the entrance accessible?' })).toBeVisible();
+  await expect(b.getByRole('link', { name: 'Report an issue' })).toHaveAttribute('href', '#/audit');
 
-  await b.getByRole('button', { name: 'End navigation' }).click();
+  await b.getByRole('button', { name: 'Done' }).click();
   await expect(banner(page)).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Start navigation' })).toBeFocused();
   await expect(page.getByRole('img', { name: 'Map of the route from Dorm A to Library' })).toBeVisible();
@@ -252,7 +255,7 @@ test('releases the screen on arrival', async ({ page }) => {
   await page.getByRole('button', { name: 'Begin simulated walk' }).click();
   await banner(page).getByLabel('Speed').selectOption({ label: '20× walking speed' });
   await page.clock.runFor(25_000);
-  await expect(banner(page).locator('.live-distance')).toHaveText('Arrived');
+  await expect(banner(page).getByRole('heading', { name: 'You’ve arrived' })).toBeVisible();
   await expect.poll(() => wakeLog(page)).toEqual(['request screen', 'release']);
 });
 

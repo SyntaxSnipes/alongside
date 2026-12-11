@@ -1,7 +1,26 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Check, Chevron, Pin } from '../app/icons';
+import type { ReactNode } from 'react';
+import { Book, Building, Bus, Check, Chevron, Close, Gate, Home, Parking, Pin, Search } from '../app/icons';
 import { CATEGORY_LABEL, exactPlace, matchCount, searchPlaces } from '../core/place-search';
-import type { Place } from '../core/schema';
+import { STEP_FREE_SHORT, placeStepFree } from '../core/places';
+import type { Place, PlaceCategory } from '../core/schema';
+
+/** The picture in each result's tile (design B2): decorative, the words carry the meaning. */
+const CATEGORY_ICON: Record<PlaceCategory, ReactNode> = {
+  dorm: <Home size={20} />,
+  classroom: <Building size={20} />,
+  library: <Book size={20} />,
+  services: <Building size={20} />,
+  clinic: <Building size={20} />,
+  sports: <Building size={20} />,
+  prayer: <Building size={20} />,
+  gate: <Gate size={20} />,
+  bus_stop: <Bus size={20} />,
+  parking: <Parking size={20} />,
+  other: <Pin size={20} />,
+};
+
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 /**
  * A place picker following the WAI-ARIA APG combobox pattern, "list autocomplete without automatic
@@ -175,21 +194,36 @@ export function PlaceCombobox({ label, places, value, onChange, location }: Prop
         id={optionId(idx)}
         role="option"
         aria-selected={isActive}
+        aria-describedby={`${optionId(idx)}-sub`}
         className={`combo-option${isActive ? ' active' : ''}${o.kind === 'location' ? ' location' : ''}`}
         onMouseDown={(e) => e.preventDefault()} // keep focus in the input
         onClick={() => pick(o)}
         onMouseMove={() => active !== idx && setActive(idx)}
       >
-        <span className="combo-icon" aria-hidden="true">
-          {o.kind === 'location' ? <Pin size={18} /> : isChosen ? <Check size={18} /> : null}
+        <span className="combo-tile" aria-hidden="true">
+          {o.kind === 'location' ? <Pin size={20} /> : CATEGORY_ICON[o.place.category]}
         </span>
         {o.kind === 'location' ? (
-          <span className="combo-name">Use my location</span>
+          <span className="combo-text">
+            <span className="combo-name">Use my location</span>
+            {/* Shown, and read as the option's description, not its name. */}
+            <span className="combo-sub" id={`${optionId(idx)}-sub`} aria-hidden="true">
+              Start from where this phone's GPS puts you
+            </span>
+          </span>
         ) : (
           <span className="combo-text">
             <span className="combo-name">{o.place.name}</span>
             <span className="visually-hidden"> ({CATEGORY_LABEL[o.place.category]})</span>
             {o.aka && <span className="combo-aka"> Also called {o.aka}</span>}
+            <span className="combo-sub" id={`${optionId(idx)}-sub`} aria-hidden="true">
+              {cap(CATEGORY_LABEL[o.place.category])} · {STEP_FREE_SHORT[placeStepFree(o.place)]}
+            </span>
+          </span>
+        )}
+        {isChosen && (
+          <span className="combo-check" aria-hidden="true">
+            <Check size={18} />
           </span>
         )}
       </div>
@@ -202,9 +236,12 @@ export function PlaceCombobox({ label, places, value, onChange, location }: Prop
         {label}
       </label>
       <p className="hint" id={ids.hint}>
-        Type a name or a kind of place (dorm, gate, bus), then choose with the arrow keys and Enter.
+        Type a name or a kind of place (dorm, gate, bus), then choose with the arrow keys and Enter. Escape clears.
       </p>
       <div className="combo-box">
+        <span className="combo-search" aria-hidden="true">
+          <Search size={20} />
+        </span>
         <input
           ref={inputRef}
           id={ids.input}
@@ -224,6 +261,26 @@ export function PlaceCombobox({ label, places, value, onChange, location }: Prop
           onClick={() => setOpen(true)}
           onBlur={onBlur}
         />
+        {display ? (
+          // Keyboard users clear with Escape (said in the hint); touch screen readers still reach it.
+          <button
+            type="button"
+            className="combo-toggle combo-clear"
+            tabIndex={-1}
+            aria-label={`Clear ${label.toLowerCase()}`}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => {
+              inputRef.current?.focus();
+              setEditing(true);
+              setText('');
+              setOpen(true);
+              setActive(-1);
+              if (value) onChange('');
+            }}
+          >
+            <Close size={18} />
+          </button>
+        ) : (
         <button
           type="button"
           className="combo-toggle"
@@ -240,6 +297,7 @@ export function PlaceCombobox({ label, places, value, onChange, location }: Prop
         >
           <Chevron size={16} />
         </button>
+        )}
         <div role="listbox" id={ids.list} aria-labelledby={ids.label} className="combo-list" hidden={!expanded}>
           {location && renderOption({ kind: 'location' })}
           {groups.map((g) => (

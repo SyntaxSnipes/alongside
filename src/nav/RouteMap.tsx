@@ -147,6 +147,8 @@ export function RouteLegend({ pack, nav, imagery, extra }: { pack: SitePack; nav
   const barriers = routeBarriers(pack, nav);
   return (
     <figcaption>
+      <details className="map-key">
+        <summary>Map key: line patterns and markers</summary>
       <ul className="legend">
         {extra}
         {(['verified', 'estimated', 'unknown'] as const).map((c) => (
@@ -175,6 +177,7 @@ export function RouteLegend({ pack, nav, imagery, extra }: { pack: SitePack; nav
           Barriers on this route: {barriers.map((b) => `#${numbers.get(b.id)} ${barrierTypeInfo(b.type).label.toLowerCase()}`).join(', ')}.
         </p>
       )}
+      </details>
       {pack.meta.osm && <p className="attribution">Path data © OpenStreetMap contributors (ODbL), extract of {pack.meta.osm.extractTimestamp.slice(0, 10)}.</p>}
       {imagery && <p className="attribution">Satellite imagery: {ESRI_IMAGERY.attribution}. Loaded online, not kept for offline use.</p>}
     </figcaption>

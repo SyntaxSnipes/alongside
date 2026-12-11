@@ -593,12 +593,27 @@ button.wide {
   max-width: 32rem;
 }
 .combo-box input[role='combobox'] {
-  padding-right: 48px;
+  padding-left: 44px;
+  padding-right: 52px;
+  min-height: 52px;
+  border-radius: 14px;
+  border: 1.5px solid var(--primary);
+  font-weight: 700;
+}
+.combo-search {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  pointer-events: none;
 }
 .combo-toggle {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 4px;
+  right: 4px;
   width: 44px;
   min-height: 44px;
   height: 44px;
@@ -610,8 +625,20 @@ button.wide {
   place-items: center;
 }
 /* The chevron icon points right: turned to point down when closed, up when open. */
-.combo-toggle svg {
+.combo-toggle:not(.combo-clear) svg {
   transform: rotate(90deg);
+}
+/* The clear button: a tinted round tile, as in design B2. */
+.combo-clear::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px;
+  background: var(--primary-tint);
+}
+.combo-clear svg {
+  position: relative;
+  color: var(--primary);
 }
 .combo-toggle[aria-expanded='true'] svg {
   transform: rotate(-90deg);
@@ -645,9 +672,9 @@ button.wide {
 .combo-option {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 6px 12px 6px 8px;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px 8px 8px;
   cursor: pointer;
   color: var(--ink);
   border-left: 4px solid transparent;
@@ -657,19 +684,34 @@ button.wide {
   border-left-color: var(--primary);
 }
 .combo-option.location {
-  font-weight: 700;
   border-bottom: 1px solid var(--border);
 }
-.combo-icon {
+.combo-tile {
   flex: none;
-  width: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
+  background: var(--primary-tint);
   color: var(--primary);
 }
 .combo-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.combo-name {
+  font-weight: 700;
+}
+.combo-sub {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.combo-check {
+  flex: none;
+  color: var(--primary);
 }
 .combo-aka {
   font-size: 0.875rem;
@@ -687,4 +729,267 @@ button.wide {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
+}
+
+/* ================================================================ design 02 / B3 / B5 / B6 */
+
+/* Route preview (02): time and distance on the page, a white summary card, pink alert banners. */
+.route-card {
+  display: grid;
+  gap: 12px;
+}
+.route-card .eta {
+  justify-content: space-between;
+  margin: 0;
+}
+.route-card .eta-time {
+  font-size: 40px;
+  line-height: 46px;
+}
+.route-summary {
+  background: var(--surface);
+}
+.alert-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+}
+.alert-banner .icon {
+  margin-top: 1px;
+}
+.route-card .offline-line {
+  margin: 0;
+}
+.pill-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--primary-tint);
+  color: var(--primary);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
+.pill-lime {
+  background: var(--accent-lime);
+  color: var(--on-lime);
+}
+.pill-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.pill-sim {
+  background: var(--yel);
+  color: #111111;
+  border: 2px solid #111111;
+}
+button.pill-button {
+  min-height: 44px;
+  border: 1px solid var(--control-border);
+  font-family: inherit;
+}
+button.pill-button[aria-pressed='true'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* The map is the card (02): no visible title, rounded, a compact height on phones; the key folds away. */
+.route-map-figure .svg-wrap,
+.live-map-card .svg-wrap {
+  background: var(--map-land);
+  border-radius: 16px;
+  overflow: hidden;
+}
+@media (max-width: 899px) {
+  .map-card {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .route-map {
+    height: 320px;
+  }
+}
+.map-key {
+  margin-top: 8px;
+}
+.map-key > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* Live navigation (B5): banner, map, pills, next step, time left, buttons at the bottom. */
+.live-panel {
+  display: grid;
+  gap: 12px;
+}
+.nav-layout.live {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'main';
+  max-width: 720px;
+}
+.live-banner {
+  background: var(--banner);
+}
+.live-banner .live-distance {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+}
+.live-banner .turn-text {
+  font-size: 26px;
+  line-height: 32px;
+}
+.live-banner .turn-eyebrow {
+  margin: 6px 0 0;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+.live-map-card .map-tools {
+  margin-top: 0;
+}
+.info-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.info-row > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.info-row .turn-conf {
+  color: var(--ink-muted);
+  margin: 2px 0 0;
+}
+.eta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--primary-tint);
+}
+.eta-card p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.eta-left {
+  font-size: 26px;
+  line-height: 32px;
+  color: var(--ink);
+}
+.eta-clock {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--primary);
+}
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.action-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.action-bar > * {
+  min-height: 52px;
+}
+a.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 899px) {
+  /* The design's bottom buttons, where the tab bar was. */
+  .live-panel .action-bar {
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  body.live-nav .app {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Arrival (B6). */
+.arrival-card {
+  padding: 18px 20px 20px;
+  border-radius: 16px;
+  background: var(--primary-tint);
+}
+.arrival-card .icon-tile.lime {
+  width: 60px;
+  height: 60px;
+}
+.arrival-title {
+  margin: 14px 0 4px;
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.arrival-sub {
+  margin: 0;
+  font-weight: 700;
+  color: var(--primary);
+}
+.ask-title {
+  margin: 8px 0 0;
+  font-size: 20px;
+  line-height: 26px;
+}
+.live-panel > .hint {
+  margin: 0;
 }

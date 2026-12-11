@@ -73,6 +73,12 @@ export const PAIRS: readonly [string, string, Kind, string][] = [
   ['ink', 'surface', 'text', 'satellite imagery: the imagery credit on the map'],
   ['#111111', 'yel', 'text', 'live banner: SIMULATED walk label'],
   ['on-nav', 'nav-dark', 'large', 'live banner: distance to the next turn'],
+  ['on-nav', 'banner', 'text', 'live turn banner (design B5): instruction'],
+  ['accent-lime', 'banner', 'text', 'live turn banner: distance and step line in lime'],
+  ['on-lime', 'accent-lime', 'ui', 'live turn banner and arrival: icon on the lime tile'],
+  ['danger', 'danger-bg', 'ui', 'route page: alert banner icon'],
+  ['primary', 'primary-tint', 'ui', 'tab bar: current tab underline and icon'],
+  ['ink-muted', 'surface', 'ui', 'tab bar: other tabs\' icons'],
 ];
 
 /** Custom properties of the first block matching `selector`, e.g. ":root {" or ":root[data-theme='dark'] {". */

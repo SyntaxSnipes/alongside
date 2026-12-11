@@ -17,6 +17,7 @@
   --primary-tint-2: #f0edf4;
   --nav-dark: #231849;
   --nav-dark-2: #34265b;
+  --banner: #38277b; /* live turn banner (design B5) */
   --nav-label: #dcd4f6;
   --on-nav: #ffffff;
   --accent-lime: #daf88c;
@@ -79,6 +80,7 @@
   --primary-tint-2: #2a2350;
   --nav-dark: #120d26;
   --nav-dark-2: #231849;
+  --banner: #2e2560;
   --nav-label: #dcd4f6;
   --on-nav: #ffffff;
   --accent-lime: #daf88c;

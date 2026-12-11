@@ -118,28 +118,36 @@ export function AuditPage() {
 
       {mode === 'none' && (
         <>
-          <div className="choice-tiles">
-            <button type="button" className="choice-tile" onClick={() => start('barrier')}>
-              <span className="icon-tile danger">
-                <Alert size={22} />
-              </span>
-              <span className="tile-title">Record a barrier</span>
-              <span className="tile-desc">Something in the way: a kerb, steps, a steep slope, a narrow gap.</span>
-            </button>
-            <button type="button" className="choice-tile" onClick={() => start('check')}>
-              <span className="icon-tile success">
-                <Check size={22} />
-              </span>
-              <span className="tile-title">Record a checked stretch (no barrier)</span>
-              <span className="tile-desc">A stretch of path you checked and found clear.</span>
-            </button>
-          </div>
+          <section aria-labelledby="find-title" className="find-section">
+            <h2 id="find-title">What did you find?</h2>
+            <div className="choice-tiles">
+              <button type="button" className="choice-tile clear" onClick={() => start('check')}>
+                <span className="icon-tile success">
+                  <Check size={22} />
+                </span>
+                <span className="tile-title">Record a checked stretch</span>
+                <span className="tile-desc">Checked and found clear: no barrier.</span>
+              </button>
+              <button type="button" className="choice-tile barrier" onClick={() => start('barrier')}>
+                <span className="icon-tile danger">
+                  <Alert size={22} />
+                </span>
+                <span className="tile-title">Record a barrier</span>
+                <span className="tile-desc">A kerb, steps, a steep slope, a narrow gap.</span>
+              </button>
+            </div>
+          </section>
           <p className="info-note privacy-note">
             <Shield size={18} />
             <span>
               Records and photos stay on this phone until you export them, and photos are never included in exports. Do not write
               people's names in notes.
             </span>
+          </p>
+          <p className="export-title">What an export contains</p>
+          <p className="export-desc">
+            Your initials, the date, each record's location and location note, what you recorded and measured, the photo's file
+            name (not the photo) and your notes.
           </p>
         </>
       )}

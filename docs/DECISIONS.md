@@ -820,3 +820,8 @@ estimated).
     "Report an issue" opens Field audit. We do not ask for a star rating: nothing would use it.
   - The destination pills now read the entrance status the same way as the figures (`placeStepFree`), which
     also fixes the sample site, whose packs carry only the yes/no/unknown flag.
+- **Field audit (design 04):** the site card is lavender with a white pin tile, with no "Change" link: the page
+  records for one fixed site. "What did you find?" offers two cards side by side, a checked stretch (clear)
+  first and a barrier second in pink, each named in words. The design's "What others will see" becomes "What
+  an export contains", because records are shared only by export. Initials and date stay first: every record
+  needs them. Nothing is "sent when you reconnect": there is no server.

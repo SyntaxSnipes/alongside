@@ -77,6 +77,8 @@ export const PAIRS: readonly [string, string, Kind, string][] = [
   ['accent-lime', 'banner', 'text', 'live turn banner: distance and step line in lime'],
   ['on-lime', 'accent-lime', 'ui', 'live turn banner and arrival: icon on the lime tile'],
   ['danger', 'danger-bg', 'ui', 'route page: alert banner icon'],
+  ['danger', 'bg', 'ui', 'audit: the barrier card\'s border on the page'],
+  ['danger', 'surface', 'ui', 'audit: warning icon in the barrier card\'s white tile'],
   ['primary', 'primary-tint', 'ui', 'tab bar: current tab underline and icon'],
   ['ink-muted', 'surface', 'ui', 'tab bar: other tabs\' icons'],
 ];

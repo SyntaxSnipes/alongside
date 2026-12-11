@@ -110,14 +110,17 @@ interface Props {
   onUserMove?: () => void;
   /** WebGL failed after all (the page then shows the SVG map). */
   onFailure?: () => void;
+  /** Pixels covered by panels over the map (live navigation's banner and bottom bar): centring and
+      fitting use the space between them. */
+  insets?: { top: number; bottom: number };
   className?: string;
 }
 
 const MIN_ZOOM = 13;
 const MAX_ZOOM = 21;
 const ROTATE_STEP = 15;
-/** Room around a fitted route: more on the right, where the controls sit. */
-const PAD = { top: 44, bottom: 36, left: 36, right: 84 };
+/** Room around a fitted route: clear of the corner buttons (top and bottom left), the controls (right) and the start and end labels, which stand above their points. */
+const PAD = { top: 92, bottom: 64, left: 40, right: 84 };
 
 function grow([[w, s], [e, n]]: LngLatBounds, m: number): LngLatBounds {
   const dLat = m / 111_320;
@@ -129,12 +132,12 @@ function grow([[w, s], [e, n]]: LngLatBounds, m: number): LngLatBounds {
 }
 
 export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref) {
-  const { label, describedBy, sources, layers, markers, initialBounds, area, palette, imagery, className } = props;
+  const { label, describedBy, sources, layers, markers, initialBounds, area, palette, imagery, insets, className } = props;
   const box = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<MLMap | null>(null);
   const ml = useRef<typeof import('maplibre-gl') | null>(null);
   const added = useRef<{ layers: string[]; sources: Set<string> }>({ layers: [], sources: new Set() });
-  const markerRefs = useRef(new Map<string, { m: MLMarker; el: HTMLDivElement }>());
+  const markerRefs = useRef(new Map<string, { m: MLMarker; el: HTMLDivElement; cls: string }>());
   const [els, setEls] = useState<ReadonlyMap<string, HTMLDivElement>>(new Map());
   const [zoom, setZoom] = useState(16);
   const [bearing, setBearing] = useState(0);
@@ -192,6 +195,13 @@ export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref
     };
     // Created once; later changes go through the effects below.
   }, []);
+
+  // Keep the centre and fitted views clear of panels drawn over the map.
+  const insetTop = insets?.top ?? 0;
+  const insetBottom = insets?.bottom ?? 0;
+  useEffect(() => {
+    map?.setPadding({ top: insetTop, bottom: insetBottom, left: 0, right: 0 });
+  }, [map, insetTop, insetBottom]);
 
   // The name screen readers hear on the focusable map area, and what describes it.
   useEffect(() => {
@@ -260,7 +270,12 @@ export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref
       const cur = have.get(spec.key);
       if (cur) {
         cur.m.setLngLat(spec.lngLat);
-        cur.el.className = `geo-marker ${spec.className}`;
+        // Swap only our own classes: MapLibre's (maplibregl-marker …) position the element.
+        if (cur.cls !== spec.className) {
+          cur.el.classList.remove(...cur.cls.split(' ').filter(Boolean));
+          cur.el.classList.add(...spec.className.split(' ').filter(Boolean));
+          cur.cls = spec.className;
+        }
         if (spec.rotation !== undefined) cur.m.setRotation(spec.rotation);
         continue;
       }
@@ -272,7 +287,7 @@ export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref
         .addTo(map);
       el.removeAttribute('role');
       el.removeAttribute('tabindex');
-      have.set(spec.key, { m, el });
+      have.set(spec.key, { m, el, cls: spec.className });
       changed = true;
     }
     if (changed) setEls(new Map([...have].map(([k, v]) => [k, v.el])));

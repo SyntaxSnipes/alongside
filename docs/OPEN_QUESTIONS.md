@@ -193,3 +193,10 @@ The team cannot visit campus, so every check below is a desk audit, logged as es
   target users that affects is unknown.
 - **Screen readers with the map area:** the map is a focusable region with a name and description. It has
   not been tried with VoiceOver, TalkBack or NVDA, which may read it differently.
+- **The big map layouts on real phones (added with the bigger map):** the 60% map with the sheet, full
+  screen and full-screen live navigation were checked in desktop Chromium at phone size only. On iPhone,
+  check that the sheet scrolls smoothly over the map, that the browser's own toolbars do not hide the
+  bottom bar (the layout uses `dvh` units and safe-area insets), and that dragging the map does not also
+  scroll the page.
+- **Screen readers in full screen:** the rest of the page is made inert while the map or live navigation
+  covers it. Not yet tried with VoiceOver or TalkBack.

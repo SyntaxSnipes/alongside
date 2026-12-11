@@ -142,13 +142,12 @@ export function RouteLayers({ pack, ctx, model, nav, selected, view, r }: Omit<P
 }
 
 /** Legend and credits under a route map. */
-export function RouteLegend({ pack, nav, imagery, extra }: { pack: SitePack; nav: NavResult; imagery: boolean; extra?: React.ReactNode }) {
+/** The map key. `bare`: just its contents, for the key panel drawn over the interactive map. */
+export function RouteLegend({ pack, nav, imagery, extra, bare }: { pack: SitePack; nav: NavResult; imagery: boolean; extra?: React.ReactNode; bare?: boolean }) {
   const numbers = useMemo(() => barrierNumbers(pack.barriers), [pack]);
   const barriers = routeBarriers(pack, nav);
-  return (
-    <figcaption>
-      <details className="map-key">
-        <summary>Map key: line patterns and markers</summary>
+  const list = (
+    <>
       <ul className="legend">
         {extra}
         {(['verified', 'estimated', 'unknown'] as const).map((c) => (
@@ -177,9 +176,28 @@ export function RouteLegend({ pack, nav, imagery, extra }: { pack: SitePack; nav
           Barriers on this route: {barriers.map((b) => `#${numbers.get(b.id)} ${barrierTypeInfo(b.type).label.toLowerCase()}`).join(', ')}.
         </p>
       )}
-      </details>
+    </>
+  );
+  const credits = (
+    <>
       {pack.meta.osm && <p className="attribution">Path data © OpenStreetMap contributors (ODbL), extract of {pack.meta.osm.extractTimestamp.slice(0, 10)}.</p>}
       {imagery && <p className="attribution">Satellite imagery: {ESRI_IMAGERY.attribution}. Loaded online, not kept for offline use.</p>}
+    </>
+  );
+  if (bare)
+    return (
+      <>
+        {list}
+        {credits}
+      </>
+    );
+  return (
+    <figcaption>
+      <details className="map-key">
+        <summary>Map key: line patterns and markers</summary>
+        {list}
+      </details>
+      {credits}
     </figcaption>
   );
 }

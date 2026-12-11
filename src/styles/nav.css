@@ -60,38 +60,272 @@
   border: 0;
 }
 
-/* ---------------------------------------------------------------- layout: map beside the steps */
+/* ---------------------------------------------------------------- layout: a big map beside or under the steps */
+/* In the page the steps column comes first (heading, summary, steps), then the map, so the words
+   are read and reached first. Phones show the map on top at 60% of the screen, with the steps in
+   a sheet that scrolls up over it; wide screens show the steps on the left and the map filling the
+   right side at full height. Flex (not grid) on phones: a sticky flex item may stick across the
+   whole container, a grid item only within its own row. */
 
 .nav-layout {
-  display: grid;
-  gap: 16px;
-  grid-template-areas: 'map' 'main';
-  align-items: start;
+  display: flex;
+  flex-direction: column;
 }
 .nav-main {
-  grid-area: main;
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 16px;
   min-width: 0;
+  align-content: start;
 }
-.map-card {
-  grid-area: map;
+.nav-main > * {
   min-width: 0;
 }
-@media (min-width: 60rem) {
+.sheet-grip {
+  display: none;
+}
+.map-card {
+  order: -1;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--map-land);
+}
+.map-card > .geo-figure {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+@media (max-width: 899px) {
   .nav-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    grid-template-areas: 'main map';
+    margin: 0 -20px;
   }
   .map-card {
     position: sticky;
-    top: 16px;
+    top: 0;
+    z-index: 0;
+    height: 60vh;
+    height: 60dvh;
+  }
+  /* The sheet: rounded top and a grip, overlapping the map's lower edge. Dragging it up is the
+     page scrolling, so it needs no special gesture and works with every input. */
+  .nav-main {
+    margin-top: -20px;
+    padding: 8px 20px 24px;
+    background: var(--bg);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -6px 18px rgba(29, 25, 50, 0.18);
+  }
+  .sheet-grip {
+    display: block;
+    width: 44px;
+    height: 5px;
+    margin: 0 auto 2px;
+    border-radius: 3px;
+    background: var(--control-border);
   }
 }
-.nav-main > .card + .card,
-.nav-main > .card + section,
-.nav-main > section + .card {
+@media (min-width: 900px) {
+  /* The route page uses the full width beside the sidebar; the parts above the result stay narrow. */
+  main:has(.nav-layout) {
+    max-width: none;
+  }
+  main:has(.nav-layout) > :not(.nav-result) {
+    max-width: 1080px;
+  }
+  .nav-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-right: -28px;
+  }
+  .map-card {
+    order: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 16px 0 0 16px;
+  }
+}
+/* "Full screen map": the map covers the page (the rest is inert until it closes). */
+.map-card.full {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+body.map-full,
+body.live-nav {
+  overflow: hidden;
+}
+/* Browsers without WebGL: the SVG map at its own height, in the page flow. */
+.map-card:has(.map-fallback) {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+}
+.nav-layout.live .nav-main {
   margin-top: 0;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------- panels drawn over the map */
+/* Live navigation sets --map-inset-top and --map-inset-bottom to the parts its banner and bar cover. */
+
+.geo-figure {
+  position: relative;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  height: 100%;
+}
+.geo-figure > .geo-map {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  border-radius: 0;
+}
+.map-overlay {
+  position: absolute;
+  z-index: 4;
+}
+.map-tools-tl,
+.live-tools {
+  top: calc(10px + var(--map-inset-top, 0px));
+  left: 10px;
+  max-width: calc(100% - 90px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.map-chip,
+.live-tools .map-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(29, 25, 50, 0.16);
+}
+button.map-chip[aria-pressed='true'],
+.live-tools .map-tools button[aria-pressed='true'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.map-chip .choice {
+  margin: 0;
+}
+.map-overlay .notice {
+  margin: 0;
+  max-width: 320px;
+}
+.map-tools-tl .map-pill {
+  position: static;
+}
+.live-tools .map-tools {
+  margin: 0;
+}
+.live-tools .follow-state {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+/* The key, folded into the lower left corner. */
+.map-key-panel {
+  position: absolute;
+  z-index: 4;
+  left: 10px;
+  bottom: calc(10px + var(--map-inset-bottom, 0px));
+  max-width: min(380px, calc(100% - 20px));
+  border-radius: 12px;
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(29, 25, 50, 0.16);
+}
+.map-key-panel > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+}
+.map-key-body {
+  padding: 0 14px 12px;
+  max-height: calc(100cqh - var(--map-inset-top, 0px) - var(--map-inset-bottom, 0px) - 80px);
+  overflow: auto;
+}
+.map-key-body .map-hint {
+  margin-top: 0;
+}
+/* The credit stays on the map, so it is shown when the map covers the page. */
+.map-credit {
+  position: absolute;
+  z-index: 3;
+  right: 6px;
+  bottom: calc(4px + var(--map-inset-bottom, 0px));
+  max-width: calc(100% - 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.map-credit p,
+.map-credit .imagery-credit {
+  position: static;
+  margin: 0;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 16px;
+}
+/* Full screen: the selected step under the map, with Previous and Next. */
+.full-steps {
+  position: static;
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.full-steps p {
+  margin: 0;
+  flex: 1 1 260px;
+  font-weight: 700;
+}
+.full-steps-buttons {
+  display: flex;
+  gap: 8px;
+}
+.full-steps-buttons button[aria-disabled='true'] {
+  opacity: 0.6;
 }
 .map-card h3 {
   margin: 0 0 12px;
@@ -821,12 +1055,6 @@ button.pill-button[aria-pressed='true'] {
   overflow: hidden;
 }
 @media (max-width: 899px) {
-  .map-card {
-    background: transparent;
-    border: 0;
-    padding: 0;
-    box-shadow: none;
-  }
   .route-map {
     height: 320px;
   }
@@ -843,18 +1071,146 @@ button.pill-button[aria-pressed='true'] {
   cursor: pointer;
 }
 
-/* Live navigation (B5): banner, map, pills, next step, time left, buttons at the bottom. */
+/* Live navigation (B5), full screen: the map fills the screen; the banner floats on top and a
+   compact bar sits at the bottom. The page behind is inert while this is open. */
 .live-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  margin: 0;
+  background: var(--map-land);
+}
+.live-map-card {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.live-map-card > .geo-figure {
+  height: 100%;
+}
+.live-map-card .map-fallback {
+  height: 100%;
+  overflow: auto;
+  padding: var(--map-inset-top, 0px) 12px var(--map-inset-bottom, 0px);
+}
+.live-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
   display: grid;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 10px 0;
+  pointer-events: none;
+}
+.live-top > * {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.live-top .live-status {
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(29, 25, 50, 0.16);
+}
+.live-status.quiet {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--control-border);
+}
+.live-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  gap: 10px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -6px 18px rgba(29, 25, 50, 0.18);
+}
+.live-bottom > * {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+/* "More" opens a panel above the bar, so the bar itself stays put. */
+.live-bottom:has(.live-more[open]) {
+  overflow: visible;
+}
+.live-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
-.nav-layout.live {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'main';
-  max-width: 720px;
+.live-eta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.live-more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--control-border);
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+}
+.live-more[open] > summary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.live-more-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  display: grid;
+  gap: 12px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -6px 18px rgba(29, 25, 50, 0.18);
+}
+.live-more-body > * {
+  margin: 0;
+}
+.live-steps-h {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+.live-steps {
+  margin: 0;
+  padding-left: 1.5em;
+  display: grid;
+  gap: 4px;
+}
+.live-steps li[aria-current='step'] {
+  font-weight: 700;
+  color: var(--primary);
+}
+.live-steps li[aria-current='step']::marker {
+  content: '▸ ';
 }
 .live-banner {
   background: var(--banner);
+  margin: 0;
+  box-shadow: 0 4px 14px rgba(29, 25, 50, 0.25);
 }
 .live-banner .live-distance {
   font-size: 14px;
@@ -872,9 +1228,6 @@ button.pill-button[aria-pressed='true'] {
   letter-spacing: 0;
   text-transform: none;
   font-weight: 400;
-}
-.live-map-card .map-tools {
-  margin-top: 0;
 }
 .info-row {
   display: flex;
@@ -894,29 +1247,10 @@ button.pill-button[aria-pressed='true'] {
   color: var(--ink-muted);
   margin: 2px 0 0;
 }
-.eta-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: var(--primary-tint);
-}
-.eta-card p {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
 .eta-left {
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 22px;
+  line-height: 28px;
   color: var(--ink);
-}
-.eta-clock {
-  font-weight: 700;
-  font-size: 18px;
-  color: var(--primary);
 }
 .sim-controls {
   display: flex;
@@ -930,7 +1264,7 @@ button.pill-button[aria-pressed='true'] {
   gap: 10px;
 }
 .action-bar > * {
-  min-height: 52px;
+  min-height: 48px;
 }
 a.button-link {
   display: inline-flex;
@@ -946,37 +1280,26 @@ a.button-link {
   font-weight: 700;
   text-decoration: none;
 }
-@media (max-width: 899px) {
-  /* The design's bottom buttons, where the tab bar was. */
-  .live-panel .action-bar {
-    position: fixed;
-    z-index: 30;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-  }
-  body.live-nav .app {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-  }
-}
 
-/* Arrival (B6). */
+/* Arrival (B6), in the banner's place. */
 .arrival-card {
-  padding: 18px 20px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
   border-radius: 16px;
   background: var(--primary-tint);
+  box-shadow: 0 4px 14px rgba(29, 25, 50, 0.25);
 }
 .arrival-card .icon-tile.lime {
-  width: 60px;
-  height: 60px;
+  width: 52px;
+  height: 52px;
+  flex: none;
 }
 .arrival-title {
-  margin: 14px 0 4px;
-  font-size: 34px;
-  line-height: 40px;
+  margin: 0 0 2px;
+  font-size: 30px;
+  line-height: 36px;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
@@ -986,10 +1309,10 @@ a.button-link {
   color: var(--primary);
 }
 .ask-title {
-  margin: 8px 0 0;
+  margin: 0;
   font-size: 20px;
   line-height: 26px;
 }
-.live-panel > .hint {
+.live-bottom > .hint {
   margin: 0;
 }

@@ -322,6 +322,10 @@ fieldset.inline {
   border-radius: 16px;
   background: var(--map-land);
 }
+/* The interactive map: at least 520 px tall, more on tall screens. */
+.geo-map.site-map-gl {
+  height: clamp(520px, 72vh, 820px);
+}
 .net,
 .route {
   fill: none;

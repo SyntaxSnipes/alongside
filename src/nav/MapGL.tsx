@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { LayerSpecification } from 'maplibre-gl';
 import { GeoMap, usePalette, webglAvailable, type GeoMapHandle, type MapMarker, type MapPalette } from '../app/GeoMap';
 import { shapePath } from '../app/map-draw';
@@ -87,8 +87,9 @@ function useRouteDrawing(pack: SitePack, ctx: MetricsContext, model: MapModel, n
       out.push({ key: s.id, lngLat: s.lngLat, className: selected === s.n - 1 ? 'gm-step selected' : 'gm-step', content: <span>{s.n}</span> });
     const ends = routeEnds(pack, nav);
     if (ends) {
-      // A name on the east side of the route runs westwards, away from the edge and the controls.
-      const midLon = (ends.start[0] + ends.end[0]) / 2;
+      // A name east of the route's middle runs westwards, away from the edge and the controls.
+      const rb = boundsOfFeatures([route as never]);
+      const midLon = rb ? (rb[0][0] + rb[1][0]) / 2 : (ends.start[0] + ends.end[0]) / 2;
       for (const [k, at, text] of [
         ['start', ends.start, `Start: ${nav.from}`],
         ['end', ends.end, `End: ${nav.to}`],
@@ -99,7 +100,7 @@ function useRouteDrawing(pack: SitePack, ctx: MetricsContext, model: MapModel, n
       }
     }
     return out;
-  }, [pack, model, nav, selected, numbers]);
+  }, [pack, model, nav, selected, numbers, route]);
   return { sources, layers, markers };
 }
 
@@ -109,6 +110,29 @@ function MapHint() {
       Drag to move the map, pinch to zoom, twist with two fingers to turn it; the N button turns north back up. With a keyboard, Tab to the map: arrows move it, + and −
       zoom, Shift with left or right arrow turns it.
     </p>
+  );
+}
+
+/** The key and how to use the map, folded into a small panel over the map's lower left corner. */
+function KeyPanel({ children }: { children: ReactNode }) {
+  return (
+    <details className="map-key-panel">
+      <summary>Map key</summary>
+      <div className="map-key-body">
+        <MapHint />
+        {children}
+      </div>
+    </details>
+  );
+}
+
+/** Always on the map, so the credit stays visible when the map covers the page (full screen, live). */
+function MapCredit({ imagery }: { imagery: boolean }) {
+  return (
+    <div className="map-credit">
+      <p>© OpenStreetMap contributors</p>
+      {imagery && <ImageryCredit />}
+    </div>
   );
 }
 
@@ -136,30 +160,29 @@ function RouteMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, o
   const pct = (x: number) => `${Math.round(x * 100)}%`;
   const img = useMemo(() => (imagery !== null ? { key: imagery, onFail: onImageryFail } : null), [imagery, onImageryFail]);
   return (
-    <figure className="map-figure route-map-figure">
-      <div className="svg-wrap">
-        <GeoMap
-          ref={ref}
-          className={imagery !== null ? 'route-map on-imagery' : 'route-map'}
-          label={`Map of the route from ${nav.from} to ${nav.to}`}
-          describedBy={descId}
-          sources={d.sources}
-          layers={d.layers}
-          markers={d.markers}
-          initialBounds={bounds}
-          area={area}
-          palette={p}
-          imagery={img}
-          onFailure={onFailure}
-        />
-        {imagery !== null && <ImageryCredit />}
-      </div>
+    <figure className="map-figure route-map-figure geo-figure">
+      <GeoMap
+        ref={ref}
+        className={imagery !== null ? 'route-map on-imagery' : 'route-map'}
+        label={`Map of the route from ${nav.from} to ${nav.to}`}
+        describedBy={descId}
+        sources={d.sources}
+        layers={d.layers}
+        markers={d.markers}
+        initialBounds={bounds}
+        area={area}
+        palette={p}
+        imagery={img}
+        onFailure={onFailure}
+      />
       <p id={descId} className="visually-hidden">
         The route is {pct(shares.verified)} verified (solid line), {pct(shares.estimated)} estimated (dashed) and {pct(shares.unknown)} unknown (dotted). Numbered circles
         mark where each step starts; the numbered list of steps gives the same information as text.
       </p>
-      <MapHint />
-      <RouteLegend pack={pack} nav={nav} imagery={imagery !== null} />
+      <KeyPanel>
+        <RouteLegend pack={pack} nav={nav} imagery={imagery !== null} bare />
+      </KeyPanel>
+      <MapCredit imagery={imagery !== null} />
     </figure>
   );
 }
@@ -169,10 +192,10 @@ export function RouteMapView(props: RouteProps) {
   const [gl, setGl] = useState(webglAvailable);
   if (gl) return <RouteMapGL {...props} onFailure={() => setGl(false)} />;
   return (
-    <>
+    <div className="map-fallback">
       <p className="hint">This browser cannot draw the interactive map (no WebGL), so a simpler map is shown.</p>
       <RouteMapSvg {...props} />
-    </>
+    </div>
   );
 }
 
@@ -180,6 +203,10 @@ interface LiveProps extends RouteProps {
   line: RouteLine;
   pos: Position | null;
   simulated: boolean;
+  /** Pixels of the map covered by the live banner (top) and the bottom bar. */
+  insets?: { top: number; bottom: number };
+  /** More controls for the corner panel under "Recenter and follow" (the imagery switch). */
+  tools?: ReactNode;
 }
 
 type Mode = 'follow' | 'free' | 'route';
@@ -197,7 +224,7 @@ function leadIn(line: RouteLine, model: MapModel, nav: NavResult): XY[] {
   return pts.length < 2 || pts.length === line.points.length ? [] : pts;
 }
 
-function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, line: rl, pos, simulated, onFailure }: LiveProps & { onFailure: () => void }) {
+function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, line: rl, pos, simulated, insets, tools, onFailure }: LiveProps & { onFailure: () => void }) {
   const p = usePalette();
   const d = useRouteDrawing(pack, ctx, model, nav, selected, p, imagery !== null);
   const ref = useRef<GeoMapHandle>(null);
@@ -259,68 +286,72 @@ function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, li
   const who = simulated ? 'the simulated position' : 'your position';
   const img = useMemo(() => (imagery !== null ? { key: imagery, onFail: onImageryFail } : null), [imagery, onImageryFail]);
   return (
-    <figure className="map-figure route-map-figure">
-      <div className="map-tools" role="group" aria-label="Map view">
-        <button
-          type="button"
-          onClick={() => {
-            first.current = true;
-            setMode('follow');
-            if (posLngLat) ref.current?.centerOn(posLngLat, FOLLOW_ZOOM, true);
-          }}
-          disabled={!pos}
-          aria-pressed={mode === 'follow'}
-        >
-          Recenter and follow
-        </button>
-        <button type="button" aria-pressed={mode === 'route'} onClick={() => setMode('route')}>
-          Show whole route
-        </button>
+    <figure className="map-figure route-map-figure geo-figure live-figure">
+      <div className="map-overlay live-tools">
+        <div className="map-tools" role="group" aria-label="Map view">
+          <button
+            type="button"
+            onClick={() => {
+              first.current = true;
+              setMode('follow');
+              if (posLngLat) ref.current?.centerOn(posLngLat, FOLLOW_ZOOM, true);
+            }}
+            disabled={!pos}
+            aria-pressed={mode === 'follow'}
+          >
+            Recenter and follow
+          </button>
+          <button type="button" aria-pressed={mode === 'route'} onClick={() => setMode('route')}>
+            Show whole route
+          </button>
+        </div>
+        <p className="follow-state">
+          {mode === 'follow'
+            ? `Following ${who}. Drag the map to look around.`
+            : mode === 'route'
+              ? 'Showing the whole route. Recenter to follow again.'
+              : 'Moved by hand. Recenter to follow again.'}
+        </p>
+        {tools}
       </div>
-      <p className="hint follow-state">
-        {mode === 'follow'
-          ? `Following ${who}. Drag the map to look around.`
-          : mode === 'route'
-            ? 'Showing the whole route. Recenter to follow again.'
-            : 'Moved by hand. Recenter to follow again.'}
-      </p>
-      <div className="svg-wrap">
-        <GeoMap
-          ref={ref}
-          className={imagery !== null ? 'route-map live-map on-imagery' : 'route-map live-map'}
-          label={`Live map of the route to ${nav.to}, ${mode === 'follow' ? `following ${who}` : mode === 'route' ? 'showing the whole route' : 'moved by hand'}`}
-          describedBy={descId}
-          sources={sources}
-          layers={layers}
-          markers={markers}
-          initialBounds={routeBounds}
-          area={area}
-          palette={p}
-          imagery={img}
-          onUserMove={() => setMode('free')}
-          onFailure={onFailure}
-        />
-        {imagery !== null && <ImageryCredit />}
-      </div>
+      <GeoMap
+        ref={ref}
+        className={imagery !== null ? 'route-map live-map on-imagery' : 'route-map live-map'}
+        label={`Live map of the route to ${nav.to}, ${mode === 'follow' ? `following ${who}` : mode === 'route' ? 'showing the whole route' : 'moved by hand'}`}
+        describedBy={descId}
+        sources={sources}
+        layers={layers}
+        markers={markers}
+        initialBounds={routeBounds}
+        area={area}
+        palette={p}
+        imagery={img}
+        insets={insets}
+        onUserMove={() => setMode('free')}
+        onFailure={onFailure}
+      />
       <p id={descId} className="visually-hidden">
         The round dot is {who}; the arrow on it points the way {simulated ? 'it is' : 'you are'} moving, and the pale circle shows how accurate the position is. The route
         is drawn as on the route map: solid verified, dashed estimated, dotted unknown. The live banner gives the same information in words.
       </p>
-      <MapHint />
-      <RouteLegend
-        pack={pack}
-        nav={nav}
-        imagery={imagery !== null}
-        extra={
-          <li>
-            <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true" className="me">
-              <circle className="me-halo" r="8" />
-              <circle className="me-dot" r="5.5" />
-            </svg>
-            {simulated ? 'SIMULATED position (not a real GPS fix)' : 'Your position (GPS)'}; arrow: direction of travel
-          </li>
-        }
-      />
+      <KeyPanel>
+        <RouteLegend
+          pack={pack}
+          nav={nav}
+          imagery={imagery !== null}
+          bare
+          extra={
+            <li>
+              <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true" className="me">
+                <circle className="me-halo" r="8" />
+                <circle className="me-dot" r="5.5" />
+              </svg>
+              {simulated ? 'SIMULATED position (not a real GPS fix)' : 'Your position (GPS)'}; arrow: direction of travel
+            </li>
+          }
+        />
+      </KeyPanel>
+      <MapCredit imagery={imagery !== null} />
     </figure>
   );
 }
@@ -330,9 +361,9 @@ export function LiveMapView(props: LiveProps) {
   const [gl, setGl] = useState(webglAvailable);
   if (gl) return <LiveMapGL {...props} onFailure={() => setGl(false)} />;
   return (
-    <>
+    <div className="map-fallback">
       <p className="hint">This browser cannot draw the interactive map (no WebGL), so a simpler map is shown.</p>
       <LiveMapSvg {...props} />
-    </>
+    </div>
   );
 }

@@ -852,3 +852,33 @@ estimated).
   colour is really drawn (online and offline).
 - **Cost:** about 1.1 MB of JavaScript plus a 0.5 MB worker (about 0.3 MB + 0.15 MB compressed), loaded
   only with a map; the offline cache grows from about 1.8 MB to 3.5 MB.
+
+## 2026-12-11: a much bigger map (team request)
+- **Phones (route view):** the map sits at the top at 60% of the screen height and stays there; the
+  heading, summary and steps are a sheet over its lower edge. "Dragging the sheet up" is the page
+  scrolling over the map, so it needs no custom gesture code and works with touch, mouse, keyboard
+  and screen readers alike. Rejected: a gesture-driven sheet with snap points (custom touch handling,
+  a focus trap problem, and more to go wrong on real phones before the deadline).
+- **Wide screens:** the steps are a left column (320–440 px) and the map fills the rest of the width at
+  full screen height, staying in view as the steps scroll. The route page uses the full width beside
+  the sidebar; the form above it stays at the old width.
+- **Order in the page:** the steps column (heading, notices, summary, steps) comes before the map, so
+  screen readers and Tab reach the words first; on phones the map is moved above them visually only.
+  The map's key, how-to text and the © OpenStreetMap credit are now drawn over the map's corners, so the
+  credit stays visible when the map covers the page.
+- **"Full screen map":** a toggle button (`aria-pressed`) on the map. The map then covers the page,
+  everything else is made inert (as a modal dialog does), Esc or the button leave, and a strip under the
+  map shows the chosen step with Previous and Next, so the text stays available. Rejected: the browser
+  Fullscreen API (iPhones support it only for video).
+- **Live navigation:** full screen on every size, like a car navigation app: the instruction banner on top,
+  a compact bar at the bottom (time left, distance, arrival time, "More", "Report a barrier here", "End
+  navigation"), and the map behind both. The page behind is inert. "More" opens above the bar with the
+  status pills, the step after next, the simulation controls and every step as text (the current one
+  marked `aria-current="step"`). In the page the order is banner, bar, then map: the words and the two
+  main buttons come before the map. The map centres the position in the space between banner and bar
+  (MapLibre view padding, measured from the two panels).
+- **Owner dashboard:** the map is at least 520 px tall (up to 820 px on tall screens).
+- **Fixed on the way:** changing a map marker's class (the highlighted step) replaced MapLibre's own
+  classes, which position the marker, so numbered markers jumped off the line. Only our classes are
+  swapped now (tested). Start and end labels now lean away from the route's middle, so they stay clear
+  of the controls, and fitted routes leave room for the corner buttons.

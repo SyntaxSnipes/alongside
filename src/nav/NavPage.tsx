@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { download } from '../app/download';
-import { Alert, Check, Crossing, Device, Info, Play, Route } from '../app/icons';
+import { Alert, Check, Crossing, Device, Expand, Info, Play, Route, Shrink } from '../app/icons';
+import { inertOthers } from '../app/inert';
 import { useSite } from '../app/site-context';
 import { SitePicker } from '../app/SitePicker';
 import { localToday, type LoadedPack } from '../app/sites';
@@ -109,6 +110,9 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   const [guiding, setGuiding] = useState(false);
   const [liveOpen, setLiveOpen] = useState(false);
   const [imagery, setImagery] = useState(false);
+  /** "Full screen map": the route map covers the page; everything else is inert until it closes. */
+  const [full, setFull] = useState(false);
+  const mapCardRef = useRef<HTMLDivElement>(null);
   const [imageryFailed, setImageryFailed] = useState(false);
   const online = useOnline();
   const startNavRef = useRef<HTMLButtonElement>(null);
@@ -140,6 +144,21 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     document.body.classList.toggle('live-nav', liveOn);
     return () => document.body.classList.remove('live-nav');
   }, [liveOn]);
+  useEffect(() => {
+    const card = mapCardRef.current;
+    if (!full || !card) return;
+    const undo = inertOthers(card);
+    document.body.classList.add('map-full');
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFull(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      undo();
+      document.body.classList.remove('map-full');
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [full]);
   const closeLive = () => {
     live.stop();
     setLiveOpen(false);
@@ -148,7 +167,15 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     shown !== null &&
     (shown.req.from !== from || shown.req.to !== to || JSON.stringify(shown.req.opts) !== JSON.stringify(opts) || shown.req.blocksKey !== keyOf(personal));
   const end = (v: string): NavEnd => (v === HERE ? loc.end! : { kind: 'place', placeId: v });
-  const focusResult = () => requestAnimationFrame(() => resultHeading.current?.focus());
+  // Focus the result's heading (screen readers start there) and bring the whole layout into view:
+  // on phones the map then fills the top of the screen with the sheet's heading under it.
+  const focusResult = () =>
+    requestAnimationFrame(() => {
+      const h = resultHeading.current;
+      if (!h) return;
+      h.focus({ preventScroll: true });
+      (h.closest('.nav-layout') ?? h).scrollIntoView({ block: 'start' });
+    });
 
   const findLocation = () => {
     if (!('geolocation' in navigator)) return setLoc({ status: 'error', message: 'This browser cannot give a location. Choose a place instead.' });
@@ -181,6 +208,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     }
     setFormError(null);
     closeLive();
+    setFull(false);
     setShown({ req: { from, to, opts, blocksKey: keyOf(personal) }, nav: navigate(ctx, end(from), end(to), { ...opts, personalBlocked: personal }) });
     setSelected(null);
     setGuiding(false);
@@ -195,6 +223,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     stopSpeaking();
     setSpeaking(false);
     closeLive();
+    setFull(false);
     const step = shown.nav.steps[i]!;
     const block = blockFromStep(step, i + 1, new Date().toISOString());
     const nextIds = blockedEdgeIds(addBlock(blocks, block));
@@ -245,6 +274,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     stopSpeaking();
     setSpeaking(false);
     setGuiding(false);
+    setFull(false);
     setLiveOpen(true);
   };
   const endLive = () => {
@@ -255,6 +285,83 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   const tilesKey = ESRI_KEY !== null && imagery && online && !imageryFailed ? ESRI_KEY : null;
   const showTiles = tilesKey !== null;
   const fixable = (id: string) => pack.barriers.find((b) => b.id === id)?.fix != null;
+  // The result's heading and notices: first in the steps column (the sheet on phones), so they
+  // are read and reached before the map.
+  const head = nav && (
+    <>
+          <div className="route-head">
+            {/* Read as one sentence; shown as the destination in large type, with "From …" under it (hidden from screen readers, which hear it first). */}
+            <h2 id="route-h" tabIndex={-1} ref={resultHeading}>
+              <span className="visually-hidden">Route from {nav.from} to </span>
+              <span className="route-to">{nav.to}</span>
+              <span className="route-for">, for {PROFILE_LABEL[nav.profile].toLowerCase()}</span>
+            </h2>
+            <p className="route-from" aria-hidden="true">
+              From {nav.from}
+            </p>
+          </div>
+
+          {shown &&
+            [...new Set([shown.req.from, shown.req.to])]
+              .map((id) => pack.places.find((p) => p.id === id))
+              .filter((p) => p !== undefined && locationToConfirm(p))
+              .map((p) => (
+                <p key={p!.id} className={locationIsGuess(p!) ? 'notice problem' : 'notice'}>
+                  {locationIsGuess(p!)
+                    ? `The location of ${p!.name} is a guess and could be about 100 m out: this route may start or end in the wrong place.`
+                    : `The entrance location of ${p!.name} has not yet been confirmed on campus: the route may start or end at a different door.`}
+                </p>
+              ))}
+          {shown?.reroute && (
+            <p className="notice" role="status">
+              Step {shown.reroute.stepNumber} ("{shown.reroute.stepText}") is now marked blocked for you on this device. This new route starts where
+              that step began and avoids it.
+            </p>
+          )}
+          {report && (
+            <ReportForm
+              key={report.blockId}
+              stepNumber={report.stepNumber}
+              stepText={report.step.text}
+              simulated={simulated}
+              onSave={saveReport}
+              onDismiss={() => {
+                setReport(null);
+                focusResult();
+              }}
+            />
+          )}
+          {reportNote && (
+            <p className="notice" role="status">
+              {reportNote}
+            </p>
+          )}
+
+          {nav.blocked && (
+            <div className="notice problem">
+              <p>
+                <strong>{nav.route ? 'No usable route. ' : ''}</strong>
+                {nav.blocked.text}
+              </p>
+              {nav.route && <p>The route below is the best one available. It is shown so you can judge it, not as a recommendation.</p>}
+              {nav.blocked.barrierIds.length > 0 && (
+                <ul>
+                  {nav.blocked.barrierIds.map((id) => {
+                    const b = pack.barriers.find((x) => x.id === id)!;
+                    const name = `barrier #${numbers.get(id)}, ${barrierTypeInfo(b.type).label.toLowerCase()}`;
+                    return (
+                      <li key={id}>
+                        {fixable(id) ? <a href={`#/owner?barrier=${encodeURIComponent(id)}`}>See the fix for {name} on the owner dashboard</a> : `${name}: no fix recorded.`}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          )}
+
+    </>
+  );
 
   return (
     <>
@@ -355,77 +462,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
 
       {nav && (
         <section aria-labelledby="route-h" className="nav-result">
-          <div className="route-head">
-            {/* Read as one sentence; shown as the destination in large type, with "From …" under it (hidden from screen readers, which hear it first). */}
-            <h2 id="route-h" tabIndex={-1} ref={resultHeading}>
-              <span className="visually-hidden">Route from {nav.from} to </span>
-              <span className="route-to">{nav.to}</span>
-              <span className="route-for">, for {PROFILE_LABEL[nav.profile].toLowerCase()}</span>
-            </h2>
-            <p className="route-from" aria-hidden="true">
-              From {nav.from}
-            </p>
-          </div>
-
-          {shown &&
-            [...new Set([shown.req.from, shown.req.to])]
-              .map((id) => pack.places.find((p) => p.id === id))
-              .filter((p) => p !== undefined && locationToConfirm(p))
-              .map((p) => (
-                <p key={p!.id} className={locationIsGuess(p!) ? 'notice problem' : 'notice'}>
-                  {locationIsGuess(p!)
-                    ? `The location of ${p!.name} is a guess and could be about 100 m out: this route may start or end in the wrong place.`
-                    : `The entrance location of ${p!.name} has not yet been confirmed on campus: the route may start or end at a different door.`}
-                </p>
-              ))}
-          {shown?.reroute && (
-            <p className="notice" role="status">
-              Step {shown.reroute.stepNumber} ("{shown.reroute.stepText}") is now marked blocked for you on this device. This new route starts where
-              that step began and avoids it.
-            </p>
-          )}
-          {report && (
-            <ReportForm
-              key={report.blockId}
-              stepNumber={report.stepNumber}
-              stepText={report.step.text}
-              simulated={simulated}
-              onSave={saveReport}
-              onDismiss={() => {
-                setReport(null);
-                focusResult();
-              }}
-            />
-          )}
-          {reportNote && (
-            <p className="notice" role="status">
-              {reportNote}
-            </p>
-          )}
-
-          {nav.blocked && (
-            <div className="notice problem">
-              <p>
-                <strong>{nav.route ? 'No usable route. ' : ''}</strong>
-                {nav.blocked.text}
-              </p>
-              {nav.route && <p>The route below is the best one available. It is shown so you can judge it, not as a recommendation.</p>}
-              {nav.blocked.barrierIds.length > 0 && (
-                <ul>
-                  {nav.blocked.barrierIds.map((id) => {
-                    const b = pack.barriers.find((x) => x.id === id)!;
-                    const name = `barrier #${numbers.get(id)}, ${barrierTypeInfo(b.type).label.toLowerCase()}`;
-                    return (
-                      <li key={id}>
-                        {fixable(id) ? <a href={`#/owner?barrier=${encodeURIComponent(id)}`}>See the fix for {name} on the owner dashboard</a> : `${name}: no fix recorded.`}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-          )}
-
+          {!nav.summary && head}
           {nav.summary &&
             (() => {
               const summary = nav.summary;
@@ -455,7 +492,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
               const imageryNotes = (
                 <>
                     {ESRI_KEY !== null && (
-                      <p className="hint" id="map-imagery-hint">
+                      <p className="visually-hidden" id="map-imagery-hint">
                         Online only: Esri World Imagery behind the route. Never stored for offline use.
                       </p>
                     )}
@@ -473,8 +510,11 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
               );
               const last = nav.steps.length - 1;
               return (
-                <div className={liveOn ? 'nav-layout live' : 'nav-layout'}>
+                <div className={liveOn ? 'nav-layout live' : full ? 'nav-layout full-map' : 'nav-layout'}>
                   <div className="nav-main">
+                    {/* Phones: the steps column is a sheet over the map; scrolling the page drags it up. */}
+                    <span className="sheet-grip" aria-hidden="true" />
+                    {head}
                     {!liveOn && (
                     <div className="route-card">
                       {/* The same figures are in the first line of the list below, with the speed they assume. */}
@@ -575,27 +615,28 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                         onReport={() => blockedHere(live.state.step)}
                         toPlace={toPlace}
                         offline={tilesKey === null}
-                        map={
-                          <>
-                          {ESRI_KEY !== null && <div className="map-tools-row">{imageryToggle}</div>}
-                          {imageryNotes}
-                          <div className="map-wrap">
-                            {live.line && (
-                              <LiveMapView
-                                pack={pack}
-                                ctx={ctx}
-                                model={model}
-                                nav={nav}
-                                line={live.line}
-                                pos={live.pos}
-                                selected={selected}
-                                simulated={live.simulated}
-                                imagery={tilesKey}
-                                onImageryFail={() => setImageryFailed(true)}
-                              />
-                            )}
-                          </div>
-                          </>
+                        map={(insets) =>
+                          live.line && (
+                            <LiveMapView
+                              pack={pack}
+                              ctx={ctx}
+                              model={model}
+                              nav={nav}
+                              line={live.line}
+                              pos={live.pos}
+                              selected={selected}
+                              simulated={live.simulated}
+                              imagery={tilesKey}
+                              onImageryFail={() => setImageryFailed(true)}
+                              insets={insets}
+                              tools={
+                                <>
+                                  {ESRI_KEY !== null && <div className="map-chip">{imageryToggle}</div>}
+                                  {imageryNotes}
+                                </>
+                              }
+                            />
+                          )
                         }
                       />
                     )}
@@ -670,22 +711,42 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                   </div>
 
                   {!liveOn && (
-                  <div className="card map-card">
-                    <div className="card-head">
+                    <div className={full ? 'map-card full' : 'map-card'} ref={mapCardRef}>
                       <h3 className="visually-hidden">Map</h3>
-                      {imageryToggle}
-                    </div>
-                    {imageryNotes}
-                    <div className="map-wrap">
-                      {allVerified && (
-                        <p className="map-pill">
-                          <Check size={16} />
-                          {nav.profile === 'wheelchair' ? 'Step-free route, checked on foot' : 'Every part checked on foot'}
-                        </p>
+                      <div className="map-overlay map-tools-tl">
+                        <button type="button" className="map-chip map-full-toggle" aria-pressed={full} onClick={() => setFull(!full)}>
+                          {full ? <Shrink size={18} /> : <Expand size={18} />}
+                          Full screen map
+                        </button>
+                        {ESRI_KEY !== null && <div className="map-chip">{imageryToggle}</div>}
+                        {imageryNotes}
+                        {allVerified && (
+                          <p className="map-pill">
+                            <Check size={16} />
+                            {nav.profile === 'wheelchair' ? 'Step-free route, checked on foot' : 'Every part checked on foot'}
+                          </p>
+                        )}
+                      </div>
+                      {full && (
+                        // The steps stay readable over the full-screen map, one at a time.
+                        <div className="map-overlay full-steps">
+                          <p aria-live="polite">
+                            {current
+                              ? `Step ${selected! + 1} of ${nav.steps.length}: ${current.text}`
+                              : `Whole route, ${nav.steps.length} steps. "Next step" highlights each one. Esc leaves full screen.`}
+                          </p>
+                          <div className="full-steps-buttons">
+                            <button type="button" aria-disabled={selected === null || selected === 0} onClick={() => selected !== null && selected > 0 && setSelected(selected - 1)}>
+                              Previous step
+                            </button>
+                            <button type="button" aria-disabled={selected === last} onClick={() => selected !== last && setSelected(selected === null ? 0 : selected + 1)}>
+                              Next step
+                            </button>
+                          </div>
+                        </div>
                       )}
                       <RouteMapView pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={tilesKey} onImageryFail={() => setImageryFailed(true)} />
                     </div>
-                  </div>
                   )}
                 </div>
               );

@@ -32,6 +32,8 @@ async function route(page: Page, who: 'Wheelchair users' | 'Blind or low-vision 
 }
 
 const banner = (page: Page) => page.getByRole('region', { name: 'Live navigation' });
+/** The simulation's speed and "wrong turn" sit in the bottom bar's "More" panel. */
+const openMore = (page: Page) => banner(page).locator('.live-more > summary').click();
 
 test('a simulated walk moves the steps on by itself, labelled SIMULATED, and arrives', async ({ page }) => {
   await page.clock.install();
@@ -59,6 +61,7 @@ test('a simulated walk moves the steps on by itself, labelled SIMULATED, and arr
   await expect(page.getByRole('button', { name: 'Highlight step 2 on the map' })).toHaveAttribute('aria-pressed', 'true');
   await expect(b.locator('[aria-live]')).toContainText('Step 2 of 4.');
 
+  await openMore(page);
   await b.getByLabel('Speed').selectOption({ label: '20× walking speed' });
   await page.clock.runFor(15_000);
   // Arrival, as in the design's B6: focus moves to "You've arrived", with the entrance and what to do next.
@@ -80,6 +83,7 @@ test('"Simulate a wrong turn" leaves the route and a new route is found from the
   await page.getByLabel('Simulate walk (SIMULATED)').check();
   await page.getByRole('button', { name: 'Begin simulated walk' }).click();
   await page.clock.runFor(60_000);
+  await openMore(page);
   await banner(page).getByRole('button', { name: 'Simulate a wrong turn' }).click();
   await page.clock.runFor(3_000);
   await expect(banner(page)).toContainText('New route from your position (once)');
@@ -290,6 +294,7 @@ test('releases the screen on arrival', async ({ page }) => {
   await page.getByRole('button', { name: 'Start navigation' }).click();
   await page.getByLabel('Simulate walk (SIMULATED)').check();
   await page.getByRole('button', { name: 'Begin simulated walk' }).click();
+  await openMore(page);
   await banner(page).getByLabel('Speed').selectOption({ label: '20× walking speed' });
   await page.clock.runFor(25_000);
   await expect(banner(page).getByRole('heading', { name: 'You’ve arrived' })).toBeVisible();

@@ -714,7 +714,7 @@ main {
 }
 .map-controls {
   position: absolute;
-  top: 10px;
+  top: calc(10px + var(--map-inset-top, 0px));
   right: 10px;
   z-index: 3;
   display: flex;

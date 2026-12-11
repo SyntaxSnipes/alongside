@@ -18,6 +18,9 @@ const TILE = /^https:\/\/ibasemaps-api\.arcgis\.com\/arcgis\/rest\/services\/Wor
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNoAAAAggCBd81ytgAAAABJRU5ErkJggg==', 'base64');
 
 test.beforeEach(async ({ page }) => {
+  // Reduced motion: the dot jumps once a tick, so the fake clock's long walks do not draw every
+  // frame. The smooth drawing has its own tests below.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {
     if (!localStorage.getItem('butterflynav:site')) localStorage.setItem('butterflynav:site', 'sample');
   });
@@ -332,3 +335,61 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
   });
 }
+
+test.describe('smooth drawing of the simulated walk', () => {
+  /** The distinct places the dot was drawn in over 700 ms of real time (less than one tick). */
+  const places = (page: Page) =>
+    page.evaluate(
+      () =>
+        new Promise<number>((done) => {
+          const seen = new Set<string>();
+          const end = performance.now() + 700;
+          const look = () => {
+            seen.add(document.querySelector<HTMLElement>('.live-map .gm-me')?.dataset['at'] ?? '');
+            if (performance.now() < end) requestAnimationFrame(look);
+            else done(seen.size);
+          };
+          look();
+        }),
+    );
+  async function walk(page: Page) {
+    await route(page);
+    await page.getByRole('button', { name: 'Start navigation' }).click();
+    await page.getByLabel('Simulate walk (SIMULATED)').check();
+    await page.getByRole('button', { name: 'Begin simulated walk' }).click();
+    await expect(page.locator('.live-map .gm-me')).toHaveAttribute('data-at', /,/);
+    await openMore(page);
+    await banner(page).getByLabel('Speed').selectOption({ label: '5× walking speed' });
+  }
+
+  test('the dot moves between ticks', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await walk(page);
+    expect(await places(page)).toBeGreaterThan(8);
+  });
+
+  test('the camera following every frame does not swallow a zoom or a drag', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await walk(page);
+    await banner(page).locator('.live-more > summary').click(); // close "More"
+    const zoom = page.getByRole('slider', { name: 'Zoom level' });
+    const before = Number(await zoom.inputValue());
+    await page.getByRole('button', { name: 'Zoom out' }).click();
+    await expect(zoom).toHaveValue(String(before - 1));
+    await expect(page.locator('.follow-state')).toContainText('Following');
+
+    const box = (await page.locator('.live-map canvas').boundingBox())!;
+    const [x, y] = [box.x + box.width * 0.5, box.y + box.height * 0.5];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.waitForTimeout(200); // frames pass between the press and the first movement
+    await page.mouse.move(x + 90, y + 50, { steps: 8 });
+    await page.mouse.up();
+    await expect(page.locator('.follow-state')).toHaveText('Moved by hand. Recenter to follow again.');
+  });
+
+  test('with reduced motion it only jumps once a tick', async ({ page }) => {
+    await walk(page);
+    expect(await places(page)).toBeLessThanOrEqual(2);
+  });
+});

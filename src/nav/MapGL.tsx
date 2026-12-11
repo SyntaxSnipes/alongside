@@ -25,7 +25,8 @@ import type { SitePack } from '../core/schema';
 import { ImageryCredit } from './ImageryLayer';
 import { LiveMap as LiveMapSvg } from './LiveMap';
 import { RouteLegend, RouteMap as RouteMapSvg, routeBarriers } from './RouteMap';
-import type { Position } from './useLiveNav';
+import type { Motion, Position } from './useLiveNav';
+import { useSmoothPosition } from './useSmoothPosition';
 
 // The route page's maps on MapLibre (src/app/GeoMap.tsx), with the SVG maps kept for browsers
 // without WebGL. Route lines keep their patterns: solid = verified, dashed = estimated,
@@ -202,6 +203,8 @@ export function RouteMapView(props: RouteProps) {
 interface LiveProps extends RouteProps {
   line: RouteLine;
   pos: Position | null;
+  /** Where to draw the position each frame. */
+  motion: () => Motion | null;
   simulated: boolean;
   /** Pixels of the map covered by the live banner (top) and the bottom bar. */
   insets?: { top: number; bottom: number };
@@ -224,7 +227,7 @@ function leadIn(line: RouteLine, model: MapModel, nav: NavResult): XY[] {
   return pts.length < 2 || pts.length === line.points.length ? [] : pts;
 }
 
-function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, line: rl, pos, simulated, insets, tools, onFailure }: LiveProps & { onFailure: () => void }) {
+function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, line: rl, pos, motion, simulated, insets, tools, onFailure }: LiveProps & { onFailure: () => void }) {
   const p = usePalette();
   const d = useRouteDrawing(pack, ctx, model, nav, selected, p, imagery !== null);
   const ref = useRef<GeoMapHandle>(null);
@@ -234,8 +237,10 @@ function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, li
   const routeBounds = useMemo(() => boundsOfFeatures([d.sources['route'] as never]) ?? packBounds(pack), [d.sources, pack]);
   const area = useMemo(() => packBounds(pack), [pack]);
 
-  const lead = useMemo(() => xyLine(pack, pos ? leadIn(rl, model, nav) : []), [pack, rl, model, nav, pos]);
-  const acc = useMemo(() => (pos && pos.accuracyM !== null && pos.accuracyM > 3 ? circleAround(pack, pos.xy, pos.accuracyM) : collection([])), [pack, pos]);
+  const hasPos = pos !== null;
+  const lead = useMemo(() => xyLine(pack, hasPos ? leadIn(rl, model, nav) : []), [pack, rl, model, nav, hasPos]);
+  // Filled every frame below, so the sources (and with them the layers) are not rebuilt each second.
+  const acc = useMemo(() => collection([]), []);
   const sources = useMemo(() => ({ ...d.sources, lead: { ...lead, features: lead.features.map((f) => ({ ...f, properties: { conf: 'unknown' } })) }, acc }), [d.sources, lead, acc]);
   const layers = useMemo(
     () => [
@@ -256,6 +261,7 @@ function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, li
               lngLat: toLngLat(pos.xy),
               className: simulated ? 'gm-me sim' : 'gm-me',
               rotation: pos.headingDeg ?? 0,
+              driven: true,
               content: (
                 <svg viewBox="-24 -24 48 48" width="48" height="48">
                   <circle className="me-halo" r="10" />
@@ -269,16 +275,26 @@ function LiveMapGL({ pack, ctx, model, nav, selected, imagery, onImageryFail, li
     [d.markers, pos, simulated, toLngLat],
   );
 
-  // Follow: keep the position in the middle; "Show whole route": fit the route once.
+  // The dot, its accuracy circle and, while following, the camera move together every frame.
   const posLngLat = pos ? toLngLat(pos.xy) : null;
-  const followKey = mode === 'follow' && posLngLat ? posLngLat.join(',') : '';
   const first = useRef(true);
-  useEffect(() => {
-    if (mode !== 'follow' || !posLngLat) return;
-    ref.current?.centerOn(posLngLat, first.current ? FOLLOW_ZOOM : undefined);
+  const followed = useRef('');
+  useSmoothPosition(motion, (at) => {
+    const map = ref.current;
+    const c = toLngLat(at.xy);
+    if (!map?.drive('me', c, at.headingDeg ?? 0)) return false;
+    map.setData('acc', at.accuracyM !== null && at.accuracyM > 3 ? circleAround(pack, at.xy, at.accuracyM) : collection([]));
+    if (mode !== 'follow') {
+      followed.current = '';
+      return true;
+    }
+    const key = c.join(',');
+    if (key === followed.current) return true;
+    if (!map.follow(c, first.current ? FOLLOW_ZOOM : undefined)) return false;
     first.current = false;
-    // followKey stands for posLngLat: re-centre only when the position (or following) changes.
-  }, [followKey]);
+    followed.current = key;
+    return true;
+  });
   useEffect(() => {
     if (mode === 'route') ref.current?.fit(routeBounds);
   }, [mode, routeBounds]);

@@ -624,6 +624,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                               nav={nav}
                               line={live.line}
                               pos={live.pos}
+                              motion={live.motion}
                               selected={selected}
                               simulated={live.simulated}
                               imagery={tilesKey}

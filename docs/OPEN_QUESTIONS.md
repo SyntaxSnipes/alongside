@@ -200,3 +200,5 @@ The team cannot visit campus, so every check below is a desk audit, logged as es
   scroll the page.
 - **Screen readers in full screen:** the rest of the page is made inert while the map or live navigation
   covers it. Not yet tried with VoiceOver or TalkBack.
+- **Smooth live position:** frame rate and battery use on real phones are not measured, and pinch
+  while the camera is following has not been tried on a touch screen.

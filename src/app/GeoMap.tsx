@@ -84,9 +84,17 @@ export interface MapMarker {
   offset?: [number, number];
   /** Degrees clockwise from north; the marker turns with the map. */
   rotation?: number;
+  /** Moved by drive() every frame: lngLat and rotation above only place it the first time. */
+  driven?: boolean;
 }
 
 export interface GeoMapHandle {
+  /** Move a driven marker. False while it does not exist yet. */
+  drive(key: string, lngLat: LngLat, rotation: number): boolean;
+  /** Replace one source's data without a React render. */
+  setData(source: string, data: Collection<unknown>): void;
+  /** Keep c in the middle, once per frame; holds still while the person or a control is moving the map. */
+  follow(c: LngLat, zoom?: number): boolean;
   fit(b: LngLatBounds): void;
   /** Move the view to c; animated only when asked (following a position moves it without animation). */
   centerOn(c: LngLat, zoom?: number, animate?: boolean): void;
@@ -143,11 +151,14 @@ export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref
   const [bearing, setBearing] = useState(0);
   const latest = useRef(props);
   latest.current = props;
+  /** A finger or the mouse is on the map: following would cancel the drag or pinch. */
+  const held = useRef(false);
 
   // Create the map once.
   useEffect(() => {
     let dead = false;
     let m: MLMap | undefined;
+    const release = () => (held.current = false);
     void import('maplibre-gl')
       .then((lib) => {
         if (dead || !box.current) return;
@@ -180,6 +191,8 @@ export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref
         m.getCanvasContainer().addEventListener('keydown', (e) => {
           if (!e.shiftKey && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) latest.current.onUserMove?.();
         });
+        m.getCanvasContainer().addEventListener('pointerdown', () => (held.current = true));
+        for (const type of ['pointerup', 'pointercancel'] as const) window.addEventListener(type, release);
         m.on('load', () => {
           if (dead) return;
           setZoom(m!.getZoom());
@@ -189,6 +202,7 @@ export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref
       .catch(() => latest.current.onFailure?.());
     return () => {
       dead = true;
+      for (const type of ['pointerup', 'pointercancel'] as const) window.removeEventListener(type, release);
       markerRefs.current.forEach(({ m: mk }) => mk.remove());
       markerRefs.current.clear();
       m?.remove();
@@ -269,14 +283,14 @@ export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref
     for (const spec of markers) {
       const cur = have.get(spec.key);
       if (cur) {
-        cur.m.setLngLat(spec.lngLat);
+        if (!spec.driven) cur.m.setLngLat(spec.lngLat);
         // Swap only our own classes: MapLibre's (maplibregl-marker …) position the element.
         if (cur.cls !== spec.className) {
           cur.el.classList.remove(...cur.cls.split(' ').filter(Boolean));
           cur.el.classList.add(...spec.className.split(' ').filter(Boolean));
           cur.cls = spec.className;
         }
-        if (spec.rotation !== undefined) cur.m.setRotation(spec.rotation);
+        if (spec.rotation !== undefined && !spec.driven) cur.m.setRotation(spec.rotation);
         continue;
       }
       const el = document.createElement('div');
@@ -296,6 +310,21 @@ export const GeoMap = forwardRef<GeoMapHandle, Props>(function GeoMap(props, ref
   useImperativeHandle(
     ref,
     () => ({
+      drive: (key, lngLat, rotation) => {
+        const cur = markerRefs.current.get(key);
+        if (!cur) return false;
+        cur.m.setLngLat(lngLat).setRotation(rotation);
+        cur.el.dataset['at'] = `${lngLat[0].toFixed(7)},${lngLat[1].toFixed(7)}`;
+        return true;
+      },
+      setData: (id, data) => {
+        (map?.getSource(id) as unknown as { setData(d: unknown): void } | undefined)?.setData(data);
+      },
+      follow: (c, z) => {
+        if (!map || held.current || map.isMoving()) return false;
+        map.jumpTo({ center: c, ...(z !== undefined ? { zoom: z } : {}) });
+        return true;
+      },
       fit: (b) => {
         map?.fitBounds(b, { padding: PAD, bearing: map.getBearing(), duration: reducedMotion() ? 0 : 400, maxZoom: 19 });
       },

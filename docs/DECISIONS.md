@@ -882,3 +882,18 @@ estimated).
   classes, which position the marker, so numbered markers jumped off the line. Only our classes are
   swapped now (tested). Start and end labels now lean away from the route's middle, so they stay clear
   of the controls, and fitted routes leave room for the corner buttons.
+
+## 2026-12-11: smooth drawing of the live position (team request)
+- **What:** navigation (steps, off-route checks, announcements, reroutes) still runs once a second.
+  A separate `requestAnimationFrame` loop moves only the dot, its accuracy circle and the following
+  camera (`jumpTo`), without re-rendering React.
+- **Simulator:** the dot is interpolated along the route from the last tick towards the next, so it is
+  never behind the instructions and never more than one tick ahead. Rejected: gliding from the previous
+  tick to the current one (the dot would trail the banner by up to 20 m at 20×).
+- **GPS:** the dot glides from where it is drawn to each new reading over 1 s, so it trails a real
+  reading by up to that. It never guesses ahead of GPS.
+- **Heading** turns the short way with a 0.15 s time constant.
+- **Camera** holds still while a finger or the mouse is on the map, or a zoom or turn is running;
+  without this the per-frame move cancels drags and zoom buttons (tested).
+- **Reduced motion:** no interpolation; the dot and camera jump once a tick, as before.
+- **Not smoothed:** the fallback SVG map (no WebGL).

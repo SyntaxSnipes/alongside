@@ -35,6 +35,14 @@ export interface Position {
   accuracyM: number | null;
 }
 
+/** What the map needs to draw the position between two updates. */
+export interface Motion {
+  /** The latest position the navigation logic has seen. */
+  pos: Position;
+  /** Simulator on the route only: where the last tick put it, and its speed along the line. */
+  walk: { line: RouteLine; tickM: number; mps: number } | null;
+}
+
 interface Args {
   loaded: LoadedPack;
   ctx: MetricsContext;
@@ -90,6 +98,7 @@ export function useLiveNav(a: Args) {
     aheadStep: -1,
     simAlongS: 0,
     simClockS: 0,
+    simOnRoute: false,
     wrongAt: null as XY | null,
     timer: null as ReturnType<typeof setInterval> | null,
     watch: null as number | null,
@@ -220,6 +229,7 @@ export function useLiveNav(a: Args) {
     const L = lineRef.current;
     if (!L) return;
     s.simClockS += s.speed;
+    s.simOnRoute = !s.wrongAt;
     if (s.wrongAt) {
       feed({ xy: s.wrongAt, accuracyM: 5, headingDeg: null }, s.simClockS);
     } else {
@@ -234,7 +244,7 @@ export function useLiveNav(a: Args) {
     const s = r.current;
     const L = lineRef.current;
     if (!L) return;
-    Object.assign(s, { state: initialLive(), pos: null, voice: o.voice, simulated: o.simulate, lastRerouteS: -Infinity, aheadStep: -1, simAlongS: 0, simClockS: 0, wrongAt: null });
+    Object.assign(s, { state: initialLive(), pos: null, voice: o.voice, simulated: o.simulate, lastRerouteS: -Infinity, aheadStep: -1, simAlongS: 0, simClockS: 0, wrongAt: null, simOnRoute: o.simulate });
     setState(s.state);
     setPos(null);
     setSimulated(o.simulate);
@@ -317,6 +327,16 @@ export function useLiveNav(a: Args) {
     else s.wrongAt = p;
   };
 
+  /** Read every animation frame (useSmoothPosition), so it comes from refs, not from state. */
+  const motion = useCallback((): Motion | null => {
+    const s = r.current;
+    const L = lineRef.current;
+    if (!s.pos) return null;
+    const walking = s.simulated && s.simOnRoute && s.status === 'running' && L;
+    const v = NAV_DEFAULTS.walkingSpeedMps.value;
+    return { pos: s.pos, walk: walking ? { line: L, tickM: s.simAlongS * v, mps: s.speed * v } : null };
+  }, []);
+
   useEffect(() => () => {
     halt();
     stopSpeaking();
@@ -332,7 +352,7 @@ export function useLiveNav(a: Args) {
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, [keepAwake]);
 
-  return { status, simulated, speed, setSpeed, voice, setVoice, state, pos, line, message, announcement, reroutes, wake, start, stop, wrongTurn };
+  return { status, simulated, speed, setSpeed, voice, setVoice, state, pos, line, message, announcement, reroutes, wake, motion, start, stop, wrongTurn };
 }
 
 export type LiveNav = ReturnType<typeof useLiveNav>;

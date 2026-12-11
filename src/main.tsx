@@ -10,6 +10,7 @@ import './styles/base.css';
 import './styles/forms.css';
 import './styles/owner.css';
 import './styles/nav.css';
+import './styles/audit.css';
 import { App } from './app/App';
 
 const root = document.getElementById('root');

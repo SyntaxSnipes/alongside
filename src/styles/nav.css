@@ -1,100 +1,380 @@
-/* ButterflyNAV route page. The route's confidence is carried by line pattern (solid / dashed /
-   dotted) and by the words in each step; colour only adds to that. Each route colour measures at
-   least 6:1 against the page background in light and dark mode (WCAG 2.2 non-text contrast needs
-   3:1); measured values in docs/DECISIONS.md. */
-:root {
-  --route-verified: #0b6b35;
-  --route-estimated: #8a4b00;
-  --route-unknown: #b42318;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --route-verified: #4cc27a;
-    --route-estimated: #f0a24a;
-    --route-unknown: #ff8a80;
-  }
-}
+/* ButterflyNAV route page. The route's confidence is carried by line pattern (solid = verified,
+   dashed = estimated, dotted = unknown), the legend and the words in each step; the line has one
+   colour, --primary-route, which measures at least 6.5:1 against the map in light and dark
+   (npm run contrast). */
 
 .decision-aid {
-  border-left: 4px solid var(--yel);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
 }
 
+.plan-form h2 {
+  margin-top: 0;
+}
+.plan-form .actions button .icon,
+.wide .icon {
+  margin-right: 8px;
+}
 .nav-options {
-  margin: 1rem 0;
+  margin: 8px 0;
 }
 
-.route-summary {
-  font-size: 1.05rem;
+/* ---------------------------------------------------------------- result heading */
+
+.nav-result {
+  margin-top: 24px;
 }
+.route-head {
+  margin: 0 0 16px;
+}
+/* The destination stays inline: a block child would add a space to the heading's accessible name. */
+.route-head h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+}
+.route-for {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+.route-from {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+}
+
+/* Text kept for screen readers only (the heading reads as one sentence). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------- layout: map beside the steps */
 
 .nav-layout {
   display: grid;
-  gap: 1.5rem;
+  gap: 16px;
+  grid-template-areas: 'map' 'main';
   align-items: start;
+}
+.nav-main {
+  grid-area: main;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.map-card {
+  grid-area: map;
+  min-width: 0;
 }
 @media (min-width: 60rem) {
   .nav-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: 'main map';
   }
-  .nav-layout > div:last-child {
+  .map-card {
     position: sticky;
-    top: 1rem;
+    top: 16px;
   }
+}
+.nav-main > .card + .card,
+.nav-main > .card + section,
+.nav-main > section + .card {
+  margin-top: 0;
+}
+.map-card h3 {
+  margin: 0 0 12px;
 }
 
+/* ---------------------------------------------------------------- route summary card */
+
+.eta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.eta-time {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.eta-dist {
+  font-size: 15px;
+  line-height: 22px;
+  padding: 4px 12px;
+}
+.route-summary {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.sum-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+}
+.sum-row + .sum-row {
+  border-top: 1px solid var(--border);
+}
+.sum-row .icon-tile {
+  width: 32px;
+  height: 32px;
+}
+.sum-row .icon-tile .icon {
+  width: 18px;
+  height: 18px;
+}
+.sum-row.muted {
+  color: var(--ink-muted);
+}
+.sum-row.muted strong {
+  color: var(--ink);
+}
+.sum-row.alert {
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 700;
+}
+.sum-row.alert:first-child {
+  border-radius: 12px 12px 0 0;
+}
+.sum-row.alert:last-child {
+  border-radius: 0 0 12px 12px;
+}
+.offline-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+button.wide {
+  width: 100%;
+  min-height: 52px;
+  font-size: 16px;
+}
+
+/* ---------------------------------------------------------------- turn banner (step by step) */
+
+.turn-banner {
+  margin: 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--nav-dark);
+  color: var(--on-nav);
+}
+.turn-live {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.icon-tile.lime {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--accent-lime);
+  color: var(--on-lime);
+}
+.turn-eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent-lime);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.turn-text {
+  margin: 0;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+}
+.turn-conf,
+.turn-note {
+  margin: 6px 0 0;
+  color: var(--nav-label);
+  font-size: 13px;
+  line-height: 18px;
+}
+.turn-note {
+  margin-top: 12px;
+}
+.turn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.turn-banner button {
+  background: transparent;
+  color: var(--on-nav);
+  border-color: var(--nav-label);
+}
+.turn-banner button.lime {
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
+  color: var(--on-lime);
+}
+.turn-banner button[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.turn-banner :focus-visible {
+  outline-color: var(--accent-lime);
+}
+
+/* ---------------------------------------------------------------- steps */
+
+.steps-card .card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.steps-card h3 {
+  margin: 0;
+}
 .step-list {
-  padding-left: 1.75rem;
+  list-style: none;
+  counter-reset: step;
+  margin: 12px 0 0;
+  padding: 0;
 }
 .step {
-  padding: 0.5rem 0.25rem 0.75rem;
-  border-bottom: 1px solid var(--line);
+  counter-increment: step;
+  position: relative;
+  padding: 12px 8px 12px 48px;
+  border-top: 1px solid var(--border);
+  border-radius: 12px;
+}
+/* The step number, drawn as a lime disc; the "Highlight step n" button also says the number. */
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-lime);
+  color: var(--on-lime);
+  font-weight: 700;
+  font-size: 14px;
 }
 .step.selected {
-  outline: 3px solid var(--blue);
-  outline-offset: 2px;
+  background: var(--primary-tint);
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 .step-text {
-  margin: 0 0 0.25rem;
-  font-size: 1.05rem;
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 24px;
 }
 .step-conf {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
   align-items: center;
-  margin: 0 0 0.25rem;
-  color: var(--ink);
+  margin: 0 0 4px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 18px;
 }
 .swatch {
   flex: none;
 }
-
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+}
 .link-button {
   background: none;
   border: none;
-  padding: 0.25rem 0;
-  min-height: 24px;
-  color: var(--blue);
+  padding: 0;
+  min-height: 44px;
+  color: var(--primary);
   text-decoration: underline;
-  font: inherit;
-  font-size: 0.95rem;
+  text-underline-offset: 0.15em;
+  font-weight: 400;
+  font-size: 14px;
   cursor: pointer;
 }
 .link-button[aria-pressed='true'] {
   font-weight: 700;
 }
-@media (prefers-color-scheme: dark) {
-  .link-button {
-    color: var(--ink);
-  }
+.blocked-here {
+  color: var(--danger);
+  border-color: var(--danger);
+  font-size: 14px;
 }
 
+.report-form {
+  border: 1px solid var(--control-border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 0 0 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.report-form h3 {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------- route map */
+
+.map-wrap {
+  position: relative;
+}
+.map-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-lime);
+  color: var(--on-lime);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
 .route-map {
-  height: min(65vh, 36rem);
+  height: min(60vh, 34rem);
 }
 .nav-net {
   fill: none;
-  stroke: var(--line);
-  stroke-width: 1.5;
+  stroke: var(--map-path);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 .nav-route,
@@ -105,35 +385,33 @@
   stroke-linejoin: round;
 }
 .nav-route-casing {
-  stroke: var(--bg);
-  stroke-width: 11;
+  stroke: var(--map-path);
+  stroke-width: 12;
   stroke-linecap: round;
 }
 .nav-route {
+  stroke: var(--primary-route);
   stroke-width: 6;
 }
 .nav-route-verified {
-  stroke: var(--route-verified);
   stroke-linecap: round;
 }
 .nav-route-estimated {
-  stroke: var(--route-estimated);
   stroke-dasharray: 12 7;
   stroke-linecap: butt;
 }
 .nav-route-unknown {
-  stroke: var(--route-unknown);
   stroke-dasharray: 0.1 10;
   stroke-linecap: round;
 }
 .nav-route-selected {
   stroke: var(--ink);
   stroke-width: 22;
-  stroke-opacity: 0.3;
+  stroke-opacity: 0.25;
   stroke-linecap: round;
 }
 .step-dot circle {
-  fill: var(--bg);
+  fill: var(--surface);
   stroke: var(--ink);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
@@ -144,31 +422,24 @@
   font-family: var(--font);
 }
 .step-dot.selected circle {
-  fill: var(--blue);
-  stroke: var(--bg);
+  fill: var(--primary);
+  stroke: var(--surface);
 }
 .step-dot.selected text {
-  fill: #ffffff;
+  fill: var(--on-primary);
 }
-
-.step-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  align-items: center;
+.route-map .place-end circle {
+  fill: var(--primary);
+  stroke: var(--map-path);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
 }
-.blocked-here {
-  min-height: 44px;
+.route-map .place-end rect {
+  fill: var(--primary);
+}
+.route-map .place-end text {
+  fill: var(--on-primary);
+  stroke: none;
   font-weight: 700;
-  border: 2px solid var(--ink);
-}
-.report-form {
-  border: 2px solid var(--ink);
-  border-radius: 6px;
-  padding: 0.75rem 1rem;
-  margin: 1rem 0;
-  background: var(--panel);
-}
-.report-form h3 {
-  margin-top: 0;
+  font-family: var(--font);
 }

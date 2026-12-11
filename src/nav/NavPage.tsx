@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { download } from '../app/download';
+import { Alert, ArrowUp, Check, Crossing, Device, Flag, Info, Play, Route, Steps, TurnBack, TurnLeft, TurnRight } from '../app/icons';
 import { useSite } from '../app/site-context';
 import { SitePicker } from '../app/SitePicker';
 import { localToday, type LoadedPack } from '../app/sites';
@@ -9,7 +10,7 @@ import { auditToCsv } from '../core/audit-csv';
 import { barrierTypeInfo } from '../core/barrier-types';
 import { barrierNumbers, mapModel, packIsSimulated } from '../core/dashboard';
 import { locationIsGuess, locationToConfirm } from '../core/places';
-import { endNearSnap, navigate, NAV_DEFAULTS, type NavEnd, type NavOptions, type NavResult } from '../core/directions';
+import { endNearSnap, navigate, NAV_DEFAULTS, type NavEnd, type NavOptions, type NavResult, type Step } from '../core/directions';
 import { buildMetricsContext } from '../core/metrics';
 import {
   addBlock,
@@ -64,6 +65,34 @@ interface Shown {
 
 const keyOf = (ids: ReadonlySet<string>) => [...ids].sort().join(' ');
 
+/** The arrow for a step in the turn banner; the instruction text always says the same in words. */
+function StepIcon({ step }: { step: Step }) {
+  if (step.kind === 'arrive') return <Flag size={28} />;
+  if (step.kind === 'steps') return <Steps size={28} />;
+  if (step.kind === 'cross') return <Crossing size={28} />;
+  switch (step.turn) {
+    case 'slight_left':
+    case 'left':
+    case 'sharp_left':
+      return <TurnLeft size={28} />;
+    case 'slight_right':
+    case 'right':
+    case 'sharp_right':
+      return <TurnRight size={28} />;
+    case 'back':
+      return <TurnBack size={28} />;
+    default:
+      return <ArrowUp size={28} />;
+  }
+}
+
+/** Barriers the route passes that still affect this person (their effect is not "none"), once each. */
+function barriersOnRoute(nav: NavResult) {
+  const seen = new Map<string, Step['barriers'][number]>();
+  for (const s of nav.steps) for (const b of s.barriers) if (b.effect !== 'none' && !seen.has(b.barrierId)) seen.set(b.barrierId, b);
+  return [...seen.values()];
+}
+
 function RouteView({ loaded }: { loaded: LoadedPack }) {
   const { pack, snap } = loaded;
   const ctx = useMemo(() => buildMetricsContext({ ...pack, config: pack.profiles, bbox: pack.meta.bbox }), [pack]);
@@ -92,7 +121,11 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   const [formError, setFormError] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [speaking, setSpeaking] = useState(false);
+  /** Step-by-step mode: the turn banner shows step `selected`, moved on by hand (no GPS tracking). */
+  const [guiding, setGuiding] = useState(false);
   const resultHeading = useRef<HTMLHeadingElement>(null);
+  const turnRef = useRef<HTMLParagraphElement>(null);
+  const startRef = useRef<HTMLButtonElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => () => stopSpeaking(), []);
@@ -136,6 +169,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     setFormError(null);
     setShown({ req: { from, to, opts, blocksKey: keyOf(personal) }, nav: navigate(ctx, end(from), end(to), { ...opts, personalBlocked: personal }) });
     setSelected(null);
+    setGuiding(false);
     setReport(null);
     setReportNote(null);
     focusResult();
@@ -155,6 +189,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     setReport({ blockId: block.id, stepNumber: i + 1, step });
     setReportNote(null);
     setSelected(null);
+    setGuiding(false);
     focusResult();
   };
 
@@ -181,11 +216,20 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   };
 
   const nav = shown?.nav;
+  const startGuide = () => {
+    setGuiding(true);
+    setSelected(0);
+    requestAnimationFrame(() => turnRef.current?.focus());
+  };
+  const endGuide = () => {
+    setGuiding(false);
+    requestAnimationFrame(() => startRef.current?.focus());
+  };
   const fixable = (id: string) => pack.barriers.find((b) => b.id === id)?.fix != null;
 
   return (
     <>
-      <form onSubmit={submit} noValidate aria-labelledby="plan-h">
+      <form onSubmit={submit} noValidate aria-labelledby="plan-h" className="card plan-form">
         <h2 id="plan-h">Plan a route</h2>
         {formError && (
           <p className="notice problem" role="alert" tabIndex={-1} ref={errorRef}>
@@ -259,6 +303,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
 
         <div className="actions">
           <button type="submit" className="primary">
+            <Route size={18} />
             Find route
           </button>
           <button
@@ -280,9 +325,17 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
 
       {nav && (
         <section aria-labelledby="route-h" className="nav-result">
-          <h2 id="route-h" tabIndex={-1} ref={resultHeading}>
-            Route from {nav.from} to {nav.to}, for {PROFILE_LABEL[nav.profile].toLowerCase()}
-          </h2>
+          <div className="route-head">
+            {/* Read as one sentence; shown as the destination in large type, with "From …" under it (hidden from screen readers, which hear it first). */}
+            <h2 id="route-h" tabIndex={-1} ref={resultHeading}>
+              <span className="visually-hidden">Route from {nav.from} to </span>
+              <span className="route-to">{nav.to}</span>
+              <span className="route-for">, for {PROFILE_LABEL[nav.profile].toLowerCase()}</span>
+            </h2>
+            <p className="route-from" aria-hidden="true">
+              From {nav.from}
+            </p>
+          </div>
 
           {shown &&
             [...new Set([shown.req.from, shown.req.to])]
@@ -343,67 +396,177 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
             </div>
           )}
 
-          {nav.summary && (
-            <>
-              <ul className="route-summary">
-                <li>
-                  <strong>{km(nav.summary.lengthM)}</strong>, about {nav.summary.minutes} min at {NAV_DEFAULTS.walkingSpeedMps.value} m/s (a placeholder speed; yours may differ).
-                </li>
-                <li>
-                  {nav.summary.crossings} {nav.summary.crossings === 1 ? 'road crossing' : 'road crossings'}.
-                </li>
-                {blocks.blocks.length > 0 && (
-                  <li>
-                    Avoids {blocks.blocks.length} {blocks.blocks.length === 1 ? 'path' : 'paths'} you marked blocked (listed below).
-                  </li>
-                )}
-                <li>
-                  How well this route is known: {Math.round(nav.summary.shares.verified * 100)}% verified on foot, {Math.round(nav.summary.shares.estimated * 100)}% estimated,{' '}
-                  {Math.round(nav.summary.shares.unknown * 100)}% unknown.
-                </li>
-              </ul>
-              {canSpeak() && (
-                <div className="actions">
-                  <button
-                    type="button"
-                    aria-pressed={speaking}
-                    onClick={() => {
-                      if (speaking) {
-                        stopSpeaking();
-                        setSpeaking(false);
-                      } else {
-                        setSpeaking(true);
-                        speak(
-                          nav.steps.map((s, i) => `Step ${i + 1}. ${s.text} ${s.confidenceText}`),
-                          () => setSpeaking(false),
-                        );
-                      }
-                    }}
-                  >
-                    Read the steps aloud
-                  </button>
+          {nav.summary &&
+            (() => {
+              const summary = nav.summary;
+              const onRoute = barriersOnRoute(nav);
+              const allVerified = summary.shares.verified >= 1 && onRoute.length === 0 && !nav.blocked;
+              const current = selected === null ? null : nav.steps[selected];
+              const last = nav.steps.length - 1;
+              return (
+                <div className="nav-layout">
+                  <div className="nav-main">
+                    <div className="card route-card">
+                      {/* The same figures are in the first line of the list below, with the speed they assume. */}
+                      <p className="eta" aria-hidden="true">
+                        <span className="eta-time">{summary.minutes} min</span>
+                        <span className="badge eta-dist">{km(summary.lengthM)}</span>
+                      </p>
+                      <ul className="route-summary">
+                        <li className="sum-row muted">
+                          <span className="icon-tile">
+                            <Route size={18} />
+                          </span>
+                          <span>
+                            <strong>{km(summary.lengthM)}</strong>, about {summary.minutes} min at {NAV_DEFAULTS.walkingSpeedMps.value} m/s (a placeholder speed; yours may differ).
+                          </span>
+                        </li>
+                        <li className="sum-row">
+                          <span className={allVerified ? 'icon-tile success' : 'icon-tile'}>{allVerified ? <Check size={18} /> : <Info size={18} />}</span>
+                          <span>
+                            How well this route is known: {Math.round(summary.shares.verified * 100)}% verified on foot, {Math.round(summary.shares.estimated * 100)}% estimated,{' '}
+                            {Math.round(summary.shares.unknown * 100)}% unknown.
+                          </span>
+                        </li>
+                        {nav.steps[0] && (
+                          <li className="sum-row">
+                            <span className="icon-tile">
+                              <StepIcon step={nav.steps[0]} />
+                            </span>
+                            <span>First step: {nav.steps[0].text}</span>
+                          </li>
+                        )}
+                        <li className="sum-row">
+                          <span className="icon-tile">
+                            <Crossing size={18} />
+                          </span>
+                          <span>
+                            {summary.crossings} {summary.crossings === 1 ? 'road crossing' : 'road crossings'}.
+                          </span>
+                        </li>
+                        {onRoute.length > 0 && (
+                          <li className="sum-row alert">
+                            <span className="icon-tile danger">
+                              <Alert size={18} />
+                            </span>
+                            <span>
+                              Passes {onRoute.length} recorded {onRoute.length === 1 ? 'barrier' : 'barriers'}: {onRoute.map((b) => `${b.label} (#${b.number})`).join(', ')}. The
+                              steps say where.
+                            </span>
+                          </li>
+                        )}
+                        {blocks.blocks.length > 0 && (
+                          <li className="sum-row alert">
+                            <span className="icon-tile danger">
+                              <Alert size={18} />
+                            </span>
+                            <span>
+                              Avoids {blocks.blocks.length} {blocks.blocks.length === 1 ? 'path' : 'paths'} you marked blocked (listed below).
+                            </span>
+                          </li>
+                        )}
+                      </ul>
+                      <p className="offline-line">
+                        <Device size={16} />
+                        Worked out on this device. Nothing about your trip is sent anywhere.
+                      </p>
+                      {!guiding && (
+                        <button type="button" className="primary wide" ref={startRef} onClick={startGuide}>
+                          <Play size={18} />
+                          Start step by step
+                        </button>
+                      )}
+                    </div>
+
+                    {guiding && current && (
+                      <section className="turn-banner" aria-label="Current step">
+                        <div className="turn-live" aria-live="polite">
+                          <span className="icon-tile lime">
+                            <StepIcon step={current} />
+                          </span>
+                          <div>
+                            <p className="turn-eyebrow">
+                              Step {selected! + 1} of {nav.steps.length}
+                              {current.kind !== 'arrive' ? ` · ${km(current.distanceM)}` : ''}
+                            </p>
+                            <p className="turn-text" tabIndex={-1} ref={turnRef}>
+                              {current.text}
+                            </p>
+                            {current.kind !== 'arrive' && <p className="turn-conf">{current.confidenceText}</p>}
+                          </div>
+                        </div>
+                        <p className="turn-note">Moves on only when you press "Next step": it does not track where you are.</p>
+                        <div className="turn-actions">
+                          <button type="button" aria-disabled={selected === 0} onClick={() => selected! > 0 && setSelected(selected! - 1)}>
+                            Previous step
+                          </button>
+                          {selected! < last ? (
+                            <button type="button" className="lime" onClick={() => setSelected(selected! + 1)}>
+                              Next step
+                            </button>
+                          ) : (
+                            <button type="button" className="lime" onClick={endGuide}>
+                              Finish
+                            </button>
+                          )}
+                          <button type="button" onClick={endGuide}>
+                            End step by step
+                          </button>
+                        </div>
+                      </section>
+                    )}
+
+                    <div className="card steps-card">
+                      <div className="card-head">
+                        <h3>Steps</h3>
+                        {canSpeak() && (
+                          <button
+                            type="button"
+                            aria-pressed={speaking}
+                            onClick={() => {
+                              if (speaking) {
+                                stopSpeaking();
+                                setSpeaking(false);
+                              } else {
+                                setSpeaking(true);
+                                speak(
+                                  nav.steps.map((s, i) => `Step ${i + 1}. ${s.text} ${s.confidenceText}`),
+                                  () => setSpeaking(false),
+                                );
+                              }
+                            }}
+                          >
+                            Read the steps aloud
+                          </button>
+                        )}
+                      </div>
+                      <p className="hint" id="blocked-here-hint">
+                        "Blocked here" avoids that step's paths in your routes, on this device only, and finds a new route from where the step starts.
+                      </p>
+                      <StepList nav={nav} selected={selected} onSelect={setSelected} onBlocked={blockedHere} />
+                    </div>
+                  </div>
+
+                  <div className="card map-card">
+                    <h3>Map</h3>
+                    <div className="map-wrap">
+                      {allVerified && (
+                        <p className="map-pill">
+                          <Check size={16} />
+                          {nav.profile === 'wheelchair' ? 'Step-free route, checked on foot' : 'Every part checked on foot'}
+                        </p>
+                      )}
+                      <RouteMap pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} />
+                    </div>
+                  </div>
                 </div>
-              )}
-              <div className="nav-layout">
-                <div>
-                  <h3>Steps</h3>
-                  <p className="hint" id="blocked-here-hint">
-                    "Blocked here" avoids that step's paths in your routes, on this device only, and finds a new route from where the step starts.
-                  </p>
-                  <StepList nav={nav} selected={selected} onSelect={setSelected} onBlocked={blockedHere} />
-                </div>
-                <div>
-                  <h3>Map</h3>
-                  <RouteMap pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} />
-                </div>
-              </div>
-            </>
-          )}
+              );
+            })()}
         </section>
       )}
 
       {blocks.blocks.length > 0 && (
-        <section aria-labelledby="my-blocks-h">
+        <section aria-labelledby="my-blocks-h" className="card">
           <h2 id="my-blocks-h">Paths you marked blocked</h2>
           <p className="hint">
             Kept on this device only and used in your routes, never in the owner dashboard's figures. Remove one when the way is clear again.
@@ -442,11 +605,16 @@ export function NavPage() {
   const { state } = useSite();
   return (
     <>
-      <p className="notice decision-aid">
-        <strong>A decision aid, not a guide for travelling alone.</strong> Routes come from a partial audit and map data. Parts marked unknown have
-        not been checked by anyone, and conditions change (works, parked cars, closed doors). Check the route yourself or with someone you trust
-        before relying on it.
-      </p>
+      <div className="notice decision-aid">
+        <span className="icon-tile">
+          <Alert size={18} />
+        </span>
+        <p>
+          <strong>A decision aid, not a guide for travelling alone.</strong> Routes come from a partial audit and map data. Parts marked unknown have
+          not been checked by anyone, and conditions change (works, parked cars, closed doors). Check the route yourself or with someone you trust
+          before relying on it.
+        </p>
+      </div>
       {state.status === 'loading' && <p role="status">Loading the site data…</p>}
       {state.status === 'error' && (
         <p className="notice problem" role="alert">

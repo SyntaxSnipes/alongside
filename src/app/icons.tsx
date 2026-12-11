@@ -139,3 +139,52 @@ export const Info = ({ size }: P) => (
     <path d="M12 11v5M12 8v.01" />
   </Svg>
 );
+
+// Direction arrows for the turn banner (the instruction text says the same in words).
+export const ArrowUp = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M12 20V5" />
+    <path d="M6 11l6-6 6 6" />
+  </Svg>
+);
+export const TurnLeft = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M17 20v-7a4 4 0 0 0-4-4H5" />
+    <path d="M9 5L5 9l4 4" />
+  </Svg>
+);
+export const TurnRight = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M7 20v-7a4 4 0 0 1 4-4h8" />
+    <path d="M15 5l4 4-4 4" />
+  </Svg>
+);
+export const TurnBack = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M9 20V9a4 4 0 0 1 8 0v3" />
+    <path d="M13 9l4 4 4-4" />
+  </Svg>
+);
+export const Flag = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M5 21V4" />
+    <path d="M5 4h11l-2 4 2 4H5" />
+  </Svg>
+);
+export const Play = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M8 5l11 7-11 7z" />
+  </Svg>
+);
+export const Camera = ({ size }: P) => (
+  <Svg size={size}>
+    <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+    <circle cx="12" cy="13" r="3.5" />
+  </Svg>
+);
+export const Device = ({ size }: P) => (
+  <Svg size={size}>
+    <rect x="7" y="3" width="10" height="18" rx="2" />
+    <path d="M11 18h2" />
+  </Svg>
+);

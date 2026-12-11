@@ -26,8 +26,20 @@ export const ROUTES: Record<RouteId, RouteInfo> = {
     eyebrow: '{site} / Access audit',
     description: 'Which fixes open the most key trips per dirham, for wheelchair users and blind or low-vision people.',
   },
-  nav: { id: 'nav', title: 'Find a route', navLabel: 'Find a route' },
-  audit: { id: 'audit', title: 'Field audit', navLabel: 'Field audit' },
+  nav: {
+    id: 'nav',
+    title: 'Find a route',
+    navLabel: 'Find a route',
+    eyebrow: 'ButterflyNAV / Directions',
+    description: 'Step-by-step routes for wheelchair users and blind or low-vision people, with how well each part of the route is known.',
+  },
+  audit: {
+    id: 'audit',
+    title: 'Field audit',
+    navLabel: 'Field audit',
+    eyebrow: 'ButterflyNAV / Field audit',
+    description: 'Record barriers and stretches checked clear, on site or from a desk audit. Records stay on this phone until you export them.',
+  },
   not_found: { id: 'not_found', title: 'Page not found' },
 };
 

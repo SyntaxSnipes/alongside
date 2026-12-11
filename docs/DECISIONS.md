@@ -592,3 +592,47 @@ estimated).
   Outcomes in the trip table are worded badges ("Passable", "Blocked: detour too long"); the word is the meaning.
 - **axe "needs review" items** (not violations) are text on the SVG map and text clipped in the scrolling tables,
   where axe cannot find the background. Their colours are token pairs checked by `npm run contrast`.
+
+## 2026-12-10: Prompt A, pages 2 and 3: /nav and /audit
+
+- **One route colour.** Our three route colours (green, amber, red) measured 5.6–5.8:1 on the new light map
+  (`#EBEDF0`), under the spec's 6.5:1 for route lines. The route is now one colour, `--primary-route` (`#5335A9`
+  light, 7.3:1; `#B9A6FF` dark, 6.9:1), as the spec suggests. How well each part is known was never carried by
+  colour alone: the line pattern (solid / dashed / dotted), the legend and the words in each step carry it, and
+  they are unchanged. Rejected: darkening the three colours (they would also have needed red and green to be told
+  apart, which many colour-blind people cannot do).
+- **Map paths:** white on the light map; in dark mode they are darker than the land (`#1A1436`), because a lighter
+  path under the route measured only 5.05:1 against the route line. Paths are decoration; the route is what must
+  stand out. Both route-on-path pairs are in `npm run contrast` (now 94 pairs).
+- **Destination as the heading, still read as one sentence.** The h2 shows the destination large, then ", for
+  wheelchair users" smaller on the same line; "Route from <start> to" is hidden text at its start, so screen
+  readers hear the same sentence as before and it still takes focus. The "From <start>" line under it is hidden
+  from screen readers (they already heard it). The page h1 stays "Find a route", the menu label, so every page's
+  h1 matches its link.
+- **Route summary card:** big time plus a distance pill (hidden from screen readers: the first row says the same
+  with the placeholder speed it assumes), then rows for confidence, the first step, crossings, and red alert rows
+  for recorded barriers the route passes and for paths the person marked blocked. The check icon appears only when
+  every part is verified; otherwise an info icon.
+- **"Step-free route" pill** on the map only when every part is verified for the chosen group, no recorded barrier
+  is passed and the route is usable. Its words say it was checked on foot. With today's data it never appears.
+- **"Start step by step" and the turn banner.** The spec's turn banner shows "IN 80 METERS", which needs live
+  position tracking; we do not track position, and a decision aid should not pretend to. The banner shows "Step 2
+  of 14 · 15 m", the step's words and its confidence, and says it "moves on only when you press Next step". It
+  uses the same selected step as "Highlight step n", so the map and the list follow it. Focus goes to the
+  instruction on start; later steps are announced by a polite live region, and focus stays on "Next step".
+  "Previous step" on the first step is `aria-disabled` rather than `disabled`, so focus is not lost.
+- **Start and end on the map** are filled pills (on-primary text on primary) with a dot on the path, drawn last so
+  they sit above the step numbers and clamped inside the map. SVG cannot measure text, so pill width is estimated
+  from the number of characters.
+- **/audit: what each spec part became.** Location card → the site being audited and the path-data status (no
+  "Change" link: the audit page records for one fixed site). Two choice tiles → the existing "Record a barrier" and
+  "Record a checked stretch" buttons, as tiles with icon, title and one-line description; they open a form, so they
+  have no selected state. Category chips → the "what was checked" boxes: a real checkbox spread invisibly over each
+  chip, and a ticked chip shows a check mark as well as the fill. The barrier type stays a select (13 types, and
+  each shows its definition). Privacy note → what is true: records and photos stay on the phone until exported,
+  photos never leave it, no names in notes. Save bar → "Save barrier" / "Save checked stretch" with Cancel and
+  "Saves on this phone. No connection needed."; on phones it stays at the bottom while the form scrolls, and
+  `scroll-padding-bottom` keeps a focused field from hiding under it (WCAG 2.4.11).
+- **The audit h1 stays "Field audit"**, not the spec's "Audit a place": it matches the menu link, and the page
+  records stretches as well as places.
+- **Radio buttons and checkboxes keep 24 px** when their label wraps (they were shrinking).

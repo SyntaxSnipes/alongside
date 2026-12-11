@@ -20,7 +20,8 @@ interface Props {
 
 export function StepList({ nav, selected, onSelect, onBlocked }: Props) {
   return (
-    <ol className="step-list">
+    // role="list": Safari drops list semantics from a list styled with list-style: none.
+    <ol className="step-list" role="list">
       {nav.steps.map((s, i) => (
         <li key={i} className={selected === i ? 'step selected' : 'step'}>
           <p className="step-text">{s.text}</p>

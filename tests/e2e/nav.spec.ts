@@ -53,6 +53,39 @@ test('finds a route and gives it as text steps, a summary and a map', async ({ p
   await expect(page.locator('.route-map .nav-route-selected')).toHaveCount(1);
 });
 
+test('"Start step by step" shows one step at a time in the turn banner, moved on by hand', async ({ page }) => {
+  await open(page);
+  await find(page, 'Dorm A (dorm)', 'Library (library)', 'Blind or low-vision people');
+  await page.getByRole('button', { name: 'Start step by step' }).click();
+
+  const banner = page.getByRole('region', { name: 'Current step' });
+  await expect(banner).toContainText('Step 1 of 4 · 200 m');
+  await expect(banner.locator('.turn-text')).toHaveText('Start at Dorm A. Head east along the footpath for 200 m.');
+  await expect(banner.locator('.turn-text')).toBeFocused();
+  await expect(banner).toContainText('it does not track where you are');
+  // The step shown is the one highlighted on the map and in the list.
+  await expect(page.locator('.route-map .nav-route-selected')).toHaveCount(1);
+  await expect(page.locator('.step-list > li').first()).toHaveClass(/selected/);
+
+  await banner.getByRole('button', { name: 'Next step' }).click();
+  await expect(banner).toContainText('Step 2 of 4');
+  await expect(banner.getByRole('button', { name: 'Next step' })).toBeFocused();
+  await banner.getByRole('button', { name: 'Previous step' }).click();
+  await expect(banner).toContainText('Step 1 of 4');
+  // On the first step "Previous" is marked disabled but keeps focus (a disabled button would drop it).
+  const prev = banner.getByRole('button', { name: 'Previous step' });
+  await expect(prev).toHaveAttribute('aria-disabled', 'true');
+  await expect(prev).toBeFocused();
+  await prev.press('Enter');
+  await expect(banner).toContainText('Step 1 of 4');
+
+  for (let i = 0; i < 3; i++) await banner.getByRole('button', { name: 'Next step' }).click();
+  await expect(banner).toContainText('Step 4 of 4');
+  await banner.getByRole('button', { name: 'Finish' }).click();
+  await expect(banner).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Start step by step' })).toBeFocused();
+});
+
 test('a blocked route says why and links to the fix on the owner dashboard', async ({ page }) => {
   await open(page);
   await find(page, 'Dorm A (dorm)', 'Library (library)', 'Wheelchair users');

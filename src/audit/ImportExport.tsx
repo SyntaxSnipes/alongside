@@ -66,7 +66,7 @@ export function ImportExport({ file, bbox, initials, onMerged }: Props) {
   };
 
   return (
-    <section aria-labelledby="share-title">
+    <section aria-labelledby="share-title" className="card">
       <h2 id="share-title">Share and combine records</h2>
       <p>Send your file to whoever is building the site pack. Photos stay on this phone; their file names are exported.</p>
       <div className="actions">

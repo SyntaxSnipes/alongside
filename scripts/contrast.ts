@@ -54,6 +54,13 @@ export const PAIRS: readonly [string, string, Kind, string][] = [
   ['marker-stroke', 'yel', 'ui', 'owner map: barrier marker outline against its yellow fill'],
   ['map-today', 'map-land', 'route', 'owner map: trip route today'],
   ['map-plan', 'map-land', 'route', 'owner map: trip route with the plan'],
+  ['primary-route', 'map-land', 'route', 'route page: the route line on the map'],
+  ['primary-route', 'map-path', 'route', 'route page: the route line where it runs over a mapped path'],
+  ['primary-route', 'surface', 'route', 'route page: line-pattern swatch beside each step'],
+  ['on-nav', 'nav-dark', 'text', 'turn banner: instruction and buttons'],
+  ['nav-label', 'nav-dark', 'ui', 'turn banner: button borders'],
+  ['success', 'surface', 'text', 'route summary and audit: success text in cards'],
+  ['ink-muted', 'primary-tint-2', 'text', 'audit: helper text in the location card'],
 ];
 
 /** Custom properties of the first block matching `selector`, e.g. ":root {" or ":root[data-theme='dark'] {". */

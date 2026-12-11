@@ -4,7 +4,9 @@ import { buildBarrier, emptyBarrierForm, type BarrierForm, type EntryContext, ty
 import type { BarrierObservation, BarrierType } from '../core/schema';
 import type { PackState } from '../app/sites';
 import { ErrorSummary, FieldMessage, errorOf } from './ErrorSummary';
+import { Camera } from '../app/icons';
 import { LocationFields } from './LocationFields';
+import { SaveBar } from './SaveBar';
 import { VerificationFields } from './VerificationFields';
 
 const MEASURE_LABELS: Record<MeasureField, { label: string; hint: string }> = {
@@ -50,7 +52,7 @@ export function BarrierEntry({ ctx, id, siteId, graph, maxSnapM, onSave, onCance
   };
 
   return (
-    <form onSubmit={submit} noValidate aria-labelledby="barrier-form-title">
+    <form onSubmit={submit} noValidate aria-labelledby="barrier-form-title" className="card audit-form">
       <h2 id="barrier-form-title">Record a barrier ({id})</h2>
       <ErrorSummary errors={errors} attempt={attempt} />
 
@@ -157,17 +159,13 @@ export function BarrierEntry({ ctx, id, siteId, graph, maxSnapM, onSave, onCance
         <label htmlFor="photo">
           Photo (optional) <span className="hint">kept on this phone only; not included in exports</span>
         </label>
-        <input id="photo" type="file" accept="image/*" capture="environment" onChange={(e) => setPhoto(e.target.files?.[0])} />
+        <div className="file-field">
+          <Camera size={20} />
+          <input id="photo" type="file" accept="image/*" capture="environment" onChange={(e) => setPhoto(e.target.files?.[0])} />
+        </div>
       </div>
 
-      <div className="actions">
-        <button type="submit" className="primary">
-          Save barrier
-        </button>
-        <button type="button" onClick={onCancel}>
-          Cancel
-        </button>
-      </div>
+      <SaveBar label="Save barrier" onCancel={onCancel} />
     </form>
   );
 }

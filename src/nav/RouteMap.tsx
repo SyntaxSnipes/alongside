@@ -23,6 +23,33 @@ const ORDER: Confidence[] = ['unknown', 'estimated', 'verified'];
  * solid = verified, dashed = estimated, dotted = unknown (colour is extra, never the only cue).
  * Numbered circles mark where each step starts, matching the numbered list of steps.
  */
+/**
+ * Start or end of the route: a dot on the path and a filled pill with its name above it. Pills on
+ * the right half of the map run leftwards, so they stay inside it. SVG cannot measure text, so the
+ * pill's width is estimated from the number of characters (generous for Atkinson Hyperlegible bold).
+ */
+function PlacePill({ xy, label, r, leftward, view }: { xy: XY; label: string; r: number; leftward: boolean; view: Bounds }) {
+  const fs = r * 1.1;
+  const padX = r * 0.7;
+  const ph = fs * 1.8;
+  const edge = r * 0.3;
+  const pw = Math.min(label.length * fs * 0.62 + 2 * padX, view.maxX - view.minX - 2 * edge);
+  const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
+  // Beside the point, then pushed back inside the map if it would cross an edge.
+  const px = clamp(leftward ? xy[0] + r * 0.6 - pw : xy[0] - r * 0.6, view.minX + edge, view.maxX - edge - pw);
+  const above = xy[1] - r * 0.9 - ph;
+  const py = above < view.minY + edge ? xy[1] + r * 0.9 : above;
+  return (
+    <g className="place-end">
+      <circle cx={xy[0]} cy={xy[1]} r={r * 0.55} />
+      <rect x={px} y={py} width={pw} height={ph} rx={ph / 2} />
+      <text x={px + pw / 2} y={py + ph / 2 + fs * 0.36} fontSize={fs} textAnchor="middle">
+        {label}
+      </text>
+    </g>
+  );
+}
+
 export function RouteMap({ pack, ctx, model, nav, selected }: Props) {
   const route = nav.route!;
   const profile = nav.profile;
@@ -80,23 +107,6 @@ export function RouteMap({ pack, ctx, model, nav, selected }: Props) {
             )
           );
         })}
-        {[
-          { xy: startXY, label: `Start: ${nav.from}` },
-          { xy: endXY, label: `End: ${nav.to}` },
-        ].map((e) => (
-          <g key={e.label} className="place-end">
-            <rect x={e.xy[0] - r * 0.5} y={e.xy[1] - r * 0.5} width={r} height={r} />
-            {/* Labels on the right half run leftwards, so they stay inside the map. */}
-            <text
-              x={e.xy[0] > view.minX + w / 2 ? e.xy[0] - r : e.xy[0] + r}
-              y={e.xy[1] - r}
-              fontSize={r * 1.1}
-              textAnchor={e.xy[0] > view.minX + w / 2 ? 'end' : 'start'}
-            >
-              {e.label}
-            </text>
-          </g>
-        ))}
         {nav.steps.map((s, i) => {
           const xy = model.nodeXY.get(s.atNodeId);
           if (!xy || s.kind === 'arrive') return null;
@@ -109,6 +119,13 @@ export function RouteMap({ pack, ctx, model, nav, selected }: Props) {
             </g>
           );
         })}
+        {/* Last, so the start and end names sit on top of the step numbers. */}
+        {[
+          { xy: startXY, label: `Start: ${nav.from}` },
+          { xy: endXY, label: `End: ${nav.to}` },
+        ].map((e) => (
+          <PlacePill key={e.label} xy={e.xy} label={e.label} r={r} leftward={e.xy[0] > view.minX + w / 2} view={view} />
+        ))}
       </svg>
       <figcaption>
         <ul className="legend">

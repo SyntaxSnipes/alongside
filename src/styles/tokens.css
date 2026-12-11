@@ -30,6 +30,7 @@
   --control-border: #7d7a90;
   --placeholder: #6a677c;
   --map-land: #ebedf0;
+  --map-path: #ffffff;
   --map-park: #dcebcd;
   --map-water: #d4e5f5;
   /* Bar ramp, darkest = largest. Graphics only: every bar has its number beside it. */
@@ -89,6 +90,7 @@
     --control-border: #8a84ad;
     --placeholder: #a49dc2;
     --map-land: #2a2350;
+    --map-path: #1a1436;
     --map-park: #22351f;
     --map-water: #1c2c48;
     --chart-1: #c4b5fd;
@@ -135,6 +137,7 @@
   --control-border: #8a84ad;
   --placeholder: #a49dc2;
   --map-land: #2a2350;
+  --map-path: #1a1436;
   --map-park: #22351f;
   --map-water: #1c2c48;
   --chart-1: #c4b5fd;

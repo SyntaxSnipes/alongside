@@ -104,3 +104,9 @@ Each entry says what is unknown, why it matters, and how to close it.
 ## Restyle (Prompt A)
 
 - **Screenshots and axe ran in desktop Chromium only** (390 × 844 and 1336 × 904 viewports), not on real phones.
+- **Step-by-step mode is untested with screen readers.** It relies on a polite live region for each new step;
+  NVDA, VoiceOver and TalkBack may read it differently. Try it with at least one before the demo.
+- **The sticky save bar on /audit is untested on a real phone keyboard.** With the on-screen keyboard open, the bar
+  and the keyboard together may cover the field being typed in, even with the scroll padding.
+- **The single route colour relies on line patterns** to show verified / estimated / unknown. Nobody with low
+  vision has said whether the dotted and dashed patterns are easy to tell apart at phone size.

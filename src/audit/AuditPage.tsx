@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AUDIT_DEFAULTS } from '../core/audit-config';
 import { addCheck, addObservation, nextRecordId, removeRecord } from '../core/audit-entry';
 import type { AuditFile } from '../core/schema';
+import { Alert, Check, Pin, Shield } from '../app/icons';
 import { SITES, localToday, usePack, type SiteInfo } from '../app/sites';
 import { BarrierEntry } from './BarrierEntry';
 import { CheckEntry } from './CheckEntry';
@@ -61,19 +62,27 @@ export function AuditPage() {
 
   return (
     <>
-      <p>
-        Site: <strong>{site.name}</strong>.{' '}
-        {graph.status === 'ready' && `Path data ready (${graph.data.pack.edges.length.toLocaleString('en')} paths).`}
-        {graph.status === 'loading' && 'Loading path data…'}
-        {graph.status === 'error' && `Path data could not be loaded: ${graph.message}. You can still record; locations are checked later.`}
-      </p>
+      <div className="loc-card">
+        <span className="icon-tile">
+          <Pin size={20} />
+        </span>
+        <div>
+          <p className="loc-label">Site being audited</p>
+          <p className="loc-name">{site.name}</p>
+          <p className="loc-status">
+            {graph.status === 'ready' && `Path data ready (${graph.data.pack.edges.length.toLocaleString('en')} paths).`}
+            {graph.status === 'loading' && 'Loading path data…'}
+            {graph.status === 'error' && `Path data could not be loaded: ${graph.message}. You can still record; locations are checked later.`}
+          </p>
+        </div>
+      </div>
       {problem && (
         <div className="notice problem" role="alert">
           {problem}
         </div>
       )}
 
-      <section aria-labelledby="setup-title">
+      <section aria-labelledby="setup-title" className="card">
         <h2 id="setup-title">Before you start</h2>
         <div className="row">
           <div className="field">
@@ -108,14 +117,31 @@ export function AuditPage() {
       </div>
 
       {mode === 'none' && (
-        <div className="actions">
-          <button type="button" className="primary" onClick={() => start('barrier')}>
-            Record a barrier
-          </button>
-          <button type="button" onClick={() => start('check')}>
-            Record a checked stretch (no barrier)
-          </button>
-        </div>
+        <>
+          <div className="choice-tiles">
+            <button type="button" className="choice-tile" onClick={() => start('barrier')}>
+              <span className="icon-tile danger">
+                <Alert size={22} />
+              </span>
+              <span className="tile-title">Record a barrier</span>
+              <span className="tile-desc">Something in the way: a kerb, steps, a steep slope, a narrow gap.</span>
+            </button>
+            <button type="button" className="choice-tile" onClick={() => start('check')}>
+              <span className="icon-tile success">
+                <Check size={22} />
+              </span>
+              <span className="tile-title">Record a checked stretch (no barrier)</span>
+              <span className="tile-desc">A stretch of path you checked and found clear.</span>
+            </button>
+          </div>
+          <p className="info-note privacy-note">
+            <Shield size={18} />
+            <span>
+              Records and photos stay on this phone until you export them, and photos are never included in exports. Do not write
+              people's names in notes.
+            </span>
+          </p>
+        </>
       )}
       {mode === 'barrier' && (
         <BarrierEntry
@@ -148,7 +174,7 @@ export function AuditPage() {
         />
       )}
 
-      <section aria-labelledby="records-title">
+      <section aria-labelledby="records-title" className="card">
         <h2 id="records-title">Records on this phone ({file.observations.length + file.checks.length})</h2>
         <RecordList
           file={file}

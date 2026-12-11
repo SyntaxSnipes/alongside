@@ -3,7 +3,9 @@ import { buildCheck, emptyCheckForm, type CheckForm, type EntryContext, type Fie
 import { Aspect, type CheckObservation } from '../core/schema';
 import type { PackState } from '../app/sites';
 import { ErrorSummary, FieldMessage, errorOf } from './ErrorSummary';
+import { Check } from '../app/icons';
 import { LocationFields } from './LocationFields';
+import { SaveBar } from './SaveBar';
 import { VerificationFields } from './VerificationFields';
 
 export const ASPECT_LABELS: Record<Aspect, string> = {
@@ -49,7 +51,7 @@ export function CheckEntry({ ctx, id, graph, maxSnapM, onSave, onCancel }: Props
   };
 
   return (
-    <form onSubmit={submit} noValidate aria-labelledby="check-form-title">
+    <form onSubmit={submit} noValidate aria-labelledby="check-form-title" className="card audit-form">
       <h2 id="check-form-title">Record a checked stretch ({id})</h2>
       <p className="hint">
         One straight stretch, junction to junction, checked for the things ticked below. Record its start and end. If it
@@ -69,18 +71,26 @@ export function CheckEntry({ ctx, id, graph, maxSnapM, onSave, onCancel }: Props
       <fieldset aria-describedby={aspectsErr ? 'aspects-error' : undefined}>
         <legend>What was checked and found clear?</legend>
         <FieldMessage id="aspects-error" message={aspectsErr} />
-        <div className="checks">
-          {Aspect.options.map((a, i) => (
-            <div className="choice" key={a}>
-              <input
-                type="checkbox"
-                id={i === 0 ? 'aspects' : `aspect-${a}`}
-                checked={form.aspects.includes(a)}
-                onChange={(e) => set({ aspects: e.target.checked ? [...form.aspects, a] : form.aspects.filter((x) => x !== a) })}
-              />
-              <label htmlFor={i === 0 ? 'aspects' : `aspect-${a}`}>{ASPECT_LABELS[a]}</label>
-            </div>
-          ))}
+        {/* Chips: a real checkbox spread over each chip (invisible), so keyboard, screen readers and forms work as usual.
+            A ticked chip shows a check mark as well as the fill, so colour is not the only cue. */}
+        <div className="chips">
+          {Aspect.options.map((a, i) => {
+            const on = form.aspects.includes(a);
+            return (
+              <div className="chip" key={a}>
+                <input
+                  type="checkbox"
+                  id={i === 0 ? 'aspects' : `aspect-${a}`}
+                  checked={on}
+                  onChange={(e) => set({ aspects: e.target.checked ? [...form.aspects, a] : form.aspects.filter((x) => x !== a) })}
+                />
+                <label htmlFor={i === 0 ? 'aspects' : `aspect-${a}`}>
+                  {on && <Check size={16} />}
+                  {ASPECT_LABELS[a]}
+                </label>
+              </div>
+            );
+          })}
         </div>
       </fieldset>
       <VerificationFields value={form} onChange={set} errors={errors} verifiedLabel="I walked and checked it on site today" />
@@ -92,14 +102,7 @@ export function CheckEntry({ ctx, id, graph, maxSnapM, onSave, onCancel }: Props
         <label htmlFor="notes">Notes (optional)</label>
         <textarea id="notes" rows={2} value={form.notes} onChange={(e) => set({ notes: e.target.value })} />
       </div>
-      <div className="actions">
-        <button type="submit" className="primary">
-          Save checked stretch
-        </button>
-        <button type="button" onClick={onCancel}>
-          Cancel
-        </button>
-      </div>
+      <SaveBar label="Save checked stretch" onCancel={onCancel} />
     </form>
   );
 }

@@ -89,13 +89,31 @@ Each entry says what is unknown, why it matters, and how to close it.
 
 ## AUS places (from docs/aus-places-trips.json, 2026-12-10)
 
-- **Men's residential halls location is a guess** (±100 m, `unverified_100m`). The team said the main door's
-  coordinates would be supplied; until then the guess stays, flagged in the dashboard, the route page and
-  build-pack. It is 24.6 m from the nearest path (a road), joined to a junction 37.6 m away. 6 of the 25 trips use it.
-- **15 of 23 entrance locations to confirm**: assigned to a building from the schematic campus map, or estimated
-  (±20–40 m). See the Places table in /owner.
-- **"Reported" ramps** at the residential halls come from the AUS Residential Halls page (a university claim). They
-  count as not known until the team checks them.
+- **Resolved 2026-12-11: the men's halls guess.** It was 259 m from the nearest men's hall (by the Sports Complex,
+  across the road from the halls). It is replaced by four named men's halls; see the next section.
+- **20 of 28 entrance locations to confirm**: assigned to a building from the schematic campus map or a screenshot,
+  or estimated (±20–40 m). See the Places table in /owner.
+- **Residential hall ramps:** the AUS Residential Halls page says each hall has a ramp at its entrance (a university
+  claim). The team set every hall to "unknown" on 2026-12-11; the claim is kept in each hall's note. Either way it
+  counts as not known in the figures.
+
+## Residential halls (from docs/campus-dorms.png, 2026-12-11)
+
+- **Which building is which comes from a Google Maps screenshot.** Only its labels were used, to tell which OSM
+  building is which; every coordinate is from OSM. Google's terms limit using Maps content to make other data, and
+  the imagery is © Airbus/Maxar, so: confirm the eight halls on campus, and never copy anything from it into
+  OpenStreetMap. **The screenshot was committed in e949b08 and pushed to GitHub.** If the repository is or will be
+  public, remove it from the repository (and from its history) and keep it outside the repo; the places no longer
+  need it.
+- **Five halls have no door mapped** (GH Men, KL Men, PQ, MN, IJ Women): the point is on the building where it is
+  nearest a footpath junction, and the main door may be on another side. Find each main door on campus.
+- **Three mapped doors** (AB, CD and GH Women, OSM `entrance=yes`): confirm each is the main door.
+- **An unlabelled fifth residence complex** (OSM relation 2763533, south of AB Women, beside the Sharjah Co-op) has
+  no hall name in the screenshot. The old "women's hall 1" point was on it. Which hall is it?
+- **Not added:** the screenshot also labels "E & F Men Dorm", "AB Dorms" and "Block L2" (men's side). Are they
+  residential halls students use, and should they have trips?
+- **Two trips were added** so each men's hall has two: Dorm MN to SBA (residence to class) and Dorm MN to Student
+  Center (daily services). The team should confirm they are trips that matter.
 - **ESB's three doors**: none is known to be step-free; ESB has a service lift mapped indoors but no passenger lift.
 - **Health Center** is on the LAN lower floor and shares LAN's door: whether a lift or ramp reaches it is unknown.
 - **Unnamed OSM features left out** at the team's request: two gates (OSM nodes 11740798468, 6426444273) and an

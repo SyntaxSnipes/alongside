@@ -21,7 +21,7 @@ describe('step-free entrance status', () => {
 describe('location to confirm', () => {
   it('flags assigned and estimated locations, not exact OSM points', () => {
     const flagged = CoordConfidence.options.filter((c) => locationToConfirm({ coordConfidence: c }));
-    expect(flagged).toEqual(['osm_node_assigned', 'approx_20m', 'approx_30m', 'approx_40m', 'unverified_100m']);
+    expect(flagged).toEqual(['osm_node_assigned', 'osm_building_no_door', 'approx_20m', 'approx_30m', 'approx_40m', 'unverified_100m']);
     expect(locationToConfirm({})).toBe(false);
   });
 

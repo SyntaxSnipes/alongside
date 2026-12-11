@@ -636,3 +636,25 @@ estimated).
 - **The audit h1 stays "Field audit"**, not the spec's "Audit a place": it matches the menu link, and the page
   records stretches as well as places.
 - **Radio buttons and checkboxes keep 24 px** when their label wraps (they were shrinking).
+
+## 2026-12-11: eight named residential halls from the team's screenshot
+
+- **Halls located by matching, not by reading coordinates off Google.** A transform fitted to two OSM roundabouts
+  (1.166 px/m, rotation −89.5°; the screenshot is rotated) put OSM roads on the screenshot's roads everywhere. Each
+  labelled hall then matched one OSM residence building (`building=residential`, `residential=university`)
+  within a few pixels. Coordinates come from OSM only, so the places stay ODbL-clean; the screenshot just says which
+  building is which. Two extra Overpass queries fetched the outlines and doors (OSM data 2026-12-11 10:43 UTC).
+- **Door point:** an OSM `entrance=*` node on the building when there is one (AB, CD and GH Women: `osm_node_assigned`).
+  Otherwise the point on the outline nearest a footpath junction (`osm_building_no_door`, a new confidence value
+  that says the door may be on another side). First tried: the outline point nearest any footpath. That put GH Men
+  54.6 m and KL Men 38.4 m from the junction where routes join, so routes would have ended that far along the
+  path. Now every hall joins within 1.4–7.8 m.
+- **Trips:** the old hall-1 point turned out to be on an unlabelled fifth complex, and the men's guess was 259 m off,
+  so all 14 hall trips were reassigned, two per hall. Each kept its destination and trip set. Two were added (Dorm MN
+  to SBA, Dorm MN to Student Center) so each men's hall has two, as asked: 27 trips instead of 25.
+- **Effect on the figures:** trips with no step-free route went from 5 of 25 to 8 of 27 for wheelchair users, and
+  from 4 to 6 for blind or low-vision people. The 3 new ones all start at Dorm MN or Dorms PQ and are blocked by
+  one uncontrolled road crossing (barrier #7) between the men's halls and the main campus. The old guess sat on the
+  campus side of that road. The ranked plan now unlocks 14 weighted trips for 165,000 AED (was 9 for 140,000 AED).
+- **Step-free:** every hall is "unknown", as the team asked. The AUS claim of a ramp at each hall is kept in the note;
+  "reported" already counted as unknown, so this changes no figure.

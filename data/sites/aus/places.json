@@ -4,7 +4,8 @@
   "compiledFrom": {
     "file": "docs/aus-places-trips.json",
     "compiled": "2026-12-10",
-    "dataLicence": "Coordinates derived from OpenStreetMap (ODbL, (c) OpenStreetMap contributors); building names from aus.edu"
+    "dataLicence": "Coordinates derived from OpenStreetMap (ODbL, (c) OpenStreetMap contributors); building names from aus.edu",
+    "halls": "2026-12-11: the 3 hall entries replaced by 8 named halls. Halls identified from the team's screenshot docs/campus-dorms.png; coordinates from OSM buildings and entrance nodes (OSM data 2026-12-11T10:43Z). 2 trips added so each men's hall has 2."
   },
   "places": [
     {
@@ -260,54 +261,155 @@
       "provenance": "osm"
     },
     {
-      "id": "womens-hall-1",
-      "name": "Women's residential hall (AB Women or I Women, confirm)",
+      "id": "gh-men",
+      "name": "GH Men Dorm",
+      "aka": [
+        "GH Men"
+      ],
       "category": "dorm",
       "entrances": [
         {
-          "lat": 25.30742,
-          "lon": 55.49371,
-          "stepFreeEntrance": "reported",
-          "stepFreeSource": "AUS Residential Halls page states each hall has a ramp at its entrance (university claim, not audited)"
+          "lat": 25.314385,
+          "lon": 55.495801,
+          "stepFreeEntrance": "unknown"
         }
       ],
-      "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/11726924601 at OSM 'سكن النساء' (women's housing) https://www.openstreetmap.org/way/1262165513; hall names from https://www.aus.edu/node/92056 (AUS Residential Halls page: 'each hall has a ramp at its entrance')",
-      "note": "Hall names AB Women and I Women are from AUS; which block this door belongs to is unconfirmed. AUS says I Women has a lift to the first floor.",
+      "coordConfidence": "osm_building_no_door",
+      "source": "Building https://www.openstreetmap.org/relation/17337448 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
     {
-      "id": "womens-hall-2",
-      "name": "Women's residential hall (AB Women or I Women, confirm)",
+      "id": "kl-men",
+      "name": "KL Men's Dorms",
+      "aka": [
+        "KL Mens Dorms"
+      ],
       "category": "dorm",
       "entrances": [
         {
-          "lat": 25.30711,
-          "lon": 55.49422,
-          "stepFreeEntrance": "reported",
-          "stepFreeSource": "AUS Residential Halls page (university claim, not audited)"
+          "lat": 25.315544,
+          "lon": 55.494627,
+          "stepFreeEntrance": "unknown"
         }
       ],
-      "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/11726924600; https://www.aus.edu/node/92056 (AUS Residential Halls page: 'each hall has a ramp at its entrance')",
-      "note": "See womens-hall-1.",
+      "coordConfidence": "osm_building_no_door",
+      "source": "Building https://www.openstreetmap.org/relation/17212215 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
     {
-      "id": "mens-halls",
-      "name": "Men's residential halls (MN Men / PQ Men, location to confirm)",
+      "id": "pq-men",
+      "name": "Dorms PQ",
+      "aka": [
+        "PQ Men"
+      ],
       "category": "dorm",
       "entrances": [
         {
-          "lat": 25.3136,
-          "lon": 55.4894,
-          "stepFreeEntrance": "reported",
-          "stepFreeSource": "AUS Residential Halls page (university claim, not audited)"
+          "lat": 25.313635,
+          "lon": 55.493321,
+          "stepFreeEntrance": "unknown"
         }
       ],
-      "coordConfidence": "unverified_100m",
-      "source": "Hall names from https://www.aus.edu/node/92056 (AUS Residential Halls page: 'each hall has a ramp at its entrance'). Location guessed: cluster of five identical blocks NW of ESB, OSM https://www.openstreetmap.org/way/1261821120 and neighbours",
-      "note": "UNVERIFIED location. Aayan: confirm where MN/PQ Men are and replace this coordinate before demoing.",
+      "coordConfidence": "osm_building_no_door",
+      "source": "Building https://www.openstreetmap.org/way/179696819 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
+      "provenance": "osm"
+    },
+    {
+      "id": "mn-men",
+      "name": "Dorm MN",
+      "aka": [
+        "MN Men"
+      ],
+      "category": "dorm",
+      "entrances": [
+        {
+          "lat": 25.312824,
+          "lon": 55.492066,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_building_no_door",
+      "source": "Building https://www.openstreetmap.org/way/205718932 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
+      "provenance": "osm"
+    },
+    {
+      "id": "ab-women",
+      "name": "AB Women",
+      "aka": [
+        "AB Women Dorm"
+      ],
+      "category": "dorm",
+      "entrances": [
+        {
+          "lat": 25.308933,
+          "lon": 55.494813,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/11726924605 on building https://www.openstreetmap.org/relation/2763535. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "note": "Door mapped in OSM; confirm it is the main door. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
+      "provenance": "osm"
+    },
+    {
+      "id": "cd-women",
+      "name": "CD Women",
+      "aka": [
+        "CD Women Dorm"
+      ],
+      "category": "dorm",
+      "entrances": [
+        {
+          "lat": 25.308615,
+          "lon": 55.495322,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/2156874468 on building https://www.openstreetmap.org/relation/2763537. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "note": "Door mapped in OSM; confirm it is the main door. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
+      "provenance": "osm"
+    },
+    {
+      "id": "gh-women",
+      "name": "GH Women",
+      "aka": [
+        "AUS women Dorm GH"
+      ],
+      "category": "dorm",
+      "entrances": [
+        {
+          "lat": 25.307112,
+          "lon": 55.494221,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_node_assigned",
+      "source": "Entrance node https://www.openstreetmap.org/node/11726924600 on building https://www.openstreetmap.org/relation/2763536. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "note": "Door mapped in OSM; confirm it is the main door. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
+      "provenance": "osm"
+    },
+    {
+      "id": "ij-women",
+      "name": "IJ Women",
+      "aka": [
+        "IJ Women's Dorm"
+      ],
+      "category": "dorm",
+      "entrances": [
+        {
+          "lat": 25.305885,
+          "lon": 55.492567,
+          "stepFreeEntrance": "unknown"
+        }
+      ],
+      "coordConfidence": "osm_building_no_door",
+      "source": "Building https://www.openstreetmap.org/relation/17337569 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
     {
@@ -409,50 +511,50 @@
   ],
   "trips": [
     {
-      "id": "womens-hall-1__esb",
-      "from": "womens-hall-1",
+      "id": "ab-women__esb",
+      "from": "ab-women",
       "to": "esb",
       "weight": 1
     },
     {
-      "id": "womens-hall-1__main-building",
-      "from": "womens-hall-1",
+      "id": "cd-women__main-building",
+      "from": "cd-women",
       "to": "main-building",
       "weight": 1
     },
     {
-      "id": "womens-hall-2__sba",
-      "from": "womens-hall-2",
+      "id": "gh-women__sba",
+      "from": "gh-women",
       "to": "sba",
       "weight": 1
     },
     {
-      "id": "womens-hall-2__caad",
-      "from": "womens-hall-2",
+      "id": "gh-women__caad",
+      "from": "gh-women",
       "to": "caad",
       "weight": 1
     },
     {
-      "id": "womens-hall-1__as-east-1",
-      "from": "womens-hall-1",
+      "id": "ij-women__as-east-1",
+      "from": "ij-women",
       "to": "as-east-1",
       "weight": 1
     },
     {
-      "id": "mens-halls__esb",
-      "from": "mens-halls",
+      "id": "gh-men__esb",
+      "from": "gh-men",
       "to": "esb",
       "weight": 1
     },
     {
-      "id": "mens-halls__main-building",
-      "from": "mens-halls",
+      "id": "kl-men__main-building",
+      "from": "kl-men",
       "to": "main-building",
       "weight": 1
     },
     {
-      "id": "mens-halls__lan",
-      "from": "mens-halls",
+      "id": "pq-men__lan",
+      "from": "pq-men",
       "to": "lan",
       "weight": 1
     },
@@ -505,38 +607,38 @@
       "weight": 1
     },
     {
-      "id": "womens-hall-1__health-center",
-      "from": "womens-hall-1",
+      "id": "ab-women__health-center",
+      "from": "ab-women",
       "to": "health-center",
       "weight": 1
     },
     {
-      "id": "mens-halls__health-center",
-      "from": "mens-halls",
+      "id": "gh-men__health-center",
+      "from": "gh-men",
       "to": "health-center",
       "weight": 1
     },
     {
-      "id": "womens-hall-2__library",
-      "from": "womens-hall-2",
+      "id": "cd-women__library",
+      "from": "cd-women",
       "to": "library",
       "weight": 1
     },
     {
-      "id": "mens-halls__library",
-      "from": "mens-halls",
+      "id": "pq-men__library",
+      "from": "pq-men",
       "to": "library",
       "weight": 1
     },
     {
-      "id": "womens-hall-1__student-center",
-      "from": "womens-hall-1",
+      "id": "ij-women__student-center",
+      "from": "ij-women",
       "to": "student-center",
       "weight": 1
     },
     {
-      "id": "mens-halls__sports-complex",
-      "from": "mens-halls",
+      "id": "kl-men__sports-complex",
+      "from": "kl-men",
       "to": "sports-complex",
       "weight": 1
     },
@@ -557,6 +659,18 @@
       "from": "lan",
       "to": "library",
       "weight": 1
+    },
+    {
+      "id": "mn-men__sba",
+      "from": "mn-men",
+      "to": "sba",
+      "weight": 1
+    },
+    {
+      "id": "mn-men__student-center",
+      "from": "mn-men",
+      "to": "student-center",
+      "weight": 1
     }
   ],
   "tripSets": [
@@ -564,14 +678,15 @@
       "id": "residence-to-class",
       "name": "Residence to class (morning)",
       "tripIds": [
-        "womens-hall-1__esb",
-        "womens-hall-1__main-building",
-        "womens-hall-2__sba",
-        "womens-hall-2__caad",
-        "womens-hall-1__as-east-1",
-        "mens-halls__esb",
-        "mens-halls__main-building",
-        "mens-halls__lan"
+        "ab-women__esb",
+        "cd-women__main-building",
+        "gh-women__sba",
+        "gh-women__caad",
+        "ij-women__as-east-1",
+        "gh-men__esb",
+        "kl-men__main-building",
+        "pq-men__lan",
+        "mn-men__sba"
       ]
     },
     {
@@ -592,15 +707,16 @@
       "id": "daily-services",
       "name": "Daily services (library, clinic, food, prayer, sport)",
       "tripIds": [
-        "womens-hall-1__health-center",
-        "mens-halls__health-center",
-        "womens-hall-2__library",
-        "mens-halls__library",
-        "womens-hall-1__student-center",
-        "mens-halls__sports-complex",
+        "ab-women__health-center",
+        "gh-men__health-center",
+        "cd-women__library",
+        "pq-men__library",
+        "ij-women__student-center",
+        "kl-men__sports-complex",
         "esb__student-center",
         "main-building__mosque",
-        "lan__library"
+        "lan__library",
+        "mn-men__student-center"
       ]
     }
   ]

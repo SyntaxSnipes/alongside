@@ -25,18 +25,21 @@ slows a group is decided afterwards from the profiles config, so a corrected thr
   - Imagery may be years old: a barrier may since have been fixed, or a new one built.
 - The method and code are the same for an on-foot audit: those records are `verified`, and only they make a path
   verified.
-- **Places and trips:** 23 places and 25 key trips in 3 sets, from the team's researched file
+- **Places and trips:** 28 places and 27 key trips in 3 sets, from the team's researched file
   `docs/aus-places-trips.json` (entrances from OSM nodes, names and building layout from aus.edu documents). Each
   place keeps how sure we are of its entrance location (`coordConfidence`), its sources and a note.
-  - 15 of the 23 locations were assigned or estimated at a desk and are marked **"Location to confirm"**. The men's
-    residential halls location is a **guess** (could be 100 m out), shown loudly: its 6 trips may start in the wrong
-    place.
+  - **The eight residential halls** (four men's, four women's) were identified on 2026-12-11 from a Google Maps
+    screenshot the team supplied, by matching its labels to OSM building outlines. Only the labels were used: every
+    coordinate comes from OSM. Three women's halls have a door mapped in OSM; for the other five the point is on the
+    building where it is nearest a footpath junction, and the real door may be on another side
+    (`osm_building_no_door`).
+  - 20 of the 28 locations were assigned or estimated at a desk and are marked **"Location to confirm"**. None is a
+    guess any more.
   - An entrance must be within 25 m (placeholder) of a mapped path. Many OSM entrance points sit on building
-    outlines that no mapped path reaches, so each is joined to the nearest path junction (up to 38 m away for the
-    men's halls guess).
+    outlines that no mapped path reaches, so each is joined to the nearest path junction (up to 24 m away, for SBA).
   - A "no step-free route found" trip is one not passable for wheelchair users in the headline (unknown paths
-    passable). On 2026-12-10, with OSM tags only, that is 5 of 25 trips, all from the gates and the Main Gate
-    drop-off.
+    passable). On 2026-12-11, with OSM tags only, that is 8 of 27 trips: 5 from the gates and the Main Gate drop-off,
+    and 3 from the men's halls, which an uncontrolled road crossing separates from the main campus.
 
 ## Barrier effects
 

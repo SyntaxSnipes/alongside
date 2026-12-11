@@ -326,7 +326,7 @@ export type SegmentCheck = z.infer<typeof SegmentCheck>;
  * osm_node / osm_indoor come straight from OSM; the rest were assigned or estimated at a desk.
  */
 export const CoordConfidence = z.enum([
-  'osm_node', 'osm_indoor', 'osm_node_assigned', 'approx_20m', 'approx_30m', 'approx_40m', 'unverified_100m',
+  'osm_node', 'osm_indoor', 'osm_node_assigned', 'osm_building_no_door', 'approx_20m', 'approx_30m', 'approx_40m', 'unverified_100m',
 ]);
 export type CoordConfidence = z.infer<typeof CoordConfidence>;
 

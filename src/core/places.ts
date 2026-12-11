@@ -29,7 +29,7 @@ export const STEP_FREE_WORDS: Record<StepFreeEntrance, string> = {
 };
 
 /** Locations assigned or estimated at a desk: show "Location to confirm" until the team checks them. */
-const TO_CONFIRM: ReadonlySet<CoordConfidence> = new Set(['osm_node_assigned', 'approx_20m', 'approx_30m', 'approx_40m', 'unverified_100m']);
+const TO_CONFIRM: ReadonlySet<CoordConfidence> = new Set(['osm_node_assigned', 'osm_building_no_door', 'approx_20m', 'approx_30m', 'approx_40m', 'unverified_100m']);
 
 export function locationToConfirm(p: Pick<Place, 'coordConfidence'>): boolean {
   return p.coordConfidence !== undefined && TO_CONFIRM.has(p.coordConfidence);
@@ -44,6 +44,7 @@ export const COORD_CONFIDENCE_WORDS: Record<CoordConfidence, string> = {
   osm_node: 'exact OpenStreetMap point',
   osm_indoor: 'OpenStreetMap indoor room, door within about 10 m',
   osm_node_assigned: 'OpenStreetMap entrance point; which building it belongs to was worked out from the campus map',
+  osm_building_no_door: 'on the right OpenStreetMap building, but its door is not mapped: the route may reach the wrong side of the building',
   approx_20m: 'estimated, within about 20 m',
   approx_30m: 'estimated, within about 30 m',
   approx_40m: 'estimated, within about 40 m',

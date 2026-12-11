@@ -137,6 +137,8 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   useEffect(() => () => stopSpeaking(), []);
 
   const opts: NavOptions = { profile, unknownMode, detourRatio };
+  /** The route as planned when navigation began, and whether and where a reroute started from. */
+  const session = useRef<{ planned: Shown; simulated: boolean; rerouteStart: (NavEnd & { offsetM: number }) | null } | null>(null);
   const live = useLiveNav({
     loaded,
     ctx,
@@ -145,7 +147,12 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     toEnd: shown ? (shown.req.to === HERE ? null : { kind: 'place', placeId: shown.req.to }) : null,
     opts: shown?.req.opts ?? opts,
     personal,
-    onReroute: (n) => setShown((s) => (s ? { ...s, nav: n, reroute: undefined } : s)),
+    // A reroute lives only inside the navigation session: it replaces the route on show, and
+    // closeLive() restores the planned one (or keeps it, for real GPS, with the form to match).
+    onReroute: (n, start) => {
+      if (session.current) session.current.rerouteStart = start;
+      setShown((s) => (s ? { ...s, nav: n, reroute: undefined } : s));
+    },
   });
   const liveOn = live.status !== 'off';
   // The step list and the map follow the live position.
@@ -175,6 +182,19 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   const closeLive = () => {
     live.stop();
     setLiveOpen(false);
+    const s = session.current;
+    session.current = null;
+    if (!s?.rerouteStart) return;
+    setSelected(null);
+    if (s.simulated) {
+      // A simulated position is never "your position" outside the simulation: back to the plan.
+      setShown(s.planned);
+    } else {
+      // A real GPS reroute is kept; the form says so, so it and the route always match.
+      setLoc({ status: 'found', end: s.rerouteStart });
+      setFrom(HERE);
+      setShown((sh) => (sh ? { ...sh, req: { ...sh.req, from: HERE } } : sh));
+    }
   };
   const stale =
     shown !== null &&
@@ -395,12 +415,12 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
               onChange={setFrom}
               location={{
                 value: HERE,
-                chosenText: loc.status === 'found' ? `Your location (about ${Math.round(loc.end!.offsetM)} m from the nearest junction)` : null,
+                chosenText: loc.status === 'found' ? `My location (about ${Math.round(loc.end!.offsetM)} m from the nearest junction)` : null,
                 onPick: findLocation,
               }}
             />
             <p className="hint" role="status">
-              {loc.status === 'finding' ? 'Finding your location…' : loc.status === 'found' ? 'Location found: "Your location" is now the start.' : (loc.message ?? '')}
+              {loc.status === 'finding' ? 'Finding your location…' : loc.status === 'found' ? 'Location found: "My location" is now the start.' : (loc.message ?? '')}
             </p>
           </div>
           <PlaceCombobox label="Destination" places={places} value={to} onChange={setTo} />
@@ -614,7 +634,10 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                       <LiveSetup
                         blv={nav.profile === 'blv'}
                         problem={live.message}
-                        onStart={(o) => live.start(o)}
+                        onStart={(o) => {
+                          session.current = shown ? { planned: shown, simulated: o.simulate, rerouteStart: null } : null;
+                          live.start(o);
+                        }}
                         onCancel={() => {
                           setLiveOpen(false);
                           requestAnimationFrame(() => startNavRef.current?.focus());

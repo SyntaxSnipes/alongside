@@ -913,3 +913,14 @@ estimated).
 - **Owner dashboard:** a short "How reports reach this dashboard" note: export, import-audit, review
   duplicates, rebuild.
 - **Also in the SVG fallback map** (no WebGL).
+
+## 2026-12-11: a reroute lives only inside the navigation session (bug fix)
+- **Bug:** after a simulated walk with wrong turns, "End navigation" left the route page showing the
+  reroute ("From your position", a simulated spot) while the Start field still said the planned place.
+- **Rule:** the route planned before navigation began is kept for the session. A reroute replaces what is
+  on show only while navigating. When it ends: a **simulated** session restores the planned route (a
+  simulated position is never "your position" outside the simulation); a **real GPS** session keeps the
+  reroute and sets Start to "My location", so the form and the route always match. The map is rebuilt
+  when navigation ends and fits whichever route is on show (tested).
+- Wording: the start field's own-location text is now "My location (about N m from the nearest
+  junction)" (was "Your location").

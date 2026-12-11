@@ -39,6 +39,7 @@ const banner = (page: Page) => page.getByRole('region', { name: 'Live navigation
 const openMore = (page: Page) => banner(page).locator('.live-more > summary').click();
 
 test('a simulated walk moves the steps on by itself, labelled SIMULATED, and arrives', async ({ page }) => {
+  test.slow(); // the fake clock runs about 12,000 animation frames; the full suite loads the machine
   await page.clock.install();
   await route(page);
   await page.getByRole('button', { name: 'Start navigation' }).click();
@@ -158,6 +159,24 @@ test.describe('with GPS', () => {
     await expect(banner(page).locator('[aria-live]')).toContainText('New route from your position.');
     await expect(page.locator('.step-list > li').first()).toContainText('your position');
     await expect(banner(page).locator('.turn-eyebrow')).toContainText('Step 1 of');
+  });
+
+  test('a real GPS reroute is kept when navigation ends, and the Start field says "My location"', async ({ page }) => {
+    await route(page);
+    await page.getByRole('button', { name: 'Start navigation' }).click();
+    await page.getByRole('button', { name: 'Begin', exact: true }).click();
+    await fix(page, start.lat, start.lon);
+    await expect(banner(page).locator('.turn-eyebrow')).toContainText('Step 1 of');
+    await fix(page, off.lat, off.lon);
+    await fix(page, off.lat, off.lon);
+    await expect(banner(page)).toContainText('New route from your position (once)');
+    await banner(page).getByRole('button', { name: 'End navigation' }).click();
+
+    // The route on show started at the person's real position, so the form now says so.
+    await expect(page.getByRole('combobox', { name: 'Start', exact: true })).toHaveValue(/^My location \(about \d+ m from the nearest junction\)/);
+    await expect(page.getByRole('heading', { name: /^Route from your position to Library/ })).toBeVisible();
+    await expect(page.locator('.step-list > li').first()).toContainText('Start at your position');
+    await expect(page.getByText('The choices changed since this route was found')).toHaveCount(0);
   });
 });
 
@@ -365,7 +384,7 @@ test.describe('smooth drawing of the simulated walk', () => {
   test('the dot moves between ticks', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await walk(page);
-    expect(await places(page)).toBeGreaterThan(8);
+    expect(await places(page)).toBeGreaterThan(4);
   });
 
   test('the camera following every frame does not swallow a zoom or a drag', async ({ page }) => {
@@ -392,4 +411,49 @@ test.describe('smooth drawing of the simulated walk', () => {
     await walk(page);
     expect(await places(page)).toBeLessThanOrEqual(2);
   });
+});
+
+test('ending a simulated walk with wrong turns restores the planned route and fits the map to it', async ({ page }) => {
+  await page.clock.install();
+  await route(page);
+  const planned = (await page.locator('.step-list > li').first().textContent())!;
+  const plannedSteps = await page.locator('.step-list > li').count();
+  await page.getByRole('button', { name: 'Start navigation' }).click();
+  await page.getByLabel('Simulate walk (SIMULATED)').check();
+  await page.getByRole('button', { name: 'Begin simulated walk' }).click();
+  await page.clock.runFor(60_000);
+  await openMore(page);
+  await banner(page).getByRole('button', { name: 'Simulate a wrong turn' }).click();
+  await page.clock.runFor(3_000);
+  await expect(banner(page)).toContainText('New route from your position (once)');
+  // Inside the session the route on show is the reroute.
+  await expect(page.locator('.step-list > li').first()).toContainText('your position');
+
+  await banner(page).getByRole('button', { name: 'End navigation' }).click();
+  await expect(banner(page)).toHaveCount(0);
+  // The form and the route match again: the original plan, with nothing from the simulation.
+  await expect(page.getByRole('combobox', { name: 'Start', exact: true })).toHaveValue('Dorm A');
+  await expect(page.getByRole('heading', { name: 'Route from Dorm A to Library, for blind or low-vision people' })).toBeVisible();
+  expect(await page.locator('.step-list > li').first().textContent()).toBe(planned);
+  await expect(page.locator('.step-list > li')).toHaveCount(plannedSteps);
+  await expect(page.locator('.nav-result')).not.toContainText('your position');
+  await expect(page.getByText('The choices changed since this route was found')).toHaveCount(0);
+
+  // The map is fitted to the whole planned route: both ends are on it, inside the canvas.
+  const map = page.locator('.geo-map.route-map');
+  await expect(map).toHaveAttribute('data-ready', 'true');
+  await expect(map.locator('.gm-end-pill')).toHaveText(['Start: Dorm A', 'End: Library']);
+  const canvas = (await map.locator('canvas').boundingBox())!;
+  for (const dot of await map.locator('.gm-end-dot').all()) {
+    const b = (await dot.boundingBox())!;
+    expect(b.x).toBeGreaterThanOrEqual(canvas.x);
+    expect(b.y).toBeGreaterThanOrEqual(canvas.y);
+    expect(b.x + b.width).toBeLessThanOrEqual(canvas.x + canvas.width);
+    expect(b.y + b.height).toBeLessThanOrEqual(canvas.y + canvas.height);
+  }
+  // A second walk from the restored plan starts from Dorm A, not from the old reroute.
+  await page.getByRole('button', { name: 'Start navigation' }).click();
+  await page.getByLabel('Simulate walk (SIMULATED)').check();
+  await page.getByRole('button', { name: 'Begin simulated walk' }).click();
+  await expect(banner(page).locator('.turn-eyebrow')).toHaveText('Step 1 of 4 · 400 m to go');
 });

@@ -53,7 +53,7 @@ interface Args {
   opts: NavOptions;
   personal: ReadonlySet<string>;
   /** A new route was found from the person's position: show it in place of the old one. */
-  onReroute: (nav: NavResult) => void;
+  onReroute: (nav: NavResult, start: NavEnd & { offsetM: number }) => void;
 }
 
 /** Simulated seconds per real second the simulator can run at. */
@@ -186,7 +186,7 @@ export function useLiveNav(a: Args) {
     setReroutes((k) => k + 1);
     setMessage(n.blocked ? `New route from your position, but note: ${n.blocked.text}` : null);
     say(`New route from your position. ${n.steps[0]?.text ?? ''}`);
-    onReroute(n);
+    onReroute(n, start);
   };
 
   /** One position fix in. */

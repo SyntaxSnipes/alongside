@@ -328,8 +328,8 @@ test.describe('with a location', () => {
     // "Use my location" is the first option of the start list.
     await expect(page.getByRole('listbox', { name: 'Start' }).getByRole('option').first()).toHaveAccessibleName('Use my location');
     await page.getByRole('option', { name: 'Use my location' }).click();
-    await expect(page.getByText('Location found: "Your location" is now the start.')).toBeVisible();
-    await expect(start).toHaveValue(/^Your location \(about \d+ m from the nearest junction\)$/);
+    await expect(page.getByText('Location found: "My location" is now the start.')).toBeVisible();
+    await expect(start).toHaveValue(/^My location \(about \d+ m from the nearest junction\)$/);
     await choosePlace(page, 'Destination', 'Dorm A (dorm)');
     await page.getByRole('button', { name: 'Find route' }).click();
     await expect(page.locator('.step-list > li').first()).toContainText('Start at your location. Head south along the footpath for 100 m.');

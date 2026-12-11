@@ -28,8 +28,11 @@ has its own academic integrity rules on AI. So:
 - Do not claim the app is safe for unsupervised navigation. It is a decision aid.
 
 ## Technical rules
-- Everything must work with no internet connection after the one-time data import.
+- The app must work fully offline after the one-time data import.
   No CDNs, no hosted fonts, no map tile servers, no analytics, no backend.
+- One exception, an optional online extra: the satellite imagery layer behind the route
+  map (Esri World Imagery). It is off by default, shown only when an API key is set in
+  VITE_ESRI_KEY, never cached for offline use, and every feature works without it.
 - TypeScript strict mode. Core logic in src/core is pure (no DOM, no React) and
   fully unit tested.
 - The UI must itself be accessible: keyboard operable, screen reader friendly,

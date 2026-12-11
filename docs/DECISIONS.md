@@ -701,8 +701,8 @@ estimated).
   has no runtime caching, so nothing is stored for offline use (the service says it is not for offline export).
   With no connection the page says so and shows the plain map; if a tile fails, the layer is hidden and the page
   says why. No error either way (tested).
-- **This departs from CLAUDE.md** ("no map tile servers"). It was asked for by the team; the app still works fully
-  offline without it. Logged in OPEN_QUESTIONS.md for the team to settle, with the unread licence.
+- **CLAUDE.md now allows it as the one optional online extra** (team decision, 2026-12-11); everything else must
+  work fully offline, and every feature works without it.
 - **Lines stay readable on any imagery:** over imagery a dark halo (light in dark mode) is drawn outside the light
   route casing. For any background colour, one of the two contrasts with it by at least the square root of their
   contrast with each other (4.35:1 light, 4.19:1 dark), so the route stands out whatever the ground looks like. The
@@ -712,4 +712,21 @@ estimated).
   see which area was requested".
 - **Placement:** tiles are Web Mercator; they are placed by their corner coordinates in the pack's local projection.
   Over one tile (about 140 m at zoom 18) the difference is far below a pixel.
+
+## 2026-12-11: imagery key from VITE_ESRI_KEY; screen kept on while navigating
+
+- **The satellite layer needs an API key set at build time** (VITE_ESRI_KEY, for example in `.env.local`, which git
+  ignores; `.env.example` shows the name). Without a key the checkbox and its note are not shown and nothing is
+  requested from Esri (tested on a second build with no key). Why at build time: the app has no backend to hold a
+  secret, so the key is in the JavaScript either way; Esri's mitigation is a referrer-restricted key.
+- **Tile URL:** `ibasemaps-api.arcgis.com/.../World_Imagery/MapServer/tile/{z}/{y}/{x}?token=KEY`. That host requires
+  a token; Esri's pages read today document no keyed template for World Imagery (OPEN_QUESTIONS.md). Rejected:
+  keeping `server.arcgisonline.com`, since no page read says it takes a key; the Static Basemap Tiles service, whose
+  style list read today has imagery only with labels.
+- **Tests never use a real key:** Playwright builds with a stand-in key set in its own environment, which takes
+  priority over any `.env` file, and intercepts every tile request.
+- **Screen Wake Lock API while navigating:** requested on start, released on "End navigation", on arrival, and when
+  navigation stops for any reason; asked for again when the page becomes visible (browsers drop it when hidden).
+  The banner says whether the screen will stay on. Rejected: a silent video loop (the usual workaround), which
+  costs battery and is a hack.
 

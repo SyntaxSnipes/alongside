@@ -11,7 +11,7 @@ import type { SitePack } from '../../src/core/schema';
 // themselves are pinned in tests/core/live-nav.test.ts; these tests check the page around them:
 // the simulated walk, GPS fixes, the automatic reroute and the optional satellite imagery.
 
-const TILE = /server\.arcgisonline\.com\/ArcGIS\/rest\/services\/World_Imagery\/MapServer\/tile\/\d+\/\d+\/\d+/;
+const TILE = /^https:\/\/ibasemaps-api\.arcgis\.com\/arcgis\/rest\/services\/World_Imagery\/MapServer\/tile\/\d+\/\d+\/\d+\?token=/;
 // A 1 × 1 grey PNG standing in for a satellite tile, so no test depends on Esri's server.
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNoAAAAggCBd81ytgAAAABJRU5ErkJggg==', 'base64');
 
@@ -167,6 +167,8 @@ test.describe('satellite imagery', () => {
     await expect(page.locator('.imagery-credit')).toHaveText('Imagery: Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community');
     await expect(page.locator('.offline-line')).toContainText('map tiles for the area shown are downloaded from Esri');
     await expect.poll(() => tiles.length).toBeGreaterThan(0);
+    // The build's key (a stand-in set in playwright.config.ts) goes with every tile request.
+    expect(tiles.every((u) => u.endsWith('?token=e2e-test-key'))).toBe(true);
     // The route lines keep their verified / estimated / unknown patterns on top of the imagery.
     await expect(page.locator('.route-map .nav-route-verified')).toHaveCount(1);
     await expect(page.locator('.route-map .nav-route-unknown')).toHaveCount(1);
@@ -198,6 +200,68 @@ test.describe('satellite imagery', () => {
     await expect(page.locator('.route-map image')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
+});
+
+// The Screen Wake Lock API, replaced by a stand-in that records requests and releases.
+async function fakeWakeLock(page: Page, supported = true) {
+  await page.addInitScript((ok) => {
+    const log: string[] = [];
+    (window as unknown as { wakeLog: string[] }).wakeLog = log;
+    const wakeLock = ok
+      ? {
+          request: async (type: string) => {
+            log.push(`request ${type}`);
+            const s = new EventTarget() as EventTarget & { released: boolean; type: string; release: () => Promise<void> };
+            s.released = false;
+            s.type = type;
+            s.release = async () => {
+              s.released = true;
+              log.push('release');
+              s.dispatchEvent(new Event('release'));
+            };
+            return s;
+          },
+        }
+      : undefined;
+    Object.defineProperty(navigator, 'wakeLock', { value: wakeLock, configurable: true });
+  }, supported);
+}
+const wakeLog = (page: Page) => page.evaluate(() => (window as unknown as { wakeLog: string[] }).wakeLog);
+
+test('keeps the screen on while navigating, and lets it sleep after "End navigation"', async ({ page }) => {
+  await fakeWakeLock(page);
+  await page.clock.install();
+  await route(page);
+  await page.getByRole('button', { name: 'Start navigation' }).click();
+  await page.getByLabel('Simulate walk (SIMULATED)').check();
+  await page.getByRole('button', { name: 'Begin simulated walk' }).click();
+  await expect(banner(page)).toContainText('The screen stays on while navigating.');
+  expect(await wakeLog(page)).toEqual(['request screen']);
+  await banner(page).getByRole('button', { name: 'End navigation' }).click();
+  await expect.poll(() => wakeLog(page)).toEqual(['request screen', 'release']);
+});
+
+test('releases the screen on arrival', async ({ page }) => {
+  await fakeWakeLock(page);
+  await page.clock.install();
+  await route(page);
+  await page.getByRole('button', { name: 'Start navigation' }).click();
+  await page.getByLabel('Simulate walk (SIMULATED)').check();
+  await page.getByRole('button', { name: 'Begin simulated walk' }).click();
+  await banner(page).getByLabel('Speed').selectOption({ label: '20× walking speed' });
+  await page.clock.runFor(25_000);
+  await expect(banner(page).locator('.live-distance')).toHaveText('Arrived');
+  await expect.poll(() => wakeLog(page)).toEqual(['request screen', 'release']);
+});
+
+test('says so when the browser cannot keep the screen on', async ({ page }) => {
+  await fakeWakeLock(page, false);
+  await page.clock.install();
+  await route(page);
+  await page.getByRole('button', { name: 'Start navigation' }).click();
+  await page.getByLabel('Simulate walk (SIMULATED)').check();
+  await page.getByRole('button', { name: 'Begin simulated walk' }).click();
+  await expect(banner(page)).toContainText('This browser cannot keep the screen on, so it may lock while you walk.');
 });
 
 for (const scheme of ['light', 'dark'] as const) {

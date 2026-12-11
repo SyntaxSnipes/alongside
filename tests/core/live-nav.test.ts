@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { XY } from '../../src/core/dashboard';
 import type { NavResult } from '../../src/core/directions';
 import { advance, bearingDeg, initialLive, leadIn, liveConfig, mapProjection, project, routeLine, simulatedFix, wrongTurnPoint, type LiveState, type RouteLine } from '../../src/core/live-nav';
-import { chooseZoom, ESRI_IMAGERY, tileBounds, tilesFor, tileXY } from '../../src/core/tiles';
+import { chooseZoom, ESRI_IMAGERY, imageryKey, tileBounds, tilesFor, tileXY } from '../../src/core/tiles';
 
 // An L-shaped route, worked by hand. Map coordinates: x east, y south (screen-down), metres.
 //   A(0,0) --e1 100 m east--> B(100,0) --e2 50 m south--> C(100,50)
@@ -187,9 +187,16 @@ describe('satellite tiles', () => {
     expect(b.south).toBeCloseTo(-85.0511, 3);
   });
 
-  it('builds Esri URLs as tile/z/y/x and keeps its attribution', () => {
-    expect(ESRI_IMAGERY.url(18, 170, 110)).toBe('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/110/170');
+  it('builds Esri URLs as tile/z/y/x with the key as token, and keeps its attribution', () => {
+    expect(ESRI_IMAGERY.url(18, 170, 110, 'k&1')).toBe('https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/110/170?token=k%261');
     expect(ESRI_IMAGERY.attribution).toBe('Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community');
+  });
+
+  it('offers the layer only with a non-blank API key', () => {
+    expect(imageryKey(undefined)).toBeNull();
+    expect(imageryKey('')).toBeNull();
+    expect(imageryKey('   ')).toBeNull();
+    expect(imageryKey(' AAPK123 ')).toBe('AAPK123');
   });
 
   it('chooses a zoom for the view and caps the tile count', () => {

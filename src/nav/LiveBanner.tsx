@@ -117,6 +117,17 @@ export function LiveBanner({ live, nav, onEnd }: { live: LiveNav; nav: NavResult
           New route from your position ({live.reroutes === 1 ? 'once' : `${live.reroutes} times`}), with the same options and your blocked paths.
         </p>
       )}
+      {!arrived && (
+        <p className="turn-note">
+          {live.wake === 'on'
+            ? 'The screen stays on while navigating.'
+            : live.wake === 'refused'
+              ? 'The browser would not keep the screen on, so it may lock while you walk.'
+              : live.wake === 'unsupported'
+                ? 'This browser cannot keep the screen on, so it may lock while you walk.'
+                : 'The screen may lock while you walk.'}
+        </p>
+      )}
       <p className="turn-note">Moves on by itself as {live.simulated ? 'the simulated position' : 'you'} reach{live.simulated ? 'es' : ''} each step. The map is north up.</p>
       <div className="turn-actions">
         {canSpeak() && (

@@ -6,3 +6,7 @@ test-results/
 playwright-report/
 *.local
 .DS_Store
+dist-no-key/
+.env
+.env.*
+!.env.example

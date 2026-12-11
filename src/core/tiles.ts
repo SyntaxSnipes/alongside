@@ -2,12 +2,23 @@
 // tiles are never put in the offline cache (Esri's terms say the layer is not for offline export).
 
 export const ESRI_IMAGERY = {
-  url: (z: number, x: number, y: number) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
+  /**
+   * Tile URL with the API key as `token`. This host answers "Token Required." without one (checked
+   * 2026-12-11). No Esri page read so far documents this template for API keys: see OPEN_QUESTIONS.
+   */
+  url: (z: number, x: number, y: number, key: string) =>
+    `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}?token=${encodeURIComponent(key)}`,
   /** The service's own copyright text (its MapServer description, read 2026-12-11). */
   attribution: 'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community',
   minZoom: 15,
   maxZoom: 19,
 } as const;
+
+/** The imagery API key from the build's environment, or null when none is set (the layer is then not offered). */
+export function imageryKey(raw: string | undefined): string | null {
+  const k = raw?.trim();
+  return k ? k : null;
+}
 
 const RAD = Math.PI / 180;
 

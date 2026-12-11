@@ -130,12 +130,18 @@ The team cannot visit campus, so every check below is a desk audit, logged as es
 ## Live navigation and satellite imagery (2026-12-11)
 
 - **Esri licence not read.** The World Imagery item page says the layer is under the Esri Master License Agreement.
-  I have not read that agreement, so whether a non-ArcGIS web app may show these tiles without an Esri account or
-  API key, and for a competition demo, is unverified. Read it (or use a basemap whose terms the team has read)
-  before the imagery is shown to judges. The toggle is off by default.
-- **CLAUDE.md says "no map tile servers".** The satellite layer is one, added at the team's request, online only and
-  off by default; everything else still works with no connection. The rule in CLAUDE.md needs the team's update, or
-  the layer should be removed.
+  I have not read that agreement. Read it (or use a basemap whose terms the team has read) before the imagery is
+  shown to judges. The layer is offered only when the build has a key (VITE_ESRI_KEY) and is off by default.
+- **The keyed tile URL is not confirmed.** Esri's developer pages read on 2026-12-11 document API keys for the Static
+  Basemap Tiles and Basemap Styles services, but give no World Imagery raster tile template for a key. The app
+  uses `ibasemaps-api.arcgis.com/.../World_Imagery/MapServer/tile/{z}/{y}/{x}?token=KEY`; that host answers
+  "Token Required." without a key, but it has not been tried with a real key. If it fails, the page shows the plain
+  map and says the imagery could not be loaded. Try it once with the team's key before the demo.
+- **The key is public once built.** Vite puts VITE_ESRI_KEY into the JavaScript, so anyone using the app can read
+  it. Esri recommends referrer restrictions; set them, and give the key basemap access only. Usage beyond the free
+  tiles (2 million a month on Esri's Basemap Styles page) is charged to the key's account.
+- **Esri attribution wording** beyond the service's own credit line (for example "Powered by Esri") could not be
+  confirmed: the attribution page came back empty.
 - **Privacy with imagery on:** tile requests tell Esri which area is being viewed, which while following is roughly
   where the person is. The page says so when the layer is on. Whether that is acceptable for disabled users' trips
   is the team's call.
@@ -143,8 +149,9 @@ The team cannot visit campus, so every check below is a desk audit, logged as es
   accuracy, 8 m step reach, 10 m arrival, 10 s between reroutes, 20 m announcement) is a placeholder. On a real
   phone between buildings, 20 m may reroute too often or too late; nobody has walked it.
 - **Live navigation is untested on real phones**, with real GPS, with a screen lock, or with VoiceOver or TalkBack.
-  It ran in desktop Chromium only, with a stand-in for the GPS and for the imagery. The screen may sleep while
-  walking (no wake lock is requested).
+  It ran in desktop Chromium only, with stand-ins for the GPS, the imagery and the screen wake lock. The wake lock
+  (Screen Wake Lock API) is requested while navigating; browsers without it, or that refuse it (for example in
+  low-power mode), may still lock the screen, and the banner says so. Not checked on iOS Safari.
 - **The map is north up,** not turned to the direction of travel as many navigation apps do. Nobody has said which
   is easier for low-vision users.
 - **Rerouting starts from the nearest junction,** reached along the path the person is on. On a long path segment

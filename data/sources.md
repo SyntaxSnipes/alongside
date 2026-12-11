@@ -15,7 +15,7 @@ docs/OPEN_QUESTIONS.md.
 
 | Data | Source | Read |
 |---|---|---|
-| Esri World Imagery tiles, `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}` | Credit shown on the map: "Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community" (the service's own copyright text). The service's item page says it is licensed under the Esri Master License Agreement and "is not intended to be used to export tiles for offline". The agreement itself has **not** been read (docs/OPEN_QUESTIONS.md) | 2026-12-11 |
+| Esri World Imagery tiles, `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=<VITE_ESRI_KEY>` (the host answers "Token Required." without a key; no Esri page read documents this template for API keys, see docs/OPEN_QUESTIONS.md). Esri's API key page says browser keys are visible to users and recommends referrer restrictions. Esri's Basemap Styles page gives 2 million free basemap tiles a month, then $0.15 per 1,000 | Credit shown on the map: "Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community" (the service's own copyright text). The service's item page says it is licensed under the Esri Master License Agreement and "is not intended to be used to export tiles for offline". The agreement itself has **not** been read (docs/OPEN_QUESTIONS.md) | 2026-12-11 |
 
 ## Thresholds (`data/profiles.json`)
 

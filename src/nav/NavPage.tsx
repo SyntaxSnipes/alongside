@@ -27,6 +27,7 @@ import { km, PROFILE_LABEL } from '../owner/format';
 import { loadBlocks, saveBlocks } from './blocks-store';
 import { PlacePicker } from './PlacePicker';
 import { ReportForm } from './ReportForm';
+import { ESRI_KEY } from '../app/imagery-key';
 import { useOnline } from './ImageryLayer';
 import { LiveBanner, LiveSetup } from './LiveBanner';
 import { LiveMap } from './LiveMap';
@@ -246,7 +247,9 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
     closeLive();
     requestAnimationFrame(() => startNavRef.current?.focus());
   };
-  const showTiles = imagery && online && !imageryFailed;
+  // Offered only when the build has an Esri API key (VITE_ESRI_KEY).
+  const tilesKey = ESRI_KEY !== null && imagery && online && !imageryFailed ? ESRI_KEY : null;
+  const showTiles = tilesKey !== null;
   const fixable = (id: string) => pack.barriers.find((b) => b.id === id)?.fix != null;
 
   return (
@@ -594,23 +597,27 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                   <div className="card map-card">
                     <div className="card-head">
                       <h3>Map</h3>
-                      <div className="choice">
-                        <input
-                          type="checkbox"
-                          id="map-imagery"
-                          checked={imagery}
-                          onChange={(e) => {
-                            setImagery(e.target.checked);
-                            setImageryFailed(false);
-                          }}
-                          aria-describedby="map-imagery-hint"
-                        />
-                        <label htmlFor="map-imagery">Satellite imagery</label>
-                      </div>
+                      {ESRI_KEY !== null && (
+                        <div className="choice">
+                          <input
+                            type="checkbox"
+                            id="map-imagery"
+                            checked={imagery}
+                            onChange={(e) => {
+                              setImagery(e.target.checked);
+                              setImageryFailed(false);
+                            }}
+                            aria-describedby="map-imagery-hint"
+                          />
+                          <label htmlFor="map-imagery">Satellite imagery</label>
+                        </div>
+                      )}
                     </div>
-                    <p className="hint" id="map-imagery-hint">
-                      Online only: Esri World Imagery behind the route. Never stored for offline use.
-                    </p>
+                    {ESRI_KEY !== null && (
+                      <p className="hint" id="map-imagery-hint">
+                        Online only: Esri World Imagery behind the route. Never stored for offline use.
+                      </p>
+                    )}
                     {imagery && !online && (
                       <p className="notice" role="status">
                         Satellite imagery needs an internet connection. Showing the map without it.
@@ -638,11 +645,11 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                           pos={live.pos}
                           selected={selected}
                           simulated={live.simulated}
-                          imagery={showTiles}
+                          imagery={tilesKey}
                           onImageryFail={() => setImageryFailed(true)}
                         />
                       ) : (
-                        <RouteMap pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={showTiles} onImageryFail={() => setImageryFailed(true)} />
+                        <RouteMap pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} imagery={tilesKey} onImageryFail={() => setImageryFailed(true)} />
                       )}
                     </div>
                   </div>

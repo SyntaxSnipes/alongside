@@ -17,7 +17,8 @@ interface Props {
   pos: Position | null;
   selected: number | null;
   simulated: boolean;
-  imagery: boolean;
+  /** The imagery API key while satellite tiles are to be drawn (the page sets it only when online); null for none. */
+  imagery: string | null;
   onImageryFail: () => void;
 }
 
@@ -80,7 +81,7 @@ export function LiveMap({ pack, ctx, model, nav, line, pos, selected, simulated,
       <div className="svg-wrap">
         <svg
           ref={svgRef}
-          className={imagery ? 'site-map route-map live-map on-imagery' : 'site-map route-map live-map'}
+          className={imagery !== null ? 'site-map route-map live-map on-imagery' : 'site-map route-map live-map'}
           viewBox={`${view.minX} ${view.minY} ${w} ${h}`}
           role="img"
           aria-labelledby="live-map-title live-map-desc"
@@ -109,17 +110,17 @@ export function LiveMap({ pack, ctx, model, nav, line, pos, selected, simulated,
             The round dot is {who}; the arrow on it points the way {simulated ? 'it is' : 'you are'} moving, and the pale circle shows how accurate the position is. The route is
             drawn as on the route map: solid verified, dashed estimated, dotted unknown. The live banner gives the same information in words.
           </desc>
-          {imagery && <ImageryLayer pack={pack} view={view} widthPx={px.w} onFail={onImageryFail} />}
+          {imagery !== null && <ImageryLayer pack={pack} view={view} widthPx={px.w} apiKey={imagery} onFail={onImageryFail} />}
           <RouteLayers pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} view={view} r={r} />
           {line.points.length > 1 && line.points[0] !== undefined && pos && <LeadIn line={line} model={model} nav={nav} />}
           {pos && <Me pos={pos} r={r} simulated={simulated} />}
         </svg>
-        {imagery && <ImageryCredit />}
+        {imagery !== null && <ImageryCredit />}
       </div>
       <RouteLegend
         pack={pack}
         nav={nav}
-        imagery={imagery}
+        imagery={imagery !== null}
         extra={
           <li>
             <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true" className="me">

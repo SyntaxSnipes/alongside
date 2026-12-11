@@ -4,8 +4,8 @@ import { mapProjection } from '../core/live-nav';
 import type { SitePack } from '../core/schema';
 import { chooseZoom, ESRI_IMAGERY, tileBounds, tilesFor } from '../core/tiles';
 
-// Optional satellite imagery behind the route, online only. Tiles come straight from Esri's
-// server; the service worker does not cache them (no runtime caching is configured), so nothing
+// Optional satellite imagery behind the route, online only, offered only when the build has an
+// API key (src/app/imagery-key.ts). Tiles come straight from Esri's server; the service worker does not cache them (no runtime caching is configured), so nothing
 // is kept for offline use. With no connection, or when a tile fails, the page shows the plain
 // map and says why (docs/DECISIONS.md, 2026-12-11).
 
@@ -42,7 +42,7 @@ export function useSize(ref: RefObject<Element | null>): { w: number; h: number 
 }
 
 /** Imagery tiles covering the view, placed in the map's metre coordinates. Hidden from assistive technology. */
-export function ImageryLayer({ pack, view, widthPx, onFail }: { pack: SitePack; view: Bounds; widthPx: number; onFail: () => void }) {
+export function ImageryLayer({ pack, view, widthPx, apiKey, onFail }: { pack: SitePack; view: Bounds; widthPx: number; apiKey: string; onFail: () => void }) {
   const proj = useMemo(() => mapProjection(pack.meta.projection), [pack]);
   const nw = proj.toLatLon([view.minX, view.minY]);
   const se = proj.toLatLon([view.maxX, view.maxY]);
@@ -59,7 +59,7 @@ export function ImageryLayer({ pack, view, widthPx, onFail }: { pack: SitePack; 
         return (
           <image
             key={`${t.z}/${t.x}/${t.y}`}
-            href={ESRI_IMAGERY.url(t.z, t.x, t.y)}
+            href={ESRI_IMAGERY.url(t.z, t.x, t.y, apiKey)}
             x={a[0] - pad}
             y={a[1] - pad}
             width={c[0] - a[0] + 2 * pad}

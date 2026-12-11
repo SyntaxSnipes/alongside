@@ -25,6 +25,8 @@ import { speak, stopSpeaking } from './speech';
 // the pure functions in src/core/live-nav.ts, which are unit tested.
 
 export type LiveStatus = 'off' | 'waiting' | 'running' | 'arrived';
+/** Whether the screen is being kept on (Screen Wake Lock API) while navigating. */
+export type WakeState = 'off' | 'on' | 'unsupported' | 'refused';
 
 export interface Position {
   xy: XY;
@@ -69,6 +71,8 @@ export function useLiveNav(a: Args) {
   const [message, setMessage] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [reroutes, setReroutes] = useState(0);
+  const [wake, setWake] = useState<WakeState>('off');
+  const wakeLock = useRef<WakeLockSentinel | null>(null);
 
   // Latest values for the GPS and timer callbacks, which outlive a render.
   const args = useRef(a);
@@ -96,13 +100,43 @@ export function useLiveNav(a: Args) {
     if (r.current.voice) speak([text], () => {});
   }, []);
 
+  /** Keep the screen on while navigating, so the phone does not lock mid-route. */
+  const keepAwake = useCallback(async () => {
+    const wl = typeof navigator !== 'undefined' ? navigator.wakeLock : undefined;
+    if (!wl?.request) return setWake('unsupported');
+    if (wakeLock.current && !wakeLock.current.released) return setWake('on');
+    try {
+      const lock = await wl.request('screen');
+      // Navigation ended while the request was pending: do not keep the screen on.
+      if (r.current.status === 'off' || r.current.status === 'arrived') {
+        void lock.release().catch(() => {});
+        return;
+      }
+      wakeLock.current = lock;
+      setWake('on');
+      // The browser drops the lock when the page is hidden; it is asked for again when it is shown.
+      lock.addEventListener('release', () => {
+        if (wakeLock.current === lock) setWake('off');
+      });
+    } catch {
+      setWake('refused');
+    }
+  }, []);
+  const letSleep = useCallback(() => {
+    const lock = wakeLock.current;
+    wakeLock.current = null;
+    setWake('off');
+    if (lock && !lock.released) void lock.release().catch(() => {});
+  }, []);
+
   const halt = useCallback(() => {
+    letSleep();
     const s = r.current;
     if (s.timer !== null) clearInterval(s.timer);
     if (s.watch !== null && typeof navigator !== 'undefined' && 'geolocation' in navigator) navigator.geolocation.clearWatch(s.watch);
     s.timer = null;
     s.watch = null;
-  }, []);
+  }, [letSleep]);
 
   const setStatusBoth = (st: LiveStatus) => {
     r.current.status = st;
@@ -207,6 +241,7 @@ export function useLiveNav(a: Args) {
     setVoiceState(o.voice);
     setMessage(null);
     setReroutes(0);
+    void keepAwake();
     const steps = args.current.nav?.steps ?? [];
     if (o.simulate) {
       setStatusBoth('running');
@@ -216,6 +251,7 @@ export function useLiveNav(a: Args) {
       return;
     }
     if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
+      halt();
       setStatusBoth('off');
       setMessage('This browser cannot give a location, so live navigation cannot follow you. "Simulate walk" and "Start step by step" still work.');
       return;
@@ -286,7 +322,17 @@ export function useLiveNav(a: Args) {
     stopSpeaking();
   }, [halt]);
 
-  return { status, simulated, speed, setSpeed, voice, setVoice, state, pos, line, message, announcement, reroutes, start, stop, wrongTurn };
+  // Back on the page while navigating: ask for the wake lock again (it is released when hidden).
+  useEffect(() => {
+    const onVisible = () => {
+      const st = r.current.status;
+      if (document.visibilityState === 'visible' && (st === 'running' || st === 'waiting')) void keepAwake();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [keepAwake]);
+
+  return { status, simulated, speed, setSpeed, voice, setVoice, state, pos, line, message, announcement, reroutes, wake, start, stop, wrongTurn };
 }
 
 export type LiveNav = ReturnType<typeof useLiveNav>;

@@ -17,7 +17,8 @@ interface Props {
   nav: NavResult;
   selected: number | null;
   /** Draw satellite tiles behind the route (the page only sets this when online). */
-  imagery: boolean;
+  /** The imagery API key while satellite tiles are to be drawn (the page sets it only when online); null for none. */
+  imagery: string | null;
   onImageryFail: () => void;
 }
 
@@ -183,7 +184,7 @@ export function RouteLegend({ pack, nav, imagery, extra }: { pack: SitePack; nav
 export function RouteMap({ pack, ctx, model, nav, selected, imagery, onImageryFail }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const size = useSize(svgRef);
-  const view = useMemo(() => routeView(model, nav, imagery ? size.h / size.w : undefined), [model, nav, imagery, size]);
+  const view = useMemo(() => routeView(model, nav, imagery !== null ? size.h / size.w : undefined), [model, nav, imagery, size]);
   const w = view.maxX - view.minX;
   const h = view.maxY - view.minY;
   const r = Math.max(w, h) / 45;
@@ -195,7 +196,7 @@ export function RouteMap({ pack, ctx, model, nav, selected, imagery, onImageryFa
       <div className="svg-wrap">
         <svg
           ref={svgRef}
-          className={imagery ? 'site-map route-map on-imagery' : 'site-map route-map'}
+          className={imagery !== null ? 'site-map route-map on-imagery' : 'site-map route-map'}
           viewBox={`${view.minX} ${view.minY} ${w} ${h}`}
           role="img"
           aria-labelledby="route-map-title route-map-desc"
@@ -207,12 +208,12 @@ export function RouteMap({ pack, ctx, model, nav, selected, imagery, onImageryFa
             The route is {pct(shares.verified)} verified (solid line), {pct(shares.estimated)} estimated (dashed) and {pct(shares.unknown)} unknown
             (dotted). Numbered circles mark where each step starts; the numbered list of steps gives the same information as text.
           </desc>
-          {imagery && <ImageryLayer pack={pack} view={view} widthPx={size.w} onFail={onImageryFail} />}
+          {imagery !== null && <ImageryLayer pack={pack} view={view} widthPx={size.w} apiKey={imagery} onFail={onImageryFail} />}
           <RouteLayers pack={pack} ctx={ctx} model={model} nav={nav} selected={selected} view={view} r={r} />
         </svg>
-        {imagery && <ImageryCredit />}
+        {imagery !== null && <ImageryCredit />}
       </div>
-      <RouteLegend pack={pack} nav={nav} imagery={imagery} />
+      <RouteLegend pack={pack} nav={nav} imagery={imagery !== null} />
     </figure>
   );
 }

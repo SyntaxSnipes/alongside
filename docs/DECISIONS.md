@@ -796,3 +796,12 @@ estimated).
 - **Offline page:** in the style of "03 · Offline maps", but it reports only what this device's cache holds
   (read through the Cache API), not a download flow we do not have.
 - Not copied: the "Waymark" name, invented figures, log-in, accounts, welcome screens, Explore.
+- **Owner dashboard (design 05):** Print and Export sit beside the breadcrumb; then eyebrow, heading, four stat
+  cards (barriers found, trips blocked for each group, trips unlocked by the plan), the provenance line, the map
+  beside "Top fixes in the plan" and "What needs attention", and a barrier table with Priority and Status pills.
+  The other headline figures follow in "More figures"; budget, detail lists and the site picker come after.
+- **Priority pills restate the ranked plan and change no figure:** High = funded within the current budget,
+  Medium = ranked next if the budget grows, Low = not ranked (unlocks no further key trip, or has no cost or no
+  fix). **Status pills** are the barrier's verification (Verified, Estimated, Unknown). The design's
+  New / In review / Fixed statuses are not used: we have no report workflow. **Location** is the nearest place
+  entrance, by straight-line distance.

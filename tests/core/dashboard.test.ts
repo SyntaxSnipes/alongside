@@ -5,6 +5,7 @@ import { parseCsv } from '../../src/core/csv';
 import {
   PLAN_CSV_COLUMNS,
   barrierNumbers,
+  barrierRows,
   barrierXY,
   buildDashboard,
   mapModel,
@@ -170,5 +171,40 @@ describe('exports', () => {
     const j = metricsJson(buildDashboard(ctx, { budgetAED: Infinity, weights: ones }), pack) as Record<string, unknown>;
     expect(j).toMatchObject({ simulated: true, warning: expect.stringMatching(/^SIMULATED/), options: { budgetAED: null } });
     expect(JSON.parse(JSON.stringify(j))).toEqual(j);
+  });
+});
+
+describe('barrierRows: priority and nearest place for the dashboard table', () => {
+  const model = mapModel(pack);
+  it('high = funded in the plan, medium = ranked next, low = the rest; ordered by step then number', () => {
+    const d = buildDashboard(ctx, { budgetAED: 2000, weights: ones });
+    const rows = barrierRows(d, pack, model);
+    expect(rows).toHaveLength(pack.barriers.length);
+    const high = rows.filter((r) => r.priority === 'high');
+    expect(high.map((r) => r.barrier.id)).toEqual(d.rank.plan.flatMap((s) => s.barrierIds));
+    expect(high[0]!.step).toBe(1);
+    const medium = rows.filter((r) => r.priority === 'medium');
+    expect(medium.map((r) => r.barrier.id)).toEqual(d.rank.more.flatMap((s) => s.barrierIds));
+    expect(medium.map((r) => r.step)).toEqual([...medium.map((r) => r.step)].sort((a, b) => a! - b!));
+    const low = rows.filter((r) => r.priority === 'low');
+    expect(low.every((r) => r.step === null)).toBe(true);
+    expect(low.map((r) => r.number)).toEqual([...low.map((r) => r.number)].sort((a, b) => a - b));
+    expect(rows.map((r) => r.priority)).toEqual([...high, ...medium, ...low].map((r) => r.priority));
+  });
+  it('a bigger budget moves fixes from medium to high, and changes no figure', () => {
+    const small = buildDashboard(ctx, { budgetAED: 2000, weights: ones });
+    const big = buildDashboard(ctx, { budgetAED: Infinity, weights: ones });
+    const count = (d: typeof small, p: string) => barrierRows(d, pack, model).filter((r) => r.priority === p).length;
+    expect(count(big, 'high')).toBeGreaterThan(count(small, 'high'));
+    expect(count(big, 'medium')).toBe(0);
+  });
+  it('names the nearest place entrance, with its straight-line distance', () => {
+    const rows = barrierRows(buildDashboard(ctx, { budgetAED: Infinity, weights: ones }), pack, model);
+    for (const r of rows) {
+      const at = barrierXY(model, r.barrier)!;
+      const best = Math.min(...pack.places.flatMap((p) => p.entrances.map((e) => model.nodeXY.get(e.nodeId)!)).map((xy) => Math.hypot(xy[0] - at[0], xy[1] - at[1])));
+      expect(r.near!.distanceM).toBeCloseTo(best, 6);
+      expect(pack.places.some((p) => p.name === r.near!.name)).toBe(true);
+    }
   });
 });

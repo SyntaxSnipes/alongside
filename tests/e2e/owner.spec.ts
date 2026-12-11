@@ -91,6 +91,21 @@ test('switching to the pilot removes the banner; a pack file can be opened and a
   await expect(page.getByRole('note', { name: 'Simulated data warning' })).toBeVisible();
 });
 
+test('four stat cards, then a barrier table whose priority pills follow the budget', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('.figures > .stat')).toHaveCount(4);
+  const table = page.getByRole('region', { name: 'Barriers and their priority' }).getByRole('table');
+  await expect(table.getByRole('columnheader')).toHaveText(['Barrier', 'Location', 'Fix cost', 'Priority', 'Status']);
+  await expect(table.getByRole('row')).toHaveCount(13); // header and the sample's 12 barriers
+  await expect(table.getByText('High', { exact: true })).toHaveCount(3); // the plan's 3 fixes at 14,000 AED
+  await expect(table.getByRole('row').nth(1)).toContainText(/Near .+ \(\d+ m\)/);
+  await page.getByLabel('Budget in AED (type an exact amount)').fill('2000');
+  await expect(status(page)).toHaveText('Plan: 1 fix, 2,000 AED, unlocking 2 trips across both groups.');
+  await expect(table.getByText('High', { exact: true })).toHaveCount(1);
+  await expect(table.getByText('Medium', { exact: true })).toHaveCount(2);
+  await expect(table.getByRole('row').nth(1).getByRole('rowheader')).toHaveText(/^#7 /);
+});
+
 for (const scheme of ['light', 'dark'] as const) {
   test(`no serious or critical axe violations on the loaded dashboard (${scheme})`, async ({ page }) => {
     await useScheme(page, scheme);

@@ -127,6 +127,7 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
             {/* Inside <main> so it is in a landmark and read first after "Skip to main content". */}
             <SimulatedBanner show={containsSimulatedData} />
             <div className="page-head">
+              <div className="page-head-top">
               {route !== 'home' && (
                 <nav aria-label="Breadcrumb" className="breadcrumb">
                   <ol>
@@ -138,6 +139,9 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
                   </ol>
                 </nav>
               )}
+                {/* A page may put its actions here (the owner dashboard's Print and Export). */}
+                <div id="page-actions" className="page-actions no-print" />
+              </div>
               {info.eyebrow && <p className="eyebrow">{info.eyebrow.replace('{site}', site.short)}</p>}
               <h1 id="page-title" tabIndex={-1}>
                 {info.title}

@@ -274,6 +274,45 @@ export function barrierNumbers(barriers: readonly Barrier[]): ReadonlyMap<string
   return new Map(barriers.map((b, i) => [b.id, i + 1]));
 }
 
+/**
+ * Priority, as the dashboard table shows it. It only restates the ranked plan, changing no figure:
+ * high = funded within the budget; medium = ranked next, if the budget grows; low = not ranked
+ * (fixing it unlocks or eases no further key trip, or it has no cost or no fix).
+ */
+export type Priority = 'high' | 'medium' | 'low';
+export interface BarrierRow {
+  barrier: Barrier;
+  number: number;
+  priority: Priority;
+  /** Position in the ranking (1 = first funded), for high and medium. */
+  step: number | null;
+  /** The nearest place entrance, in metres along a straight line. */
+  near: { placeId: string; name: string; distanceM: number } | null;
+}
+
+/** Every barrier with its priority and nearest place: high first (in plan order), then medium, then low by number. */
+export function barrierRows(d: Pick<Dashboard, 'rank'>, pack: Pick<SitePack, 'barriers' | 'places'>, m: MapModel): BarrierRow[] {
+  const numbers = barrierNumbers(pack.barriers);
+  const stepOf = new Map<string, { priority: Priority; step: number }>();
+  d.rank.plan.forEach((s, i) => s.barrierIds.forEach((id) => stepOf.set(id, { priority: 'high', step: i + 1 })));
+  d.rank.more.forEach((s, i) => s.barrierIds.forEach((id) => stepOf.set(id, { priority: 'medium', step: d.rank.plan.length + i + 1 })));
+  const doors = pack.places.flatMap((p) => p.entrances.map((e) => ({ place: p, xy: m.nodeXY.get(e.nodeId) })).filter((x) => x.xy));
+  const rows = pack.barriers.map((barrier): BarrierRow => {
+    const at = barrierXY(m, barrier);
+    let near: BarrierRow['near'] = null;
+    if (at) {
+      for (const dr of doors) {
+        const dist = Math.hypot(dr.xy![0] - at[0], dr.xy![1] - at[1]);
+        if (!near || dist < near.distanceM) near = { placeId: dr.place.id, name: dr.place.name, distanceM: dist };
+      }
+    }
+    const r = stepOf.get(barrier.id);
+    return { barrier, number: numbers.get(barrier.id)!, priority: r?.priority ?? 'low', step: r?.step ?? null, near };
+  });
+  const order: Record<Priority, number> = { high: 0, medium: 1, low: 2 };
+  return rows.sort((a, b) => order[a.priority] - order[b.priority] || (a.step ?? 0) - (b.step ?? 0) || a.number - b.number);
+}
+
 /** Five marker shapes, so a barrier's kind is never shown by colour alone. */
 export type MarkerShape = 'triangle' | 'square' | 'diamond' | 'circle' | 'pentagon';
 export const MARKER_GROUPS: readonly { shape: MarkerShape; label: string; types: readonly Barrier['type'][] }[] = [

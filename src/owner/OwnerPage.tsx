@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useSite } from '../app/site-context';
 import { download } from '../app/download';
-import { Download, Printer } from '../app/icons';
+import { Download, Info, Printer } from '../app/icons';
 import { hashQuery } from '../app/routes';
 import { SitePicker } from '../app/SitePicker';
 import { localToday, type LoadedPack } from '../app/sites';
@@ -11,8 +12,9 @@ import type { ProfileId } from '../core/schema';
 import { Controls, type ControlValues } from './Controls';
 import { FixList } from './FixList';
 import { aed, shortDate } from './format';
-import { Headline } from './Headline';
-import { Attention, FixBars } from './Overview';
+import { Headline, MoreFigures } from './Headline';
+import { Attention, TopFixes } from './Overview';
+import { BarrierTable } from './BarrierTable';
 import { SiteMap } from './SiteMap';
 import { PlaceTable } from './PlaceTable';
 import { TripTable } from './TripTable';
@@ -98,27 +100,32 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
       <p className="print-only">
         Budget {aed(d.options.budgetAED)}; group weights: wheelchair {d.options.weights.wheelchair}, blind / low vision {d.options.weights.blv}.
       </p>
+      <Headline d={d} />
+      <Provenance pack={pack} />
+      <div className="grid-map">
+        <SiteMap
+          pack={pack}
+          ctx={ctx}
+          model={model}
+          planIds={planIds}
+          tripId={tripId}
+          onTripChange={setTripId}
+          profile={profile}
+          onProfileChange={setProfile}
+        />
+        <div className="side-cards">
+          <TopFixes d={d} barriers={pack.barriers} />
+          <Attention d={d} />
+        </div>
+      </div>
+      <BarrierTable d={d} pack={pack} model={model} />
+      <MoreFigures d={d} />
       <Controls values={values} maxBudgetAED={maxBudget} onChange={setValues} />
       <p className="status" role="status">
         {busy
           ? 'Updating the plan…'
           : `Plan: ${d.headline.planSteps} ${d.headline.planSteps === 1 ? 'fix' : 'fixes'}, ${aed(d.headline.planCostAED)}, unlocking ${d.headline.unlockedWeighted.optimistic} ${d.headline.unlockedWeighted.optimistic === 1 ? 'trip' : 'trips'} across both groups.`}
       </p>
-      <Headline d={d} />
-      <div className="grid-2">
-        <FixBars d={d} barriers={pack.barriers} />
-        <Attention d={d} />
-      </div>
-      <SiteMap
-        pack={pack}
-        ctx={ctx}
-        model={model}
-        planIds={planIds}
-        tripId={tripId}
-        onTripChange={setTripId}
-        profile={profile}
-        onProfileChange={setProfile}
-      />
       {linkedNote && (
         <p className="notice" role="status">
           {linkedNote}
@@ -161,31 +168,44 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
   );
 }
 
-/** The pack's provenance line and the page actions, above the site picker. */
-function PackToolbar({ pack }: { pack: LoadedPack['pack'] }) {
+/** Where the figures come from, under the stat cards. */
+function Provenance({ pack }: { pack: LoadedPack['pack'] }) {
+  return (
+    <p className="info-note provenance">
+      <Info />
+      <span>
+        <strong>{pack.meta.areaName}</strong>. Pack built {shortDate(pack.meta.builtAt)}.{' '}
+        {pack.meta.auditDates.length > 0 ? `Audit walks: ${pack.meta.auditDates.map(shortDate).join(', ')}.` : 'No audit walks yet: barriers come from map tags only.'}{' '}
+        {pack.meta.osm ? `Paths from OpenStreetMap, extract of ${shortDate(pack.meta.osm.extractTimestamp)}.` : 'Paths are invented (simulated).'}
+      </span>
+    </p>
+  );
+}
+
+/** Renders into the page header's action slot (beside the breadcrumb, as in the design). */
+function HeadActions({ children }: { children: ReactNode }) {
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  useEffect(() => setEl(document.getElementById('page-actions')), []);
+  return el ? createPortal(children, el) : null;
+}
+
+function PageActions() {
   const goExport = () => {
     const h = document.getElementById('export-h');
     h?.scrollIntoView({ block: 'start' });
     h?.focus();
   };
   return (
-    <div className="toolbar">
-      <p className="lede">
-        <strong>{pack.meta.areaName}</strong>. Pack built {shortDate(pack.meta.builtAt)}.{' '}
-        {pack.meta.auditDates.length > 0 ? `Audit walks: ${pack.meta.auditDates.map(shortDate).join(', ')}.` : 'No audit walks yet: barriers come from map tags only.'}{' '}
-        {pack.meta.osm ? `Paths from OpenStreetMap, extract of ${shortDate(pack.meta.osm.extractTimestamp)}.` : 'Paths are invented (simulated).'}
-      </p>
-      <div className="toolbar-actions no-print">
-        <button type="button" onClick={() => window.print()}>
-          <Printer />
-          Print report
-        </button>
-        <button type="button" className="primary" onClick={goExport}>
-          <Download />
-          Export
-        </button>
-      </div>
-    </div>
+    <HeadActions>
+      <button type="button" onClick={() => window.print()}>
+        <Printer />
+        Print report
+      </button>
+      <button type="button" className="primary" onClick={goExport}>
+        <Download />
+        Export summary
+      </button>
+    </HeadActions>
   );
 }
 
@@ -193,8 +213,7 @@ export function OwnerPage() {
   const { state } = useSite();
   return (
     <>
-      {state.status === 'ready' && <PackToolbar pack={state.data.pack} />}
-      <SitePicker />
+      {state.status === 'ready' && <PageActions />}
       {state.status === 'loading' && <p role="status">Loading the site data…</p>}
       {state.status === 'error' && (
         <p className="notice problem" role="alert">
@@ -202,6 +221,7 @@ export function OwnerPage() {
         </p>
       )}
       {state.status === 'ready' && <DashboardView key={state.data.pack.meta.siteId + state.data.pack.meta.builtAt} loaded={state.data} />}
+      <SitePicker />
     </>
   );
 }

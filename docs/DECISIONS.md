@@ -658,3 +658,15 @@ estimated).
   campus side of that road. The ranked plan now unlocks 14 weighted trips for 165,000 AED (was 9 for 140,000 AED).
 - **Step-free:** every hall is "unknown", as the team asked. The AUS claim of a ramp at each hall is kept in the note;
   "reported" already counted as unknown, so this changes no figure.
+
+## 2026-12-11: screenshot source kept as a description, file removed from the repository
+
+- **Source of the hall identities:** a Google Maps screenshot (satellite view of the AUS residence area, with the
+  labels GH Men Dorm, KL Mens Dorms, Dorms PQ, Dorm MN, AB Women Dorm, CD Women Dorm, AUS women Dorm GH and IJ
+  Women's Dorm), supplied by the team on 2026-12-11. Only its labels were used; every coordinate is from OSM.
+- **The file was removed from the repository and its whole history** (`git filter-repo`, then a force-push).
+  Why: Google's terms and the imagery copyright (Airbus/Maxar) do not allow redistributing it, and the places no
+  longer depend on it. Rejected: deleting it in a new commit only, which would leave it in the pushed history.
+- **The unlabelled fifth complex stays unnamed and excluded**; E & F Men Dorm, AB Dorms and Block L2 are skipped
+  for now (team decisions). Door and identity checks are to be done by desk audit (Street View), since the team
+  cannot visit campus.

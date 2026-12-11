@@ -5,7 +5,7 @@
     "file": "docs/aus-places-trips.json",
     "compiled": "2026-12-10",
     "dataLicence": "Coordinates derived from OpenStreetMap (ODbL, (c) OpenStreetMap contributors); building names from aus.edu",
-    "halls": "2026-12-11: the 3 hall entries replaced by 8 named halls. Halls identified from the team's screenshot docs/campus-dorms.png; coordinates from OSM buildings and entrance nodes (OSM data 2026-12-11T10:43Z). 2 trips added so each men's hall has 2."
+    "halls": "2026-12-11: the 3 hall entries replaced by 8 named halls. Halls identified from the labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository; coordinates from OSM buildings and entrance nodes (OSM data 2026-12-11T10:43Z). 2 trips added so each men's hall has 2."
   },
   "places": [
     {
@@ -275,7 +275,7 @@
         }
       ],
       "coordConfidence": "osm_building_no_door",
-      "source": "Building https://www.openstreetmap.org/relation/17337448 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "source": "Building https://www.openstreetmap.org/relation/17337448 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the hall labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository (labels only; the coordinate comes from OSM, not from Google).",
       "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
@@ -294,7 +294,7 @@
         }
       ],
       "coordConfidence": "osm_building_no_door",
-      "source": "Building https://www.openstreetmap.org/relation/17212215 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "source": "Building https://www.openstreetmap.org/relation/17212215 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the hall labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository (labels only; the coordinate comes from OSM, not from Google).",
       "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
@@ -313,7 +313,7 @@
         }
       ],
       "coordConfidence": "osm_building_no_door",
-      "source": "Building https://www.openstreetmap.org/way/179696819 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "source": "Building https://www.openstreetmap.org/way/179696819 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the hall labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository (labels only; the coordinate comes from OSM, not from Google).",
       "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
@@ -332,7 +332,7 @@
         }
       ],
       "coordConfidence": "osm_building_no_door",
-      "source": "Building https://www.openstreetmap.org/way/205718932 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "source": "Building https://www.openstreetmap.org/way/205718932 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the hall labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository (labels only; the coordinate comes from OSM, not from Google).",
       "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
@@ -351,7 +351,7 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/11726924605 on building https://www.openstreetmap.org/relation/2763535. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "source": "Entrance node https://www.openstreetmap.org/node/11726924605 on building https://www.openstreetmap.org/relation/2763535. Which OSM building this is: matched from the hall labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository (labels only; the coordinate comes from OSM, not from Google).",
       "note": "Door mapped in OSM; confirm it is the main door. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
@@ -370,7 +370,7 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/2156874468 on building https://www.openstreetmap.org/relation/2763537. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "source": "Entrance node https://www.openstreetmap.org/node/2156874468 on building https://www.openstreetmap.org/relation/2763537. Which OSM building this is: matched from the hall labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository (labels only; the coordinate comes from OSM, not from Google).",
       "note": "Door mapped in OSM; confirm it is the main door. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
@@ -389,7 +389,7 @@
         }
       ],
       "coordConfidence": "osm_node_assigned",
-      "source": "Entrance node https://www.openstreetmap.org/node/11726924600 on building https://www.openstreetmap.org/relation/2763536. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "source": "Entrance node https://www.openstreetmap.org/node/11726924600 on building https://www.openstreetmap.org/relation/2763536. Which OSM building this is: matched from the hall labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository (labels only; the coordinate comes from OSM, not from Google).",
       "note": "Door mapped in OSM; confirm it is the main door. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },
@@ -408,7 +408,7 @@
         }
       ],
       "coordConfidence": "osm_building_no_door",
-      "source": "Building https://www.openstreetmap.org/relation/17337569 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the team's Google Maps screenshot docs/campus-dorms.png (labels only; the coordinate comes from OSM, not from Google).",
+      "source": "Building https://www.openstreetmap.org/relation/17337569 (no door mapped); point = the point on its outline nearest a junction of the OSM footpath network. Which OSM building this is: matched from the hall labels in a Google Maps screenshot of the AUS residence area (satellite view with hall labels) that the team supplied on 2026-12-11; the file is not kept in the repository (labels only; the coordinate comes from OSM, not from Google).",
       "note": "Door not mapped: the point is on the building but may be on the wrong side. Find the main door on campus. AUS Residential Halls page https://www.aus.edu/node/92056 says each hall has a ramp at its entrance: a university claim, not checked by the team.",
       "provenance": "osm"
     },

@@ -97,27 +97,25 @@ Each entry says what is unknown, why it matters, and how to close it.
   claim). The team set every hall to "unknown" on 2026-12-11; the claim is kept in each hall's note. Either way it
   counts as not known in the figures.
 
-## Residential halls (from docs/campus-dorms.png, 2026-12-11)
+## Residential halls (from the team's Google Maps screenshot, 2026-12-11)
 
-- **Which building is which comes from a Google Maps screenshot.** Only its labels were used, to tell which OSM
-  building is which; every coordinate is from OSM. Google's terms limit using Maps content to make other data, and
-  the imagery is © Airbus/Maxar, so: confirm the eight halls on campus, and never copy anything from it into
-  OpenStreetMap. **The screenshot was committed in e949b08 and pushed to GitHub.** If the repository is or will be
-  public, remove it from the repository (and from its history) and keep it outside the repo; the places no longer
-  need it.
+The team cannot visit campus, so every check below is a desk audit, logged as estimated.
+
+- **Which building is which comes from a Google Maps screenshot's labels**; every coordinate is from OSM. Google's
+  terms limit using Maps content to make other data, and its imagery is © Airbus/Maxar, so never copy anything
+  from it into OpenStreetMap. The screenshot was removed from the repository and its history on 2026-12-11.
+  **Confirm via desk audit (Street View):** that each of the eight halls is the building its label suggests.
 - **Five halls have no door mapped** (GH Men, KL Men, PQ, MN, IJ Women): the point is on the building where it is
-  nearest a footpath junction, and the main door may be on another side. Find each main door on campus.
-- **Three mapped doors** (AB, CD and GH Women, OSM `entrance=yes`): confirm each is the main door.
-- **An unlabelled fifth residence complex** (OSM relation 2763533, south of AB Women, beside the Sharjah Co-op) has
-  no hall name in the screenshot. The old "women's hall 1" point was on it. Which hall is it?
-- **Not added:** the screenshot also labels "E & F Men Dorm", "AB Dorms" and "Block L2" (men's side). Are they
-  residential halls students use, and should they have trips?
+  nearest a footpath junction, and the main door may be on another side. **Confirm via desk audit (Street View):**
+  where each main door is.
+- **Three mapped doors** (AB, CD and GH Women, OSM `entrance=yes`). **Confirm via desk audit (Street View):** that
+  each is the main door.
+- **The unlabelled fifth residence complex** (OSM relation 2763533, south of AB Women, beside the Sharjah Co-op)
+  stays unnamed and has no place or trips (team decision, 2026-12-11).
+- **Skipped for now** (team decision, 2026-12-11): "E & F Men Dorm", "AB Dorms" and "Block L2", which the screenshot
+  also labels on the men's side. They have no places or trips.
 - **Two trips were added** so each men's hall has two: Dorm MN to SBA (residence to class) and Dorm MN to Student
   Center (daily services). The team should confirm they are trips that matter.
-- **ESB's three doors**: none is known to be step-free; ESB has a service lift mapped indoors but no passenger lift.
-- **Health Center** is on the LAN lower floor and shares LAN's door: whether a lift or ramp reaches it is unknown.
-- **Unnamed OSM features left out** at the team's request: two gates (OSM nodes 11740798468, 6426444273) and an
-  unnamed building east of the Women's Welcome Center.
 
 ## Restyle (Prompt A)
 

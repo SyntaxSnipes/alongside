@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// The AUS pilot is the default site. Its places come from docs/aus-places-trips.json (halls from docs/campus-dorms.png); the
+// The AUS pilot is the default site. Its places come from docs/aus-places-trips.json (halls matched from a screenshot's labels); the
 // figures below are those printed by `npm run metrics -- --site aus` (OSM tags only, no audit yet).
 
 // The eight named halls replaced three placeholder entries on 2026-12-11. Four have no door

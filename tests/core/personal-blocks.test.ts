@@ -134,7 +134,7 @@ describe('saving the obstacle as a user report', () => {
       edgeIdHint: 'sim:A2-B2',
     });
     expect(r.record.location.to).toBeUndefined();
-    expect(r.record.location.note).toBe('Reported in ButterflyNAV as somewhere along step 2: "Turn left along the footpath for 100 m." The point is the start of that step.');
+    expect(r.record.location.note).toBe('Reported in Alongside as somewhere along step 2: "Turn left along the footpath for 100 m." The point is the start of that step.');
     expect(r.file.observations).toHaveLength(1);
   });
 
@@ -168,6 +168,6 @@ describe('saving the obstacle as a user report', () => {
     const barrier = { ...ctx.barriers[0]!, provenance: 'audit' as const, verification: r.record.verification };
     expect(verificationWords(barrier)).toBe('reported by a user, not yet checked');
     expect(verificationText(barrier)).toBe('estimated (user report)');
-    expect(dataSourceText(barrier)).toBe('user report (ButterflyNAV)');
+    expect(dataSourceText(barrier)).toBe('user report (route page)');
   });
 });

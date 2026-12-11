@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Butterfly, Chart, Chevron, Clipboard, Route, type IconProps } from './icons';
+import { Chart, Chevron, Clipboard, LogoMark, Route, type IconProps } from './icons';
 import { NAV_ORDER, ROUTES, hrefFor, type RouteId } from './routes';
 import { SimulatedBanner } from './SimulatedBanner';
 import { useSite } from './site-context';
@@ -30,13 +30,13 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
   // arrived. Update the title and move focus to the new page's <h1> so it is announced.
   // Skipped on first load, where the browser's normal page-load behaviour applies.
   useEffect(() => {
-    document.title = route === 'home' ? 'ButterflyNAV' : `${info.title} · ButterflyNAV`;
+    document.title = route === 'home' ? 'Alongside' : `${info.title} · Alongside`;
     if (firstRender.current) {
       firstRender.current = false;
       return;
     }
     // A page may already have moved focus to a linked item inside <main> (e.g. the owner
-    // dashboard focusing a fix linked from ButterflyNAV); child effects run first, so keep it.
+    // dashboard focusing a fix linked from the route page); child effects run first, so keep it.
     const active = document.activeElement;
     if (active && active !== document.body && mainRef.current?.contains(active)) return;
     document.getElementById('page-title')?.focus();
@@ -60,9 +60,9 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
         <header className="sidebar">
           <a className="brand" href={hrefFor('home')} aria-current={route === 'home' ? 'page' : undefined}>
             <span className="logo-tile">
-              <Butterfly size={22} />
+              <LogoMark size={22} />
             </span>
-            <span className="wordmark">ButterflyNAV</span>
+            <span className="wordmark">Alongside</span>
           </a>
           <nav aria-label="Main" className="side-nav">
             <p className="nav-label" aria-hidden="true">
@@ -98,7 +98,7 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
                 <nav aria-label="Breadcrumb" className="breadcrumb">
                   <ol>
                     <li>
-                      <a href={hrefFor('home')}>ButterflyNAV</a>
+                      <a href={hrefFor('home')}>Alongside</a>
                       <Chevron />
                     </li>
                     <li aria-current="page">{info.title}</li>

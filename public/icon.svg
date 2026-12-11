@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ButterflyNAV">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Alongside">
   <rect width="512" height="512" rx="96" fill="#1446a0"/>
   <!-- Two wings drawn as path segments meeting at a node: a butterfly and a route at once. -->
   <path d="M256 256 C 190 120, 90 130, 110 230 C 120 285, 190 290, 256 256 Z" fill="#ffffff"/>

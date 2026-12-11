@@ -21,7 +21,7 @@ import { TripTable } from './TripTable';
 const DEFAULT_BUDGET_AED = 100_000;
 
 /**
- * ButterflyNAV links to "#/owner?barrier=<id>" from a blocked route. Bring that barrier's fix into
+ * The route page links to "#/owner?barrier=<id>" from a blocked route. Bring that barrier's fix into
  * view and move focus to it, so keyboard and screen reader users land on it too. Returns a note
  * when the barrier has no ranked fix.
  */
@@ -86,7 +86,7 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
   const planIds = useMemo(() => new Set(d.rank.plan.flatMap((s) => s.barrierIds)), [d]);
   const numbers = useMemo(() => barrierNumbers(pack.barriers), [pack]);
   const linkedNote = useFocusLinkedFix(numbers);
-  const stem = `${d.simulated ? 'SIMULATED-' : ''}butterflynav-${pack.meta.siteId}-${localToday()}`;
+  const stem = `${d.simulated ? 'SIMULATED-' : ''}alongside-${pack.meta.siteId}-${localToday()}`;
   const showTrip = (id: string) => {
     setTripId(id);
     document.getElementById('map-h')?.scrollIntoView();

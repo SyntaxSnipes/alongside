@@ -214,7 +214,7 @@ export interface CostModel {
   unknownMode: UnknownMode;
   /** Barriers treated as fixed: their terms are left out. */
   fixed: ReadonlySet<string>;
-  /** 1 = an edge this user marked blocked in ButterflyNAV (never set for the figures). */
+  /** 1 = an edge this user marked blocked on the route page (never set for the figures). */
   personalBlocked: Uint8Array;
   edgeTerms: readonly (readonly BarrierTerm[])[];
   nodeTerms: readonly (readonly BarrierTerm[])[];
@@ -236,7 +236,7 @@ export interface CostModelOptions {
   unknownMode: UnknownMode;
   /** Barriers treated as fixed (the ranking's "what if"). */
   fixed?: ReadonlySet<string>;
-  /** Edge ids one ButterflyNAV user marked blocked on their device. Routing only; never in the figures. */
+  /** Edge ids one user marked blocked on the route page on their device. Routing only; never in the figures. */
   personalBlocked?: ReadonlySet<string>;
 }
 
@@ -545,7 +545,7 @@ export function routeTrip(
   if (baseline.target === -1) {
     return { ...base, outcome: 'disconnected', passable: false, baselineLengthM: null, limitM: null };
   }
-  // For one ButterflyNAV user, paths they marked blocked do not exist: the shortest path they are
+  // For one user of the route page, paths they marked blocked do not exist: the shortest path they are
   // compared with leaves them out too, so their own block is never blamed on a barrier.
   if (model.personalBlocked.includes(1)) {
     const w = g.edgeLength.slice();

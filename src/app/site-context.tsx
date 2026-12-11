@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { packIsSimulated } from '../core/dashboard';
 import { DEFAULT_SITE_ID, SITES, loadPack, parsePack, type LoadedPack, type PackState, type SiteInfo } from './sites';
 
-// The site the dashboard and ButterflyNAV show: a bundled pack, or a pack file opened from the
+// The site the dashboard and the route page show: a bundled pack, or a pack file opened from the
 // device (kept in memory only). The bundled choice is remembered on this device.
 
 export type SiteChoice = { kind: 'bundled'; site: SiteInfo } | { kind: 'file'; fileName: string };

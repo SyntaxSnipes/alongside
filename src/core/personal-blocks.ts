@@ -5,7 +5,7 @@ import type { Step } from './directions';
 import type { MetricsContext } from './metrics';
 import { AuditFile, BarrierObservation, BarrierType, formatZodError } from './schema';
 
-// "Blocked here" in ButterflyNAV. Two separate things happen, on purpose:
+// "Blocked here" on the route page. Two separate things happen, on purpose:
 //  1. A personal block: the step's path segments are avoided in this person's routes, on this
 //     device only. It never changes the site pack or any figure on the owner dashboard.
 //  2. Optionally, a user report: an audit record (estimated, basis user_report) that the team
@@ -96,12 +96,12 @@ export function addUserReport(ctx: MetricsContext, audit: AuditFile, input: User
     location: {
       from: { lat: a.lat, lon: a.lon, accuracyM: Math.ceil(input.step.distanceM) },
       ...(info.where !== 'point' && b.id !== a.id && { to: { lat: b.lat, lon: b.lon } }),
-      note: `Reported in ButterflyNAV as somewhere along step ${input.stepNumber}: "${input.step.text}" The point is the start of that step.`,
+      note: `Reported in Alongside as somewhere along step ${input.stepNumber}: "${input.step.text}" The point is the start of that step.`,
       method: 'manual',
     },
     measured: {},
     recorded: { date: input.date, auditor: USER_REPORT_AUDITOR },
-    verification: { status: 'estimated', basis: 'user_report', note: 'Reported by a ButterflyNAV user; not checked by the team.' },
+    verification: { status: 'estimated', basis: 'user_report', note: 'Reported by a user of the route page; not checked by the team.' },
     provenance: input.provenance,
     ...(input.step.edgeIds[0] !== undefined && { edgeIdHint: input.step.edgeIds[0] }),
   });

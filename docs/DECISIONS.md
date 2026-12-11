@@ -237,7 +237,7 @@ Checked against a plain linear-scan Dijkstra on 200 seeded random graphs with ra
 
 **Node costs are paid on arrival; the start node's own cost is not.** A trip starting at a kerb is not charged for it.
 
-**Three unknown-segment modes** (approved): `passable` (headline), `penalty` (×1.25, ButterflyNAV's "avoid
+**Three unknown-segment modes** (approved): `passable` (headline), `penalty` (×1.25, the route page's "avoid
 unknown"), `blocked` (pessimistic end of the range).
 
 **The passable test leaves out the unknown penalty** (decision 1, approved): barrier cost ≤ detour ratio × baseline.
@@ -466,7 +466,7 @@ and memory. Changes so the data stays honest:
 - Rejected: a separate "desk" confidence level between verified and estimated. It would add a fourth label to every
   figure and map for little gain; estimated with a named basis says the same thing.
 
-## 2026-12-10: ButterflyNAV, the route page (M4)
+## 2026-12-10: the route page (M4)
 
 **Text first, map second.** The answer is the numbered list of steps; the map shows the same route and is described
 in text (title, description, legend, barrier list). The summary gives length, minutes, crossings and the share of the
@@ -558,7 +558,7 @@ estimated).
 - **Three new place categories:** services, sports, prayer. The team's "academic" maps to classroom and "residence"
   to dorm. Trip labels from the file are not stored: the app builds them from place names.
 - **Trip set ids** were not in the file: `residence-to-class`, `gate-bus-to-buildings`, `daily-services`.
-- **AUS is now the default site** for the dashboard and ButterflyNAV. The end-to-end tests for the sample choose it
+- **AUS is now the default site** for the dashboard and the route page. The end-to-end tests for the sample choose it
   explicitly.
 
 ## 2026-12-10: restyle to the team's design spec (Prompt A), page 1: shell and /owner
@@ -729,4 +729,17 @@ estimated).
   navigation stops for any reason; asked for again when the page becomes visible (browsers drop it when hidden).
   The banner says whether the screen will stay on. Rejected: a silent video loop (the usual workaround), which
   costs battery and is a hack.
+
+## 2026-12-11: renamed from ButterflyNAV to Alongside (team decision)
+
+- **Renamed everywhere people see it:** page titles, headings, the installed-app name (PWA manifest name and short
+  name), on-screen text, download file names (`alongside-...csv`), the README, the docs and code comments. Where
+  the old name meant the route page rather than the whole app, the text now says "the route page".
+- **Kept on purpose, because renaming would break existing files or data saved on devices:** the file-format kinds
+  (`butterflynav-graph`, `-places`, `-audit`, `-site-pack`, `-personal-blocks`) inside every pack, audit export and
+  saved block list; the browser storage keys (`butterflynav:site`, `butterflynav:blocked:<site>`); and the IndexedDB
+  database `butterflynav` that holds audit records. Rejected: renaming them with a migration, which risks losing
+  audit records on the team's phones the day before the deadline.
+- **Also kept:** the repository and folder name `butterflynav` (renaming the GitHub repository is the team's call),
+  and the original briefs (`docs/BUILD_PROMPT.md`, `docs/design-spec-and-prompts.md`), which now carry a note.
 

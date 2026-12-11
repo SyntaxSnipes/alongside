@@ -1,6 +1,6 @@
 # Sources
 
-Every unit cost, threshold or statistic used by ButterflyNAV is listed here with its source, or with the label
+Every unit cost, threshold or statistic used by Alongside is listed here with its source, or with the label
 "placeholder: unsourced". A source is only listed once someone on the team has read it. See also
 docs/OPEN_QUESTIONS.md.
 
@@ -30,7 +30,7 @@ docs/OPEN_QUESTIONS.md.
 | Unknown-segment penalty | low | placeholder: unsourced |
 | Maximum snap distance | 25 m | placeholder: unsourced (`src/core/audit-config.ts`) |
 | Duplicate radius | 10 m | placeholder: unsourced (`src/core/audit-config.ts`) |
-| Walking speed for ButterflyNAV time estimates | 1.0 m/s | placeholder: unsourced (`src/core/directions.ts`); chosen slow on purpose, not measured for wheelchair users or blind or low-vision people |
+| Walking speed for route time estimates | 1.0 m/s | placeholder: unsourced (`src/core/directions.ts`); chosen slow on purpose, not measured for wheelchair users or blind or low-vision people |
 | Live navigation: off the route | more than 20 m from the route line on 2 fixes in a row | placeholder: unsourced (`src/core/live-nav.ts`; the team asked for about 20 m) |
 | Live navigation: fixes ignored as too inaccurate | accuracy worse than 30 m | placeholder: unsourced (`src/core/live-nav.ts`) |
 | Live navigation: a step counts as reached | 8 m before its start | placeholder: unsourced (`src/core/live-nav.ts`) |

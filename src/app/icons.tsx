@@ -26,8 +26,8 @@ function Svg({ children, size = 20 }: { children: ReactNode; size?: number }) {
 export type IconProps = { size?: number };
 type P = IconProps;
 
-/** Two wings either side of a body: the ButterflyNAV mark. */
-export const Butterfly = ({ size }: P) => (
+/** Two wings either side of a body: the Alongside logo mark. */
+export const LogoMark = ({ size }: P) => (
   <Svg size={size}>
     <path d="M12 7v12" />
     <path d="M12 9C10 5 4.5 3.5 3.5 6S5 12 9.5 12C5.5 13 5 17 7.5 18s4-2 4.5-5" />

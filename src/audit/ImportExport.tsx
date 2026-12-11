@@ -28,7 +28,7 @@ interface Props {
 export function ImportExport({ file, bbox, initials, onMerged }: Props) {
   const [report, setReport] = useState<{ ok: boolean; lines: string[] } | undefined>();
   const count = file.observations.length + file.checks.length;
-  const base = `butterflynav-audit-${file.siteId}-${initials || 'team'}-${localToday()}`;
+  const base = `alongside-audit-${file.siteId}-${initials || 'team'}-${localToday()}`;
 
   const importFile = async (f: File) => {
     const text = await f.text();

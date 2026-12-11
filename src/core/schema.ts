@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import { PACK_SCHEMA_VERSION } from './version';
 
-// Every file ButterflyNAV reads is validated against one of these schemas.
+// Every file Alongside reads is validated against one of these schemas.
 // Tag value lists follow the OSM wiki pages read on 2026-12-10 (see docs/DECISIONS.md).
 
 // ---------------------------------------------------------------- shared
@@ -205,7 +205,7 @@ const AuditorInitials = z.string().regex(/^[A-Z]{2,4}$/, 'auditor initials: 2 to
 /**
  * What an estimate rests on. desk_audit = judged away from the site from street-level or aerial imagery
  * and the team's memory (docs/AUDIT_GUIDE.md); imagery and memory are the single-source forms.
- * user_report = a ButterflyNAV user pressed "Blocked here" on a route step: located only to that step,
+ * user_report = a user pressed "Blocked here" on a route step: located only to that step,
  * to be reviewed by the team before it counts (docs/METHOD.md).
  */
 export const EstimateBasis = z.enum(['osm_tags', 'desk_audit', 'imagery', 'memory', 'user_report', 'other']);

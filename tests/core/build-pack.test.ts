@@ -91,12 +91,12 @@ describe('buildPack', () => {
     expect(pack?.meta.auditDates).toEqual(['2026-12-11']);
   });
 
-  it('includes a ButterflyNAV user report as an estimated barrier, with a warning to review it', () => {
+  it('includes a route-page user report as an estimated barrier, with a warning to review it', () => {
     const report = { ...obs('USR-001', 'narrow_or_obstruction', { lat: 0, lon: 0.0005 }), recorded: { date: '2026-12-11', auditor: 'USR' }, verification: { status: 'estimated', basis: 'user_report' } };
     const r = buildPack(input({ audit: audit({ observations: [report] }) }));
     expect(r.pack?.barriers.find((b) => b.id === 'audit:USR-001')?.verification).toMatchObject({ status: 'estimated', basis: 'user_report' });
     expect(r.report.warnings).toEqual([
-      '1 ButterflyNAV user report included (USR-001): each is placed only at the start of a route step and not checked by the team; review before quoting figures',
+      '1 user report from the route page included (USR-001): each is placed only at the start of a route step and not checked by the team; review before quoting figures',
     ]);
   });
 

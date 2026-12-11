@@ -1,6 +1,6 @@
 # Method
 
-How ButterflyNAV turns map data and an audit into routes and numbers. Every threshold, penalty and cost
+How Alongside turns map data and an audit into routes and numbers. Every threshold, penalty and cost
 named here is in `data/profiles.json` or `data/unit-costs.json`, and every one is currently a placeholder (see
 `data/sources.md` and `docs/OPEN_QUESTIONS.md`). Sections are added as each part is built.
 
@@ -77,7 +77,7 @@ edges next to crossings range from 0.8 m to 1,382 m.
   the trip is **blocked** for that group. The ratio turns "you can get there, but only by a long or hard detour" into
   a yes/no that can be counted; 1.5 is a placeholder carried over from the reference prototype.
 - **Unknown paths:** for headline numbers they are treated as passable (we count only barriers we know about). The
-  pessimistic figure treats them as blocked. In ButterflyNAV the user chooses between avoiding them (a ×1.25
+  pessimistic figure treats them as blocked. On the route page the user chooses between avoiding them (a ×1.25
   penalty that steers the route) and treating them as passable. The avoidance penalty steers the route but is not
   counted in the passable test, so it cannot on its own make a trip count as blocked.
 - **Blocked trips are explained:** a second search finds the route crossing the fewest blocks (each block costs more
@@ -132,9 +132,9 @@ the answer depends on paths nobody has checked.
   more fixes at once are only unlocked if the earlier fixes are chosen for other trips.
 - **Speed:** on the AUS graph with 20 candidate fixes and 40 test trips for both groups, ranking takes about 0.2 s.
 
-## Directions (ButterflyNAV)
+## Directions (the route page)
 
-ButterflyNAV uses the same routing as the figures above: the same barrier costs, the same detour test and the same
+The route page uses the same routing as the figures above: the same barrier costs, the same detour test and the same
 confidence labels, for one person's chosen group and options.
 
 - **Steps.** The route is split into steps at real turns, crossings, steps, changes of path type and changes of
@@ -156,7 +156,7 @@ confidence labels, for one person's chosen group and options.
   junction nearest you, with the same group, options and personal blocks, at most every 10 s.
 - **All of these distances are placeholders** (data/sources.md), not measured with phone GPS on campus. Phone GPS is
   often 5 to 20 m out, and worse between buildings, so live navigation can lag, skip ahead or reroute when you are
-  on the right path. It is a decision aid like the rest of ButterflyNAV, not a guide for travelling alone.
+  on the right path. It is a decision aid like the rest of Alongside, not a guide for travelling alone.
 - **Simulated walks** move a SIMULATED position along the route at the placeholder speed. They show how the page
   behaves; they are not evidence that it works on campus.
 

@@ -223,7 +223,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   const downloadReports = async () => {
     const { file } = await loadAudit(pack.meta.siteId);
     const mine = file.observations.filter((o) => o.verification.status === 'estimated' && o.verification.basis === 'user_report');
-    download(`${simulated ? 'SIMULATED-' : ''}butterflynav-user-reports-${pack.meta.siteId}-${localToday()}.csv`, 'text/csv', auditToCsv({ ...file, observations: mine, checks: [] }));
+    download(`${simulated ? 'SIMULATED-' : ''}alongside-user-reports-${pack.meta.siteId}-${localToday()}.csv`, 'text/csv', auditToCsv({ ...file, observations: mine, checks: [] }));
   };
 
   const nav = shown?.nav;

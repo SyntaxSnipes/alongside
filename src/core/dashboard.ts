@@ -299,7 +299,7 @@ export function verificationText(b: Barrier): string {
 export function dataSourceText(b: Barrier): string {
   if (b.provenance === 'osm') return 'OpenStreetMap tags (© OpenStreetMap contributors, ODbL)';
   if (b.provenance === 'simulated') return 'SIMULATED';
-  return b.verification.status === 'estimated' && b.verification.basis === 'user_report' ? 'user report (ButterflyNAV)' : 'team audit';
+  return b.verification.status === 'estimated' && b.verification.basis === 'user_report' ? 'user report (route page)' : 'team audit';
 }
 
 export const PLAN_CSV_COLUMNS = [

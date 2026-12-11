@@ -6,7 +6,7 @@ contain or are derived from OpenStreetMap data.
 **© OpenStreetMap contributors.** Available under the Open Database Licence (ODbL) 1.0:
 https://www.openstreetmap.org/copyright
 
-Any database derived from these files and shared publicly must also be offered under the ODbL. The ButterflyNAV
+Any database derived from these files and shared publicly must also be offered under the ODbL. The Alongside
 app shows "© OpenStreetMap contributors" on every page.
 
 Each raw download has a `.meta.json` file (bounding box, site name, time fetched) and a `.overpassql` file (the

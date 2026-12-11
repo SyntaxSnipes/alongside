@@ -16,8 +16,8 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'ButterflyNAV',
-        short_name: 'ButterflyNAV',
+        name: 'Alongside',
+        short_name: 'Alongside',
         description:
           'Offline access audit, fix ranking and step-free / blind and low-vision routing. Prototype decision aid.',
         start_url: './',

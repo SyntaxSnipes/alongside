@@ -1,5 +1,8 @@
 # ButterflyNAV: Claude Code build prompt
 
+> The app was renamed **Alongside** on 2026-12-11. This brief keeps its original wording, including the old name,
+> as a record of what was asked.
+
 ## How to use this file
 
 1. Create an empty repo (for example `butterflynav`) and copy `step-free-fix-ranker.html` from the project files into `reference/` inside it.

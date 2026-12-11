@@ -4,8 +4,8 @@ const h1 = (page: import('@playwright/test').Page) => page.getByRole('heading', 
 
 test('start page loads with landmarks, navigation and attribution', async ({ page }) => {
   await page.goto('./');
-  await expect(h1(page)).toHaveText('ButterflyNAV');
-  await expect(page).toHaveTitle('ButterflyNAV');
+  await expect(h1(page)).toHaveText('Alongside');
+  await expect(page).toHaveTitle('Alongside');
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
   await expect(page.getByRole('main')).toBeVisible();
@@ -25,7 +25,7 @@ for (const [label, heading, hash] of [
     await expect(page).toHaveURL(new RegExp(`${hash}$`));
     await expect(h1(page)).toHaveText(heading);
     await expect(h1(page)).toBeFocused();
-    await expect(page).toHaveTitle(`${heading} · ButterflyNAV`);
+    await expect(page).toHaveTitle(`${heading} · Alongside`);
     await expect(link).toHaveAttribute('aria-current', 'page');
   });
 }

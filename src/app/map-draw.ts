@@ -1,6 +1,6 @@
 import type { MarkerShape, XY } from '../core/dashboard';
 
-// SVG path strings shared by the owner map and the ButterflyNAV route map.
+// SVG path strings shared by the owner map and the route page's map.
 
 /** Polylines in map units as one SVG path. */
 export const pathD = (lines: readonly (readonly XY[])[]) =>

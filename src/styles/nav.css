@@ -1,4 +1,4 @@
-/* ButterflyNAV route page. The route's confidence is carried by line pattern (solid = verified,
+/* Route page. The route's confidence is carried by line pattern (solid = verified,
    dashed = estimated, dotted = unknown), the legend and the words in each step; the line has one
    colour, --primary-route, which measures at least 6.5:1 against the map in light and dark
    (npm run contrast). */

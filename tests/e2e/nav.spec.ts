@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-// ButterflyNAV on the bundled simulated sample. The directions themselves are pinned in
+// The route page on the bundled simulated sample. The directions themselves are pinned in
 // tests/core/directions.test.ts; these tests check the page around them.
 
 // AUS is the default site; these tests choose the sample, unless a test switches it.
@@ -170,7 +170,7 @@ test('"Blocked here" avoids the step for this person, re-routes and can save a u
   await expect(mine).toContainText('Step 2: Turn left along the footpath for 100 m.');
   await expect(mine).toContainText('reported as USR-001');
   const [dl] = await Promise.all([page.waitForEvent('download'), mine.getByRole('button', { name: 'Download my reports (CSV)' }).click()]);
-  expect(dl.suggestedFilename()).toMatch(/^SIMULATED-butterflynav-user-reports-sample-\d{4}-\d\d-\d\d\.csv$/);
+  expect(dl.suggestedFilename()).toMatch(/^SIMULATED-alongside-user-reports-sample-\d{4}-\d\d-\d\d\.csv$/);
   expect(readFileSync((await dl.path())!, 'utf8')).toMatch(/\nUSR-001,barrier,\d{4}-\d\d-\d\d,USR,.*,narrow_or_obstruction,.*,estimated,user_report,.*parked van across the path/);
 
   // The block is kept on this device and used for later routes until removed.

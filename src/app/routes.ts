@@ -18,7 +18,7 @@ export interface RouteInfo {
 }
 
 export const ROUTES: Record<RouteId, RouteInfo> = {
-  home: { id: 'home', title: 'ButterflyNAV' },
+  home: { id: 'home', title: 'Alongside' },
   owner: {
     id: 'owner',
     title: 'Owner dashboard',
@@ -30,14 +30,14 @@ export const ROUTES: Record<RouteId, RouteInfo> = {
     id: 'nav',
     title: 'Find a route',
     navLabel: 'Find a route',
-    eyebrow: 'ButterflyNAV / Directions',
+    eyebrow: 'Alongside / Directions',
     description: 'Step-by-step routes for wheelchair users and blind or low-vision people, with how well each part of the route is known.',
   },
   audit: {
     id: 'audit',
     title: 'Field audit',
     navLabel: 'Field audit',
-    eyebrow: 'ButterflyNAV / Field audit',
+    eyebrow: 'Alongside / Field audit',
     description: 'Record barriers and stretches checked clear, on site or from a desk audit. Records stay on this phone until you export them.',
   },
   not_found: { id: 'not_found', title: 'Page not found' },

@@ -29,7 +29,7 @@ export const SITES: readonly SiteInfo[] = [
   { id: 'sample', name: 'Sample campus (SIMULATED)', shortName: 'Sample campus (simulated)', packUrl: samplePackUrl, simulated: true },
 ];
 
-/** The site the dashboard and ButterflyNAV open first: the AUS pilot (it has places and trips since 2026-12-10). */
+/** The site the dashboard and the route page open first: the AUS pilot (it has places and trips since 2026-12-10). */
 export const DEFAULT_SITE_ID = 'aus';
 
 export interface LoadedPack {

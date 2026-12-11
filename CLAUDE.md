@@ -1,4 +1,4 @@
-# ButterflyNAV: rules for Claude Code
+# Alongside: rules for Claude Code
 
 ## Who is in control
 This is a student team's entry to the WFEO World Engineering Day Hackathon 2027.

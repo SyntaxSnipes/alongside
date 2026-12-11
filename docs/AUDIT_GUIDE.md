@@ -60,7 +60,7 @@ what teammates remember of the campus. That is weaker evidence than a walk, so i
 | `gradient_pct`, `clear_width_cm`, `height_cm`, `step_count`, `length_m` | Only what the table says to record. Leave the rest blank |
 | `aspects` | `checked` rows only: `all`, or what you looked at, separated by `;` (see below) |
 | `verification` | `verified` only if you saw it on site today. `estimated` otherwise: **every desk-audit row** |
-| `estimate_basis` | Only for `estimated`: `desk_audit` (imagery and memory, at a desk), `imagery`, `memory`, `osm_tags`, `user_report` (made by ButterflyNAV's "Blocked here", never typed by an auditor) or `other` |
+| `estimate_basis` | Only for `estimated`: `desk_audit` (imagery and memory, at a desk), `imagery`, `memory`, `osm_tags`, `user_report` (made by the route page's "Blocked here", never typed by an auditor) or `other` |
 | `photo_file` | File name of the photo on your phone, e.g. `IMG_1234.jpg` |
 | `edge_id` | **Leave blank.** The app fills it in |
 | `notes` | Anything else, including a better fix than the obvious one |
@@ -123,7 +123,7 @@ EX-004,barrier,2026-12-11,EX,25.31010,55.48900,,,,"steps up to the east entrance
 
 ## Using the app instead of paper
 
-Open ButterflyNAV once with a connection (it then works offline) and go to **Field audit**. Enter your initials,
+Open Alongside once with a connection (it then works offline) and go to **Field audit**. Enter your initials,
 then **Record a barrier** or **Record a checked stretch**. **Use my location** fills in the coordinates and their
 accuracy; with no signal, type them or describe the place in the location note. The form shows how far the point
 is from the nearest mapped path. Records stay on the phone. At the end of the walk, **Export CSV** (or JSON) and
@@ -151,7 +151,7 @@ npm run metrics -- --site aus
 `build-pack` reports stretches that may have bent (record them as two rows next time) and checks whose ends are not
 on connected paths.
 
-## User reports from ButterflyNAV
+## User reports from the route page
 
 A person using a route can press "Blocked here" on a step and choose to save a report. Each report is a barrier row
 with record id `USR-nnn`, auditor `USR`, `verification` = `estimated` and `estimate_basis` = `user_report`. The person

@@ -1,5 +1,8 @@
 # ButterflyNAV: design spec from the reference + Claude Code prompts
 
+> The app was renamed **Alongside** on 2026-12-11. This brief keeps its original wording, including the old name,
+> as a record of what was asked.
+
 Source: 18 PNG mockups (mobile 390x844, desktop 1336x904). Hex values below were sampled from the image pixels, not guessed. The reference shows a light theme only; the dark theme here is derived and checked.
 
 ## 1. Colour tokens (light, sampled)

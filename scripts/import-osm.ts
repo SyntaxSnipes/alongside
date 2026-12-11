@@ -16,7 +16,7 @@ import { buildGraph, overpassQuery } from '../src/core/osm-graph';
 import { BBox, GraphFile, OverpassResponse, formatZodError } from '../src/core/schema';
 
 const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
-const USER_AGENT = 'ButterflyNAV-import/0.1 (student hackathon project; one-off import)';
+const USER_AGENT = 'Alongside-import/0.1 (student hackathon project; one-off import)';
 const ROOT = join(import.meta.dirname, '..');
 
 interface RunMeta {

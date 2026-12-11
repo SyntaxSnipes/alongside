@@ -22,7 +22,7 @@ export function UpdateNotice() {
     <div className="notice-region" aria-live="polite">
       {needRefresh ? (
         <div className="notice wrap">
-          <p>A new version of ButterflyNAV is ready. Reload when you are not in the middle of an entry.</p>
+          <p>A new version of Alongside is ready. Reload when you are not in the middle of an entry.</p>
           <div className="notice-actions">
             <button type="button" onClick={() => void updateServiceWorker(true)}>
               Reload now
@@ -34,7 +34,7 @@ export function UpdateNotice() {
         </div>
       ) : offlineReady ? (
         <div className="notice wrap">
-          <p>ButterflyNAV is ready to work offline.</p>
+          <p>Alongside is ready to work offline.</p>
           <div className="notice-actions">
             <button type="button" onClick={() => setOfflineReady(false)}>
               Dismiss

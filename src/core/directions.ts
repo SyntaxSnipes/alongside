@@ -5,7 +5,7 @@ import { usableEntrances, type MetricsContext } from './metrics';
 import { buildCostModel, routeTrip, type Route, type TripResult, type UnknownMode } from './route';
 import type { Barrier, GraphEdge, GraphNode, Place, ProfileId } from './schema';
 
-// Turn-by-turn directions for ButterflyNAV: one route for one person, described in words a
+// Turn-by-turn directions for the route page: one route for one person, described in words a
 // screen reader can read in order. Each step says how well its path is known.
 
 /** Walking speed used only for the time estimate. Placeholder: unsourced (data/sources.md). */

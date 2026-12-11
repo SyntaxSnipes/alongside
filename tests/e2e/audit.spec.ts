@@ -92,7 +92,7 @@ test('records a checked stretch, deletes with confirmation, and exports and re-i
   await expect(page.getByText('MA-001 · Checked, no barrier')).toBeVisible();
 
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Export CSV/ }).click()]);
-  expect(download.suggestedFilename()).toMatch(/^butterflynav-audit-aus-MA-\d{4}-\d{2}-\d{2}\.csv$/);
+  expect(download.suggestedFilename()).toMatch(/^alongside-audit-aus-MA-\d{4}-\d{2}-\d{2}\.csv$/);
   const csv = await readFile((await download.path())!, 'utf8');
   expect(csv.split(/\r?\n/)[0]).toMatch(/^record_id,record_type,date,auditor,lat,lon/);
   expect(csv).toContain('MA-001,checked');

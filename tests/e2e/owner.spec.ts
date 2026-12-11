@@ -63,7 +63,7 @@ test('a selected trip is described before and after the plan, in text', async ({
 test('exports the plan as CSV and every figure as JSON, both marked simulated', async ({ page }) => {
   await open(page);
   const [csv] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download the plan (CSV)' }).click()]);
-  expect(csv.suggestedFilename()).toMatch(/^SIMULATED-butterflynav-sample-\d{4}-\d\d-\d\d-plan\.csv$/);
+  expect(csv.suggestedFilename()).toMatch(/^SIMULATED-alongside-sample-\d{4}-\d\d-\d\d-plan\.csv$/);
   const text = readFileSync((await csv.path())!, 'utf8');
   expect(text.split('\n')[0]).toBe(PLAN_CSV_COLUMNS.join(','));
   expect(text).toContain('audit:SIM-007');

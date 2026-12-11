@@ -80,7 +80,7 @@ export function buildPack(input: BuildPackInput): { pack?: SitePack; report: Bui
   const userReports = (audit?.observations ?? []).filter((o) => o.verification.status === 'estimated' && o.verification.basis === 'user_report').map((o) => o.id);
   if (userReports.length > 0) {
     report.warnings.push(
-      `${userReports.length} ButterflyNAV user ${userReports.length === 1 ? 'report' : 'reports'} included (${userReports.join(', ')}): each is placed only at the start of a route step and not checked by the team; review before quoting figures`,
+      `${userReports.length} user ${userReports.length === 1 ? 'report' : 'reports'} from the route page included (${userReports.join(', ')}): each is placed only at the start of a route step and not checked by the team; review before quoting figures`,
     );
   }
 

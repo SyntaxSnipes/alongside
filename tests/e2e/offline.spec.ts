@@ -9,14 +9,14 @@ test('after the first load, the app reloads and navigates with no network', asyn
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
-  await expect(page.getByText('ButterflyNAV is ready to work offline.')).toBeVisible();
+  await expect(page.getByText('Alongside is ready to work offline.')).toBeVisible();
 
   await context.setOffline(true);
   await page.reload();
 
   // The page must now come from the service worker cache, not the network.
   expect(await page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ButterflyNAV');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alongside');
 
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Field audit' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Field audit');
@@ -27,7 +27,7 @@ test('after the first load, the app reloads and navigates with no network', asyn
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Owner dashboard' }).click();
   await expect(page.getByRole('heading', { name: 'Headline figures' })).toBeVisible();
 
-  // ButterflyNAV routes on the device too.
+  // The route page routes on the device too.
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Find a route' }).click();
   // On the AUS pilot, the default site.
   await page.getByLabel('Start', { exact: true }).selectOption({ label: 'Bus stop: Library / back of Main Building (bus stop)' });

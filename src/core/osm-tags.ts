@@ -1,7 +1,7 @@
 import type { CrossingInfo, EdgeAttrs, EdgeKind, NodeAttrs } from './schema';
 import { AudibleSignal, Kerb, Smoothness, TactilePaving, WheelchairTag } from './schema';
 
-// Reads OSM tags into ButterflyNAV attributes. Facts only: deciding what is a barrier,
+// Reads OSM tags into Alongside attributes. Facts only: deciding what is a barrier,
 // and for whom, happens later from data/profiles.json. Tag meanings follow the OSM wiki
 // pages read on 2026-12-10, listed in docs/DECISIONS.md.
 

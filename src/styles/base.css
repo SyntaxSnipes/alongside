@@ -921,21 +921,3 @@ main {
     display: none;
   }
 }
-
-/* Demo pack mark. */
-.demo-mark {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 70;
-  margin: 0;
-  padding: 0 6px;
-  background: var(--yel);
-  color: #111;
-  border-radius: 0 0 4px 4px;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 14px;
-  pointer-events: none;
-}

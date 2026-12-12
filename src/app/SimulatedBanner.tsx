@@ -13,6 +13,3 @@ export function SimulatedBanner({ show }: { show: boolean }) {
     </div>
   );
 }
-
-/** The demo pack's mark: small, fixed to the top edge, over every page and map. */
-export const DemoMark = () => <p className="demo-mark">SIMULATED</p>;

@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Alert, Check, Close, Device, Pin, Play, Report, Speaker } from '../app/icons';
 import { inertOthers } from '../app/inert';
-import { DemoTag } from '../app/SimulatedBanner';
-import { useSite } from '../app/site-context';
 import type { Place, StepFreeEntrance } from '../core/schema';
 import type { NavResult } from '../core/directions';
 import { NAV_DEFAULTS } from '../core/directions';
@@ -127,7 +125,6 @@ export function LiveBanner({
   useEffect(() => {
     if (arrived) arrivedRef.current?.focus();
   }, [arrived]);
-  const { demo } = useSite();
   // Covers the page: keep focus and screen readers inside, as a dialog would.
   useEffect(() => (panel.current ? inertOthers(panel.current) : undefined), []);
   // The map centres in the space the banner and the bar leave free.
@@ -159,7 +156,6 @@ export function LiveBanner({
   return (
     <section className="live-panel" aria-label="Live navigation" ref={panel} style={vars}>
       <div className="live-top" ref={top}>
-        {demo && <DemoTag />}
         {arrived ? (
           <div className="arrival-card">
             <span className="icon-tile lime">

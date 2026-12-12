@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Chart, Chevron, Clipboard, Download, Menu, Report, Route, type IconProps } from './icons';
 import { NAV_ORDER, ROUTES, TAB_ORDER, hrefFor, type RouteId } from './routes';
 import { THEME_LABEL, useTheme, type ThemeChoice } from './theme';
-import { DemoBanner, SimulatedBanner } from './SimulatedBanner';
+import { DemoMark, SimulatedBanner } from './SimulatedBanner';
 import { useSite } from './site-context';
 import { UpdateNotice } from './UpdateNotice';
 
@@ -125,7 +125,7 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
           <UpdateNotice />
           <main id="main" ref={mainRef} tabIndex={-1}>
             {/* Inside <main> so it is in a landmark and read first after "Skip to main content". */}
-            {demo ? <DemoBanner audit={route === 'audit'} /> : <SimulatedBanner show={containsSimulatedData} />}
+            {demo ? <DemoMark /> : <SimulatedBanner show={containsSimulatedData} />}
             <div className="page-head">
               <div className="page-head-top">
               {route !== 'home' && (

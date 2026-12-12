@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { download } from '../app/download';
 import { Alert, Check, Crossing, Device, Expand, Info, Play, Route, Shrink } from '../app/icons';
 import { inertOthers } from '../app/inert';
-import { DemoTag } from '../app/SimulatedBanner';
 import { useSite } from '../app/site-context';
 import { isDemoPack } from '../core/demo-pack';
 import { SitePicker } from '../app/SitePicker';
@@ -762,7 +761,6 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                         </button>
                         {ESRI_KEY !== null && <div className="map-chip">{imageryToggle}</div>}
                         {imageryNotes}
-                        {demo && <DemoTag />}
                         {allVerified && (
                           <p className="map-pill">
                             <Check size={16} />

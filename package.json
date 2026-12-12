@@ -21,6 +21,7 @@
     "bench-rank": "tsx scripts/bench-rank.ts",
     "build-pack": "tsx scripts/build-pack.ts",
     "make-sample-site": "tsx scripts/make-sample-site.ts",
+    "make-aus-demo": "tsx scripts/make-aus-demo.ts",
     "metrics": "tsx scripts/metrics.ts",
     "contrast": "tsx scripts/contrast.ts"
   },

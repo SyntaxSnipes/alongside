@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useSite } from '../app/site-context';
 import { Alert, Check, Chart, Coins, Eye, Route, Shield, Wheelchair } from '../app/icons';
 import type { Dashboard } from '../core/dashboard';
 import { aed, pct, PROFILE_LABEL } from './format';
@@ -65,6 +66,7 @@ export function Headline({ d }: { d: Dashboard }) {
 
 /** The other headline figures, after the barrier table. */
 export function MoreFigures({ d }: { d: Dashboard }) {
+  const { demo } = useSite();
   const h = d.headline;
   const all = d.routes.sets[0]!;
   return (
@@ -100,12 +102,12 @@ export function MoreFigures({ d }: { d: Dashboard }) {
         </div>
         <div>
           <dt>
-            <Shield /> Key trip routes verified on foot
+            <Shield /> {demo ? 'Key trip routes marked verified (demo data)' : 'Key trip routes verified on foot'}
           </dt>
           <dd>
             {pct(all.byProfile.wheelchair.share.verified)} wheelchair, {pct(all.byProfile.blv.share.verified)} blind / low vision{' '}
             <span className="range">
-              of route length. Campus paths walked: {pct(d.coverage.walked.shareByLength)}; checked from the desk (estimated):{' '}
+              of route length. {demo ? 'Campus paths marked as walked (demo data)' : 'Campus paths walked'}: {pct(d.coverage.walked.shareByLength)}; checked from the desk (estimated):{' '}
               {pct(d.coverage.checkedFromDesk.shareByLength)}
             </span>
           </dd>

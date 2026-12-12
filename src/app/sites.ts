@@ -4,6 +4,7 @@ import { buildSnapIndex, type SnapIndex } from '../core/snap';
 // `?url`: Vite copies each pack into the build as its own asset (cached by the service worker
 // for offline use) instead of bundling 1 MB of JSON into the JavaScript.
 import ausPackUrl from '../../data/sites/aus/pack.json?url';
+import ausDemoPackUrl from '../../data/sites/aus-demo/pack.json?url';
 import samplePackUrl from '../../data/sites/sample/pack.json?url';
 
 export interface SiteInfo {
@@ -13,6 +14,8 @@ export interface SiteInfo {
   shortName: string;
   packUrl: string;
   simulated: boolean;
+  /** The AUS demo pack: real paths, invented confidence checks (src/core/demo-pack.ts). */
+  demo?: true;
   /** Present for sites the team audits: the import's box, used to check recorded coordinates. */
   audit?: { bbox: BBox };
 }
@@ -26,6 +29,7 @@ export const SITES: readonly SiteInfo[] = [
     simulated: false,
     audit: { bbox: { south: 25.3027, west: 55.4832, north: 25.3193, east: 55.5007 } },
   },
+  { id: 'aus-demo', name: 'AUS (demo data)', shortName: 'AUS (demo data)', packUrl: ausDemoPackUrl, simulated: true, demo: true },
   { id: 'sample', name: 'Sample campus (SIMULATED)', shortName: 'Sample campus (simulated)', packUrl: samplePackUrl, simulated: true },
 ];
 

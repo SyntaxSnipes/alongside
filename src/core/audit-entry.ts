@@ -41,7 +41,7 @@ export interface BarrierForm {
 /** No default: the auditor must say whether they saw it on site or are estimating (a desk audit is always estimated). */
 export type VerificationChoice = 'verified' | 'estimated' | '';
 /** Bases offered in the audit forms (osm_tags is only set by the import, user_report only by the route page's "Blocked here"). */
-export type FormBasis = Exclude<EstimateBasis, 'osm_tags' | 'user_report'>;
+export type FormBasis = Exclude<EstimateBasis, 'osm_tags' | 'user_report' | 'illustrative_demo'>;
 export const FORM_BASES: readonly { id: FormBasis; label: string }[] = [
   { id: 'desk_audit', label: 'Desk audit (street-level or aerial imagery, and memory)' },
   { id: 'imagery', label: 'Imagery only' },

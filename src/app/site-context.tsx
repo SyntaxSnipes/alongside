@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { packIsSimulated } from '../core/dashboard';
+import { isDemoPack } from '../core/demo-pack';
 import { DEFAULT_SITE_ID, SITES, loadPack, parsePack, type LoadedPack, type PackState, type SiteInfo } from './sites';
 
 // The site the dashboard and the route page show: a bundled pack, or a pack file opened from the
@@ -12,6 +13,8 @@ interface SiteContextValue {
   state: PackState;
   /** True as soon as the chosen site is known to contain simulated data. */
   simulated: boolean;
+  /** True while the demo pack is loaded: its label then shows on every page. */
+  demo: boolean;
   chooseBundled(id: string): void;
   /** Opens a pack file; resolves to an error message, or null when it loaded. */
   openFile(file: File): Promise<string | null>;
@@ -72,7 +75,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
 
   const simulated =
     (state.status === 'ready' && packIsSimulated(state.data.pack)) || (state.status !== 'ready' && choice.kind === 'bundled' && choice.site.simulated);
-  const value = useMemo(() => ({ choice, state, simulated, chooseBundled, openFile }), [choice, state, simulated, chooseBundled, openFile]);
+  const demo = state.status === 'ready' ? isDemoPack(state.data.pack) : choice.kind === 'bundled' && choice.site.demo === true;
+  const value = useMemo(() => ({ choice, state, simulated, demo, chooseBundled, openFile }), [choice, state, simulated, demo, chooseBundled, openFile]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

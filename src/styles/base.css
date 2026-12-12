@@ -921,3 +921,44 @@ main {
     display: none;
   }
 }
+
+/* Demo pack: the banner stays in view while the page scrolls; the tag labels full-screen maps. */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+/* The route map sticks below the banner rather than under it. */
+.nav-layout .map-card:not(.full) {
+  top: var(--demo-banner-h, 0px);
+}
+.nav-layout {
+  scroll-margin-top: var(--demo-banner-h, 0px);
+}
+@media (min-width: 900px) {
+  .nav-layout .map-card:not(.full) {
+    height: calc(100vh - var(--demo-banner-h, 0px));
+    height: calc(100dvh - var(--demo-banner-h, 0px));
+  }
+}
+/* Full-screen and live maps cover the page; the tag on the map carries the label there. */
+body.map-full .demo-banner,
+body.live-nav .demo-banner {
+  display: none;
+}
+.demo-tag {
+  margin: 0;
+  width: fit-content;
+  padding: 4px 10px;
+  background: var(--yel);
+  color: #111;
+  border: 2px solid #111;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+}
+.live-top > .demo-tag {
+  width: fit-content;
+  margin: 0 auto;
+}

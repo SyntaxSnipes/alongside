@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useSite } from '../app/site-context';
+import { isDemoPack } from '../core/demo-pack';
 import { download } from '../app/download';
 import { Download, Info, Printer } from '../app/icons';
 import { hashQuery } from '../app/routes';
@@ -176,7 +177,11 @@ function DashboardView({ loaded }: { loaded: LoadedPack }) {
         <ul>
           <li>Costs marked "placeholder" and every threshold are unsourced starting values, not real prices or standards.</li>
           <li>Barrier effects for each group are the team's judgement and have not been reviewed by disabled people.</li>
-          <li>A path is "verified" only where a teammate walked it and checked everything that group cares about.</li>
+          <li>
+            {isDemoPack(pack)
+              ? 'This is the demo pack: its "verified" and "estimated" path labels are invented. Nobody has surveyed those paths.'
+              : 'A path is "verified" only where a teammate walked it and checked everything that group cares about.'}
+          </li>
           {d.places.some((p) => p.toConfirm) && (
             <li>
               {d.places.filter((p) => p.toConfirm).length} place locations are still to be confirmed on campus (see Places)

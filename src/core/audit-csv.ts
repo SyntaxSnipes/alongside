@@ -75,7 +75,8 @@ export interface ParsedAudit {
 }
 
 const MEASURE_COLUMNS: readonly MeasureField[] = ['gradient_pct', 'clear_width_cm', 'height_cm', 'step_count', 'length_m'];
-const ESTIMATE_BASES = EstimateBasis.options;
+// illustrative_demo belongs to the generated demo pack, never to an audit record.
+const ESTIMATE_BASES = EstimateBasis.options.filter((b) => b !== 'illustrative_demo');
 
 /**
  * Closest option to a mistyped value: a unique substring match first (ties broken by a unique
@@ -240,7 +241,7 @@ export function parseAuditCsv(text: string, opts: ParseAuditOptions): ParsedAudi
     if (verification === 'verified' && basis !== '') warn('estimate_basis is only used for estimated rows; ignored', 'estimate_basis');
     if (verification === 'estimated') {
       const b = EstimateBasis.safeParse(basis.replace(/[\s-]+/g, '_'));
-      if (b.success) estimateBasis = b.data;
+      if (b.success && ESTIMATE_BASES.includes(b.data as (typeof ESTIMATE_BASES)[number])) estimateBasis = b.data;
       else err(`estimated rows need estimate_basis: ${ESTIMATE_BASES.join(', ')}`, 'estimate_basis');
     }
 

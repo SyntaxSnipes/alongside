@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { download } from '../app/download';
 import { Alert, Check, Crossing, Device, Expand, Info, Play, Route, Shrink } from '../app/icons';
 import { inertOthers } from '../app/inert';
+import { DemoTag } from '../app/SimulatedBanner';
 import { useSite } from '../app/site-context';
+import { isDemoPack } from '../core/demo-pack';
 import { SitePicker } from '../app/SitePicker';
 import { localToday, type LoadedPack } from '../app/sites';
 import { loadAudit, saveAudit } from '../audit/store';
@@ -94,6 +96,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
   const [loc, setLoc] = useState<Location>({ status: 'idle' });
   const [shown, setShown] = useState<Shown | null>(null);
   const simulated = useMemo(() => packIsSimulated(pack), [pack]);
+  const demo = useMemo(() => isDemoPack(pack), [pack]);
   const [blocks, setBlocksState] = useState<PersonalBlocks>(() => loadBlocks(pack.meta.siteId));
   const updateBlocks = (f: (b: PersonalBlocks) => PersonalBlocks) =>
     setBlocksState((prev) => {
@@ -568,7 +571,7 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                         <li className="sum-row">
                           <span className={allVerified ? 'icon-tile success' : 'icon-tile'}>{allVerified ? <Check size={18} /> : <Info size={18} />}</span>
                           <span>
-                            How well this route is known: {Math.round(summary.shares.verified * 100)}% verified on foot, {Math.round(summary.shares.estimated * 100)}% estimated,{' '}
+                            How well this route is known: {Math.round(summary.shares.verified * 100)}% {demo ? 'verified (demo data)' : 'verified on foot'}, {Math.round(summary.shares.estimated * 100)}% estimated,{' '}
                             {Math.round(summary.shares.unknown * 100)}% unknown.
                           </span>
                         </li>
@@ -759,10 +762,11 @@ function RouteView({ loaded }: { loaded: LoadedPack }) {
                         </button>
                         {ESRI_KEY !== null && <div className="map-chip">{imageryToggle}</div>}
                         {imageryNotes}
+                        {demo && <DemoTag />}
                         {allVerified && (
                           <p className="map-pill">
                             <Check size={16} />
-                            {nav.profile === 'wheelchair' ? 'Step-free route, checked on foot' : 'Every part checked on foot'}
+                            {demo ? 'Every part marked verified in demo data' : nav.profile === 'wheelchair' ? 'Step-free route, checked on foot' : 'Every part checked on foot'}
                           </p>
                         )}
                       </div>

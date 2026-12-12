@@ -296,7 +296,10 @@ function describe(
     const conf = edgeIds.map((id) => ctx.confidence.get(id)?.[p] ?? 'unknown').reduce((x, y) => (RANK[y] < RANK[x] ? y : x), 'verified' as Confidence);
     const checks = edgeIds.flatMap((id) => checksByEdge.get(id) ?? []);
     let confidenceText = 'Unknown: nobody has checked this part.';
-    if (conf === 'verified') {
+    // Invented checks of the demo pack: never worded as a walk or a desk audit.
+    if (conf !== 'unknown' && checks.some((c) => c.basis === 'illustrative_demo')) {
+      confidenceText = `${conf === 'verified' ? 'Verified' : 'Estimated'}: illustrative demo data, not surveyed.`;
+    } else if (conf === 'verified') {
       const dates = checks.filter((c) => c.status === 'verified').map((c) => c.date).sort();
       confidenceText = dates.length ? `Verified on foot ${shortDate(dates.at(-1)!)}.` : 'Verified on foot.';
     } else if (conf === 'estimated') {

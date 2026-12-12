@@ -26,14 +26,6 @@ function Svg({ children, size = 20 }: { children: ReactNode; size?: number }) {
 export type IconProps = { size?: number };
 type P = IconProps;
 
-/** Two wings either side of a body: the Alongside logo mark. */
-export const LogoMark = ({ size }: P) => (
-  <Svg size={size}>
-    <path d="M12 7v12" />
-    <path d="M12 9C10 5 4.5 3.5 3.5 6S5 12 9.5 12C5.5 13 5 17 7.5 18s4-2 4.5-5" />
-    <path d="M12 9c2-4 7.5-5.5 8.5-3S19 12 14.5 12c4 1 4.5 5 2 6s-4-2-4.5-5" />
-  </Svg>
-);
 export const Home = ({ size }: P) => (
   <Svg size={size}>
     <path d="M4 11l8-6 8 6" />

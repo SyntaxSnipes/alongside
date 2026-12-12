@@ -924,3 +924,12 @@ estimated).
   when navigation ends and fits whichever route is on show (tested).
 - Wording: the start field's own-location text is now "My location (about N m from the nearest
   junction)" (was "Your location").
+
+## 2026-12-12: new logo and favicons
+- **What:** the builder's new mark replaces the butterfly icon, in the sidebar tile and as favicon,
+  Apple touch icon and install icons. `favicon.svg`, the 96 px PNG and the 180 px PNG are the builder's
+  files; `favicon.ico`, the 192/512 px icons and the maskable one were rendered from that SVG (the
+  maskable one adds a dark surround so the pin survives a round crop).
+- **Manifest:** kept the one `vite-plugin-pwa` generates and added the icons to it, instead of shipping a
+  second `site.webmanifest`. Paths are relative, so the app still works from any folder.
+- The SVG is a wrapper around a JPEG (72 kB), so it does not get sharper when scaled up.

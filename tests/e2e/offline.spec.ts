@@ -20,6 +20,17 @@ test('after the first load, the app reloads and navigates with no network', asyn
   expect(await page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alongside');
 
+  // Every icon the page and the install manifest point at is there, with no network.
+  const broken = await page.evaluate(async () => {
+    const links = [...document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')];
+    const manifest = links.find((l) => l.rel === 'manifest')!.href;
+    const { icons } = (await (await fetch(manifest)).json()) as { icons: { src: string }[] };
+    const urls = [...links.map((l) => l.href), ...icons.map((i) => new URL(i.src, manifest).href)];
+    const results = await Promise.all(urls.map(async (u) => ((await fetch(u)).ok ? null : u)));
+    return { count: urls.length, missing: results.filter(Boolean) };
+  });
+  expect(broken).toEqual({ count: 8, missing: [] });
+
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Field audit' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Field audit');
   // The campus path data (a separate 1 MB file) also comes from the cache.

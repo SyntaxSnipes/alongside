@@ -34,7 +34,7 @@ export const PAIRS: readonly [string, string, Kind, string][] = [
   ['on-nav', 'nav-dark-2', 'text', 'sidebar workspace card'],
   ['nav-label', 'nav-dark-2', 'text', 'sidebar workspace card, small text'],
   ['accent-lime', 'nav-dark', 'text', 'lime text on the dark sidebar'],
-  ['on-lime', 'accent-lime', 'text', 'logo tile, lime pills'],
+  ['on-lime', 'accent-lime', 'text', 'lime pills'],
   ['danger', 'danger-bg', 'text', '"High" badges, barrier alerts'],
   ['danger', 'surface', 'text', 'danger text in cards'],
   ['success', 'success-bg', 'text', '"Fixed" badges'],

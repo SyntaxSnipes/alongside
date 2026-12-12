@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { Chart, Chevron, Clipboard, Download, LogoMark, Menu, Report, Route, type IconProps } from './icons';
+import { Chart, Chevron, Clipboard, Download, Menu, Report, Route, type IconProps } from './icons';
 import { NAV_ORDER, ROUTES, TAB_ORDER, hrefFor, type RouteId } from './routes';
 import { THEME_LABEL, useTheme, type ThemeChoice } from './theme';
 import { SimulatedBanner } from './SimulatedBanner';
@@ -84,9 +84,8 @@ export function Shell({ route, containsSimulatedData, children }: ShellProps) {
       <div className="app">
         <header className={`sidebar${menuOpen ? ' menu-open' : ''}`}>
           <a className="brand" href={hrefFor('home')} aria-current={route === 'home' ? 'page' : undefined}>
-            <span className="logo-tile">
-              <LogoMark size={22} />
-            </span>
+            {/* Decorative: the wordmark beside it names the link. */}
+            <img className="logo-tile" src="./favicon-96x96.png" alt="" width={36} height={36} />
             <span className="wordmark">Alongside</span>
           </a>
           {/* Phones: the pages and the theme sit behind this button; the tab bar below has the three main ones. */}
